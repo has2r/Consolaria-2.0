@@ -2134,6 +2134,11 @@ Mods: {
 				FriendlyName: Dark Night of the Soul
 				Description: Defeat the Emperor of Darkness, Ocram's true incarnation.
 			}
+
+			WiensbrauAchievement: {
+				FriendlyName: Bräu and Brawn
+				Description: Survive a deadly attack with the power of Wiesnbräu.
+			}
 		}
 
 		Emotes: {

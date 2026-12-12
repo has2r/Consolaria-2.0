@@ -2190,6 +2190,11 @@ Mods: {
 				// FriendlyName: Dark Night of the Soul
 				// Description: Defeat the Emperor of Darkness, Ocram's true incarnation.
 			}
+
+			WiensbrauAchievement: {
+				// FriendlyName: Wiensbrau Achievement
+				// Description: Mods.Consolaria.Achievements.WiensbrauAchievement.Description
+			}
 		}
 
 		Emotes: {

@@ -51,9 +51,9 @@ namespace Consolaria.Content.Structures {
         }
 
         public override void SaveWorldData(TagCompound tag) {
-            tag["heartShrineCount"] = (byte)HeartShrinePositions.Count;
-
             if (HeartShrinePositions.Count > 0) {
+                tag["heartShrineCount"] = (byte)HeartShrinePositions.Count;
+
                 byte i = 0;
                 foreach (Point16 point in HeartShrinePositions) {
                     tag["heartShrineX" + i] = (short)point.X;

@@ -1,13 +1,16 @@
-- Added the Emperor of Darkness - a brand new, alternative Ocram fight available after Moon Lord in ‘For the worthy’ worlds (Remix will also be required from 1.4.5 onwards) or when the corresponding config option is enabled
+- Added the Emperor of Darkness - a brand new, alternative Ocram fight available after Moon Lord in ‘For the worthy’ worlds (Remix will also be required from 1.4.5 onwards) or when activated via the config
 - Added unique behavior for Lepus and Turkor in ‘For the worthy’ worlds 
 - Added unique stats and behavior for Ocram items when obtained from the Emperor of Darkness
 - Added Suspicious Looking Sigil - a non-consumable summoning item for the Emperor of Darkness
 - Added a new icon frame for worlds where the Emperor of Darkness is defeated
-- Added a new achievement for defeating the Emperor of Darkness
+- Added 4 new achievements: Dark Night of the Soul, Bräu and Brawn, Luckrative Deal and Warmth in the Cold
 - Updated existing achievement sprites
+- Updated the Consolaria logo and mod icon
 - Rebalanced health and damage scaling of all bosses and their minions
 - Improved the rendering of all enemies in the Bestiary
 - Boss and Wyvern health bars are now 1.5x larger and centered correctly
+- Added Arch Wyvern Kite
+- Removed the "Mythical Wyvern Kite vanilla droprule" config option (the kite is now dropped by the Mythical Wyvern by default)
 - Improved Dragon armor set bonus visuals and increased its hitbox size
 - Improved Titan armor set bonus visuals and its damage application logic, increased its hitbox, and made its cooldown affect the glowmask brightness
 - Improved Phantasmal armor set bonus visuals and made its activation more reliable
@@ -28,8 +31,10 @@
 - Increased Bunny Staff hit cooldown from 10 to 15 ticks and changed its immunity frames to local
 - Ostara’s Gift now works correctly in multiplayer, and its activation chance is no longer affected by the source of damage
 - Ostara’s Gift now spawns the legendary Golden Eggs twice as often
+- Improved Jungle Sanctum generation speed during world creation
 - Tree toppers now place and consume their items correctly
 - Removed the main menu announcement message
+- Updated the mod license
 - Boss Checklist’s status messages now appear correctly when bosses leave
 - Thorium mod crossover weapons no longer cost 5 platinum
 - Scythe Phantasma and its projectile now inflict Shadowflame on hit

@@ -27,11 +27,13 @@ namespace Consolaria.Content.Structures {
                 return;
             }
 
+            Vector2 playerCenter = Player.GetPlayerCorePoint();
+
             foreach (Point16 heartShrinePosition in HeartShrine.HeartShrinePositions) {
                 Vector2 heartShrineWorldPosition = heartShrinePosition.ToWorldCoordinates();
                 heartShrineWorldPosition += Vector2.One * 8f;
 
-                if (heartShrineWorldPosition.DistanceSQ(Player.GetPlayerCorePoint()) < MathF.Pow(316f, 2)) {
+                if (heartShrineWorldPosition.DistanceSQ(playerCenter) < MathF.Pow(316f, 2) && Collision.CanHit(playerCenter, 0, 0, heartShrineWorldPosition, 0, 0)) {
                     ModContent.GetInstance<HeartShrineAchievement>().Condition.Complete();
 
                     break;

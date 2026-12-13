@@ -2061,16 +2061,6 @@ Mods: {
 					Tooltip: Se ativado, o conjunto do Herói Antigo pode ser criado usando Seda e Fio Roxo em um Tear em vez do Shimmer
 				}
 
-				genderRestrictShopEnabled: {
-					Label: Restringir o conjunto de George e o conjunto Fabuloso por gênero do jogador
-					Tooltip:
-						'''
-						Se ativado, os conjuntos relevantes só aparecerão na loja do Alfaiate durante uma Lua de Sangue se o jogador tiver um determinado gênero
-						Masculino - conjunto de George
-						Feminino - Conjunto Fabuloso
-						'''
-				}
-
 				pyramidEnabled: {
 					Label: Pirâmide garantida
 					Tooltip: Se habilitado, pelo menos 1 pirâmide sempre será gerada no mundo

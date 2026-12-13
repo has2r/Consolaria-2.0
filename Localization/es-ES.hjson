@@ -2076,16 +2076,6 @@ Mods: {
 					Tooltip: Si está habilitado, el conjunto de héroe antiguo se podra crear usando seda y hilo en un telar en vez de con el fulgor
 				}
 
-				genderRestrictShopEnabled: {
-					Label: Restringir Conjunto de George y Conjunto Fabuloso por Género del Jugador
-					Tooltip:
-						'''
-						Si está habilitado, los conjuntos relevantes solo aparecerán en la tienda del Buhonero durante la luna de sangre si el jugador tiene un cierto género
-						Hombre - Conjunto de George
-						Mujer - Cojunto Fabuloso
-						'''
-				}
-
 				pyramidEnabled: {
 					Label: Pirámide Garantizada
 					Tooltip: Si está habilitado, al menos una pirámide se generará siempre en el mundo

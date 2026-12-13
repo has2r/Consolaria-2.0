@@ -1,5 +1,5 @@
 ﻿using Consolaria.Common.ModSystems;
-
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -14,6 +14,21 @@ namespace Consolaria.Common {
         public static Condition wishboneCooldown = new Condition("Mods.Consolaria.Conditions.SellingDuringWishboneCooldown", () => !WishbonePlayer.purchasedWishbone);
         public static Condition ocramDownedCondition = new Condition("Mods.Consolaria.Conditions.OcramDowned", () => DownedBossSystem.downedOcram || DownedBossSystem.downedEternalHorror);
         public static Condition turkorDownedCondition = new Condition("Mods.Consolaria.Conditions.TurkorDowned", () => DownedBossSystem.downedTurkor);
+
+        public override void ModifyActiveShop(NPC npc, string shopName, Item[] items) {
+            if (npc.type != NPCID.Clothier) {
+                return;
+            }
+            if (items == null) {
+                return;
+            }
+
+            short[] planterBoxes = [ItemID.FamiliarWig, ItemID.FamiliarShirt, ItemID.FamiliarPants,
+                                    ItemID.ClownHat, ItemID.ClownShirt, ItemID.ClownPants];
+            if (Main.bloodMoon) {
+                Helper.ExcludeFrom(items, out short position, planterBoxes);
+            }
+        }
 
         public override void ModifyShop(NPCShop shop) {
             if (shop.NpcType == NPCID.Merchant) {
@@ -37,22 +52,29 @@ namespace Consolaria.Common {
                 shop.Add(ModContent.ItemType<Content.Items.Vanity.TorosBody>(), Condition.BloodMoon);
                 shop.Add(ModContent.ItemType<Content.Items.Vanity.TorosLegs>(), Condition.BloodMoon);
 
-                if (ModContent.GetInstance<ConsolariaConfig>().genderRestrictShopEnabled) {
-                    shop.Add(ModContent.ItemType<Content.Items.Vanity.GeorgesHat>(), isMaleCondition);
-                    shop.Add(ModContent.ItemType<Content.Items.Vanity.GeorgesTuxedoShirt>(), isMaleCondition);
-                    shop.Add(ModContent.ItemType<Content.Items.Vanity.GeorgesTuxedoPants>(), isMaleCondition);
-                    shop.Add(ModContent.ItemType<Content.Items.Vanity.FabulousRibbon>(), womanMoment);
-                    shop.Add(ModContent.ItemType<Content.Items.Vanity.FabulousDress>(), womanMoment);
-                    shop.Add(ModContent.ItemType<Content.Items.Vanity.FabulousSlippers>(), womanMoment);
-                }
-                else {
-                    shop.Add(ModContent.ItemType<Content.Items.Vanity.GeorgesHat>(), Condition.BloodMoon);
-                    shop.Add(ModContent.ItemType<Content.Items.Vanity.GeorgesTuxedoShirt>(), Condition.BloodMoon);
-                    shop.Add(ModContent.ItemType<Content.Items.Vanity.GeorgesTuxedoPants>(), Condition.BloodMoon);
-                    shop.Add(ModContent.ItemType<Content.Items.Vanity.FabulousRibbon>(), Condition.BloodMoon);
-                    shop.Add(ModContent.ItemType<Content.Items.Vanity.FabulousDress>(), Condition.BloodMoon);
-                    shop.Add(ModContent.ItemType<Content.Items.Vanity.FabulousSlippers>(), Condition.BloodMoon);
-                }
+                //if (ModContent.GetInstance<ConsolariaConfig>().genderRestrictShopEnabled) {
+                //    shop.Add(ModContent.ItemType<Content.Items.Vanity.GeorgesHat>(), isMaleCondition);
+                //    shop.Add(ModContent.ItemType<Content.Items.Vanity.GeorgesTuxedoShirt>(), isMaleCondition);
+                //    shop.Add(ModContent.ItemType<Content.Items.Vanity.GeorgesTuxedoPants>(), isMaleCondition);
+                //    shop.Add(ModContent.ItemType<Content.Items.Vanity.FabulousRibbon>(), womanMoment);
+                //    shop.Add(ModContent.ItemType<Content.Items.Vanity.FabulousDress>(), womanMoment);
+                //    shop.Add(ModContent.ItemType<Content.Items.Vanity.FabulousSlippers>(), womanMoment);
+                //}
+                //else {
+                //    shop.Add(ModContent.ItemType<Content.Items.Vanity.GeorgesHat>(), Condition.BloodMoon);
+                //    shop.Add(ModContent.ItemType<Content.Items.Vanity.GeorgesTuxedoShirt>(), Condition.BloodMoon);
+                //    shop.Add(ModContent.ItemType<Content.Items.Vanity.GeorgesTuxedoPants>(), Condition.BloodMoon);
+                //    shop.Add(ModContent.ItemType<Content.Items.Vanity.FabulousRibbon>(), Condition.BloodMoon);
+                //    shop.Add(ModContent.ItemType<Content.Items.Vanity.FabulousDress>(), Condition.BloodMoon);
+                //    shop.Add(ModContent.ItemType<Content.Items.Vanity.FabulousSlippers>(), Condition.BloodMoon);
+                //}
+
+                shop.Add(ModContent.ItemType<Content.Items.Vanity.GeorgesHat>(), Condition.BloodMoon);
+                shop.Add(ModContent.ItemType<Content.Items.Vanity.GeorgesTuxedoShirt>(), Condition.BloodMoon);
+                shop.Add(ModContent.ItemType<Content.Items.Vanity.GeorgesTuxedoPants>(), Condition.BloodMoon);
+                shop.Add(ModContent.ItemType<Content.Items.Vanity.FabulousRibbon>(), Condition.BloodMoon);
+                shop.Add(ModContent.ItemType<Content.Items.Vanity.FabulousDress>(), Condition.BloodMoon);
+                shop.Add(ModContent.ItemType<Content.Items.Vanity.FabulousSlippers>(), Condition.BloodMoon);
 
                 shop.Add(ModContent.ItemType<Content.Items.Vanity.AlpineHat>(), oktoberfestCondition);
                 shop.Add(ModContent.ItemType<Content.Items.Vanity.Lederweste>(), oktoberfestCondition);

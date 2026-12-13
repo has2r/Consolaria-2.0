@@ -2020,16 +2020,6 @@ Mods: {
 					Tooltip: If enabled, the Ancient Hero set can be crafted using Silk and Purple Thread in a Loom instead of shimmering
 				}
 
-				genderRestrictShopEnabled: {
-					Label: Restrict George's set and Fabulous set by player's gender
-					Tooltip:
-						'''
-						If enabled, the relevant sets will only appear in Clothier's shop during Blood Moon if player has a certain gender
-						Male - George's set
-						Female - Fabulous set
-						'''
-				}
-
 				pyramidEnabled: {
 					Label: Guaranteed pyramid
 					Tooltip: If enabled, at least 1 pyramid will always generate in the world

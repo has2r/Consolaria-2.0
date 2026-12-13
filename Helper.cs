@@ -22,6 +22,35 @@ using static Consolaria.Helper;
 namespace Consolaria;
 
 public static class Helper {
+    public static void ExcludeFrom(Item[] array, out short position, params short[] remove) {
+        int length = remove.Length;
+        position = 0;
+        while (length > 0) {
+            int i2 = 0;
+            for (int i = 0; i < array.Length; i++) {
+                Item elem = array[i];
+                if (elem != null && remove.Contains((short)elem.type)) {
+                    i2 = i;
+                    position = (short)i2;
+                    break;
+                }
+            }
+            RemoveAtAndShiftOther(array, (short)i2);
+            length--;
+        }
+    }
+
+    public static void RemoveAtAndShiftOther(Item[] array, short from) {
+        if (from <= 0) {
+            return;
+        }
+        for (int i = from; i < array.Length; i++) {
+            if (i + 1 < array.Length - 1) {
+                array[i] = array[i + 1];
+            }
+        }
+    }
+
     public static bool HasEquipped<T>(this Player player, EquipType equipType) where T : ModItem {
         int check = -1;
         switch (equipType) {

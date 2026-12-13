@@ -47,7 +47,7 @@ namespace Consolaria.Content.Structures {
 
         public override void ClearWorld() {
             HeartShrinePositions?.Clear();
-            HeartShrinePositions = null;
+            HeartShrinePositions = [];
         }
 
         public override void SaveWorldData(TagCompound tag) {

@@ -2065,6 +2065,11 @@ Mods: {
 				FriendlyName: Даёт удачи
 				Description: Пригласить Мак МаниПэнтса в свой мир и инвестировать три дня подряд.
 			}
+
+			HeartShrineAchievement: {
+				FriendlyName: Тепло посреди холода
+				Description: Отыскать святилище-сердце в ледяных пещерах.
+			}
 		}
 
 		Emotes: {

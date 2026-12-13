@@ -2077,6 +2077,11 @@ Mods: {
 				FriendlyName: Luckrative Deal
 				Description: Invite McMoneyPants to your world and invest for three consecutive days.
 			}
+
+			HeartShrineAchievement: {
+				FriendlyName: Warmth in the Cold
+				Description: Discover a heart shrine in the icy depths.
+			}
 		}
 
 		Emotes: {

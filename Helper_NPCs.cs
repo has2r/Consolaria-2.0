@@ -11,6 +11,8 @@ using Terraria.ModLoader;
 namespace Consolaria;
 
 public static class Helper_NPCs {
+    public static bool CanActivateOnHitEffects(this NPC npc) => !npc.immortal && npc.lifeMax > 5;
+
     public static void KillNPC(this NPC npc) {
         npc.active = false;
         npc.life = -1;

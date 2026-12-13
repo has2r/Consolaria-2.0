@@ -51,9 +51,10 @@ namespace Consolaria.Content.Structures {
         }
 
         public override void SaveWorldData(TagCompound tag) {
-            if (HeartShrinePositions.Count > 0) {
-                tag["heartShrineNeedsSaving"] = true;
+            bool needsSaving = HeartShrinePositions.Count > 0;
+            tag["heartShrineNeedsSaving"] = needsSaving;
 
+            if (needsSaving) {
                 tag["heartShrineCount"] = (byte)HeartShrinePositions.Count;
 
                 byte i = 0;
@@ -68,7 +69,8 @@ namespace Consolaria.Content.Structures {
         public override void LoadWorldData(TagCompound tag) {
             HeartShrinePositions ??= [];
 
-            if (tag.ContainsKey("heartShrineNeedsSaving")) {
+            bool needsSaving = tag.ContainsKey("heartShrineNeedsSaving");
+            if (needsSaving) {
                 byte count = tag.GetByte("heartShrineCount");
                 if (count > 0) {
                     for (int i = 0; i < count; i++) {

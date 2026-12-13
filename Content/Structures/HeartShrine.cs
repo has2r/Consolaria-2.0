@@ -1,20 +1,76 @@
 ﻿using Consolaria.Common;
+using Consolaria.Content.Achievements;
 using Consolaria.Content.Items.Accessories;
 using Consolaria.Content.Items.Pets;
 using Consolaria.Content.Items.Weapons.Ammo;
 
 using Microsoft.Xna.Framework;
-
+using System;
 using System.Collections.Generic;
 
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.IO;
 using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
 using Terraria.WorldBuilding;
 
 namespace Consolaria.Content.Structures {
+    public class HeartShrine_HandleAchievementGetting : ModPlayer {
+        public override void PostUpdate() {
+            if (Main.dedServ) {
+                return;
+            }
+
+            if (ModContent.GetInstance<HeartShrineAchievement>().Condition.IsCompleted) {
+                return;
+            }
+
+            foreach (Point16 heartShrinePosition in HeartShrine.HeartShrinePositions) {
+                Vector2 heartShrineWorldPosition = heartShrinePosition.ToWorldCoordinates();
+                heartShrineWorldPosition += Vector2.One * 8f;
+
+                if (heartShrineWorldPosition.DistanceSQ(Player.GetPlayerCorePoint()) < MathF.Pow(316f, 2)) {
+                    ModContent.GetInstance<HeartShrineAchievement>().Condition.Complete();
+
+                    break;
+                }
+            }
+        }
+    }
+
     public class HeartShrine : ModSystem {
+        public static List<Point16> HeartShrinePositions { get; private set; } = null;
+
+        public override void ClearWorld() {
+            HeartShrinePositions?.Clear();
+            HeartShrinePositions = null;
+        }
+
+        public override void SaveWorldData(TagCompound tag) {
+            tag["heartShrineCount"] = (byte)HeartShrinePositions.Count;
+            if (HeartShrinePositions.Count > 0) {
+                byte i = 0;
+                foreach (Point16 point in HeartShrinePositions) {
+                    tag["heartShrineX" + i] = (short)point.X;
+                    tag["heartShrineY" + i] = (short)point.Y;
+                    i++;
+                }
+            }
+        }
+
+        public override void LoadWorldData(TagCompound tag) {
+            HeartShrinePositions ??= [];
+
+            byte count = tag.GetByte("heartShrineCount");
+            if (count > 0) {
+                for (int i = 0; i < count; i++) {
+                    HeartShrinePositions.Add(new Point16(tag.GetAsShort("heartShrineX" + i), tag.GetAsShort("heartShrineY" + i)));
+                }
+            }
+        }
+
         public override void ModifyWorldGenTasks(List<GenPass> tasks, ref double totalWeight) {
             int index = tasks.FindIndex(genpass => genpass.Name.Equals("Micro Biomes"));
             if (index != -1) {
@@ -96,6 +152,9 @@ namespace Consolaria.Content.Structures {
 
                 WorldGen.PlaceChest(heartShrinePositionX + 16, heartShrinePositionY + 15, 21, false, 11);
                 int chestIndex = Chest.FindChest(heartShrinePositionX + 16, heartShrinePositionY + 14);
+
+                HeartShrine.HeartShrinePositions.Add(new Point16(heartShrinePositionX + 16, heartShrinePositionY + 14));
+
                 if (chestIndex != -1)
                     AddHeartShrineLoot(Main.chest[chestIndex].item);
 

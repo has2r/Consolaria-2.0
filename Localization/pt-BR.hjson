@@ -3,7 +3,6 @@ Mods: {
 		// OcramSummonCondition: ""
 		// EternalHorrorSummonCondition: in a Legendary world
 		// CantUseSusSkull: "'It has no effect in this world'"
-		// ConsolariaDev: "'Great for impersonating Consolaria devs? Sure!'"
 		// Credits: Consolaria Credits
 		// Credits_Terraria: Terraria Credits
 		// Ty: "[w/0:Thank you for playing!]"
@@ -1638,77 +1637,16 @@ Mods: {
 
 			SuspiciousLookingSkull_EternalHorror: {
 				// DisplayName: Suspicious Looking Skull
-				// Tooltip: Summons Emperor of Darkness
-			}
-
-			SerorkBreastplate: {
-				// DisplayName: CREDITS
-				// Tooltip: ""
-			}
-
-			SerorkGreaves: {
-				// DisplayName: CREDITS
-				// Tooltip: ""
-			}
-
-			SerorkHelmet: {
-				// DisplayName: CREDITS
-				// Tooltip: ""
-			}
-
-			SerorkMask: {
-				// DisplayName: CREDITS
-				// Tooltip: ""
-			}
-
-			PeegeonCape: {
-				// DisplayName: CREDITS
-				// Tooltip: ""
-			}
-
-			PeegeonChestguard: {
-				// DisplayName: CREDITS
-				// Tooltip: ""
-			}
-
-			PeegeonGreaves: {
-				// DisplayName: CREDITS
-				// Tooltip: ""
-			}
-
-			PeegeonHood: {
-				// DisplayName: CREDITS
-				// Tooltip: ""
-			}
-
-			EldritchRing: {
-				// DisplayName: CREDITS
-				// Tooltip: ""
-			}
-
-			Has2rJacket: {
-				// DisplayName: CREDITS
-				// Tooltip: ""
-			}
-
-			Has2rMask: {
-				// DisplayName: CREDITS
-				// Tooltip: ""
-			}
-
-			Has2rPants: {
-				// DisplayName: CREDITS
-				// Tooltip: ""
-			}
-
-			Has2rShades: {
-				// DisplayName: CREDITS
-				// Tooltip: ""
+				/* Tooltip:
+					'''
+					Summons ???
+					'You really shouldn't'
+					''' */
 			}
 
 			ConfettiGun_UI: {
-				// DisplayName: CREDITS
-				// Tooltip: ""
+				DisplayName: ""
+				Tooltip: ""
 			}
 
 			ArchWyvernKite: {
@@ -2111,11 +2049,6 @@ Mods: {
 				oktoberLocksEnabled: {
 					Label: Item Decorativo de Cachos Oktober
 					Tooltip: Se ativado, os Cachos da Oktober estarão disponíveis para compra com o Alfaiate durante a Oktoberfest
-				}
-
-				mythicalWyvernKiteVanillaDropruleEnabled: {
-					Label: Regra de Drop Padrão para a Pipa de Serpezinha Mítica
-					Tooltip: Se ativado, a Pipa de Serpe Mítica terá 4% de chance de ser obtido da Serpe Mítica durante os Dias Ventosos, em vez de ser obtido no Envelope Vermelho
 				}
 
 				heartbeatariaIntegrationEnabled: {

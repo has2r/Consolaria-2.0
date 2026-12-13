@@ -3,7 +3,6 @@ Mods: {
 		// OcramSummonCondition: ""
 		// EternalHorrorSummonCondition: in a Legendary world
 		// CantUseSusSkull: "'It has no effect in this world'"
-		// ConsolariaDev: "'Great for impersonating Consolaria devs? Sure!'"
 		// Credits: Consolaria Credits
 		// Credits_Terraria: Terraria Credits
 		// Ty: "[w/0:Thank you for playing!]"
@@ -1653,7 +1652,11 @@ Mods: {
 
 			SuspiciousLookingSkull_EternalHorror: {
 				// DisplayName: Suspicious Looking Skull
-				// Tooltip: Summons Emperor of Darkness
+				/* Tooltip:
+					'''
+					Summons ???
+					'You really shouldn't'
+					''' */
 			}
 
 			SerorkBreastplate: {
@@ -1722,8 +1725,8 @@ Mods: {
 			}
 
 			ConfettiGun_UI: {
-				// DisplayName: CREDITS
-				// Tooltip: ""
+				DisplayName: ""
+				Tooltip: ""
 			}
 
 			ArchWyvernKite: {
@@ -2126,11 +2129,6 @@ Mods: {
 				oktoberLocksEnabled: {
 					Label: Objeto de Vanidad Trenzas de Oktober
 					Tooltip: Si está habilitado, las trenzas de Oktober serán disponibles para comprar con el Buhonero durante Oktoberfest
-				}
-
-				mythicalWyvernKiteVanillaDropruleEnabled: {
-					Label: Obtención Vanilla de Cometa de Guiverno Mitológico
-					Tooltip: Si está habilitado, la cometa de guiverno mitológico tendra un 4% de probabilidad de ser soltada por un Guiverno Mitológico durante los dias ventosos en vez de ser obtenida de los sobres rojos
 				}
 
 				heartbeatariaIntegrationEnabled: {

@@ -3,7 +3,6 @@ Mods: {
 		OcramSummonCondition: ""
 		EternalHorrorSummonCondition: in a Legendary world
 		CantUseSusSkull: "'It has no effect in this world'"
-		ConsolariaDev: "'Great for impersonating Consolaria devs? Sure!'"
 		Credits: Consolaria Credits
 		Credits_Terraria: Terraria Credits
 		Ty: "[w/0:Thank you for playing!]"
@@ -1597,76 +1596,15 @@ Mods: {
 
 			SuspiciousLookingSkull_EternalHorror: {
 				DisplayName: Suspicious Looking Skull
-				Tooltip: Summons Emperor of Darkness
-			}
-
-			SerorkBreastplate: {
-				DisplayName: CREDITS
-				Tooltip: ""
-			}
-
-			SerorkGreaves: {
-				DisplayName: CREDITS
-				Tooltip: ""
-			}
-
-			SerorkHelmet: {
-				DisplayName: CREDITS
-				Tooltip: ""
-			}
-
-			SerorkMask: {
-				DisplayName: CREDITS
-				Tooltip: ""
-			}
-
-			PeegeonCape: {
-				DisplayName: CREDITS
-				Tooltip: ""
-			}
-
-			PeegeonChestguard: {
-				DisplayName: CREDITS
-				Tooltip: ""
-			}
-
-			PeegeonGreaves: {
-				DisplayName: CREDITS
-				Tooltip: ""
-			}
-
-			PeegeonHood: {
-				DisplayName: CREDITS
-				Tooltip: ""
-			}
-
-			EldritchRing: {
-				DisplayName: CREDITS
-				Tooltip: ""
-			}
-
-			Has2rJacket: {
-				DisplayName: CREDITS
-				Tooltip: ""
-			}
-
-			Has2rMask: {
-				DisplayName: CREDITS
-				Tooltip: ""
-			}
-
-			Has2rPants: {
-				DisplayName: CREDITS
-				Tooltip: ""
-			}
-
-			Has2rShades: {
-				DisplayName: CREDITS
-				Tooltip: ""
+				Tooltip:
+					'''
+					Summons ???
+					'You really shouldn't'
+					'''
 			}
 
 			ConfettiGun_UI: {
-				DisplayName: CREDITS
+				DisplayName: ""
 				Tooltip: ""
 			}
 
@@ -2000,7 +1938,7 @@ Mods: {
 			EternalHorrorScythe.DisplayName: Supreme Demon Scythe
 			EternalHorrorLaser_Big.DisplayName: Lethal Laser
 			EternalHorrorLaser_Holdout.DisplayName: ""
-			ConfettiGun_UI_Shot.DisplayName: Confetti Gun
+			ConfettiGun_UI_Shot.DisplayName: ""
 			EternalLaser_Remade.DisplayName: Eternal Laser
 			FlamethrowerShotCopy.DisplayName: Flamethrower Shot Copy
 			EternalScythe_Remade.DisplayName: Eternal Scythe
@@ -2070,11 +2008,6 @@ Mods: {
 				oktoberLocksEnabled: {
 					Label: Oktober Locks vanity item
 					Tooltip: If enabled, the Oktober Locks will be available to buy from Clothier during Oktoberfest
-				}
-
-				mythicalWyvernKiteVanillaDropruleEnabled: {
-					Label: Mythical Wyvern Kite vanilla droprule
-					Tooltip: If enabled, Mythical Wyvern Kite will have a 4% chance to be dropped from Mythical Wyvern during the Windy Days instead of being obtained from Red Envelope
 				}
 
 				heartbeatariaIntegrationEnabled: {

@@ -100,12 +100,12 @@ namespace Consolaria.Content.Items.Summons {
         }
 
         public override void SetDefaults() {
-            int width = 18; int height = 22;
+            int width = 22; int height = 26;
             Item.Size = new Vector2(width, height);
 
             Item.maxStack = Item.CommonMaxStack;
 
-            Item.value = Item.sellPrice(gold: 10);
+            Item.value = Item.sellPrice(gold: 28);
             Item.rare = ItemRarityID.Red;
 
             Item.useAnimation = 45;

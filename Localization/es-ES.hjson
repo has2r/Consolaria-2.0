@@ -2192,8 +2192,13 @@ Mods: {
 			}
 
 			WiensbrauAchievement: {
-				// FriendlyName: Wiensbrau Achievement
-				// Description: Mods.Consolaria.Achievements.WiensbrauAchievement.Description
+				// FriendlyName: Bräu and Brawn
+				// Description: Survive a deadly attack with the power of Wiesnbräu.
+			}
+
+			McMoneypantsAchievement: {
+				// FriendlyName: Luckrative Deal
+				// Description: Invite McMoneyPants to your world and invest for three consecutive days.
 			}
 		}
 

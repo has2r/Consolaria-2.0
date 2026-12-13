@@ -17,5 +17,5 @@ public sealed class WiensbrauAchievement : ModAchievement {
 
     public override Position GetDefaultPosition() => new After("LUCKY_BREAK");
 
-    //public override Position GetAdvisorPosition() => new After("LUCKY_BREAK");
+    public override Position GetAdvisorPosition() => ModAchievement.AfterLastAdvisorAchievement;
 }

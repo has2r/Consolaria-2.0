@@ -29,7 +29,7 @@ namespace Consolaria.Content.Buffs {
             }
 
             int damage = info.Damage * 2;
-            if (damage >= Player.statLife) {
+            if (damage >= Player.statLife && !Main.dedServ) {
                 ModContent.GetInstance<WiensbrauAchievement>().Condition.Complete();
             }
         }

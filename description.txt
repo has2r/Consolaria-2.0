@@ -9,6 +9,7 @@ This includes:
 - Exclusive vanity items - including the Horned God set, George's set & many others
 - A variety of ported pets, complete with extra animations
 - Mc MoneyPants NPC
+- 7 achievements to unlock
 - Emperor of Darkness - an optional endgame rework of the Ocram fight
 - Cross-mod content for Thorium Mod's Bard, Healer and Thrower classes
 - Support for Boss Checklist, Fargo's Mutant Mod, Achievement Mod, Music Display and Munchies

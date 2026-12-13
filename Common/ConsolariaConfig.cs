@@ -48,10 +48,6 @@ namespace Consolaria.Common {
         [ReloadRequired]
         public bool originalAncientHeroSetRecipeEnabled;
 
-        [DefaultValue(false)]
-        [ReloadRequired]
-        public bool mythicalWyvernKiteVanillaDropruleEnabled;
-
         [DefaultValue(true)]
         [ReloadRequired]
         public bool tizonaZenithIntegrationEnabled;

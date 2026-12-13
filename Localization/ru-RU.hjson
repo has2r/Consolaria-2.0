@@ -473,7 +473,7 @@ Mods: {
 					Увеличивает стрелковый урон на 15%
 					Увеличивает скорость передвижения на 27%
 					Даёт 15% шанс не потратить боеприпасы
-					''' 
+					'''
 			}
 
 			TitanMail: {
@@ -555,7 +555,7 @@ Mods: {
 					Увеличивает максимальное количество миньонов на 2
 					Увеличивает максимальное количество стражей на 1
 					Увеличивает урон призывателя на 27%
-					''' 
+					'''
 			}
 
 			AlbinoAntlionBanner: {
@@ -1830,7 +1830,7 @@ Mods: {
 
 			EternalServant: {
 				DisplayName: Тёмный прислужник
-				Bestiary:  Эти злобные существа, порождённые Императором Тьмы, готовы защищать своего хозяина любыми способами.
+				Bestiary: Эти злобные существа, порождённые Императором Тьмы, готовы защищать своего хозяина любыми способами.
 			}
 
 			EyeOfTheEnd: {
@@ -1927,6 +1927,7 @@ Mods: {
 			SeraphimHeal.DisplayName: Лечение серафима
 			SirenSeaCreature.DisplayName: Морское существо сирены
 			AlbinoRunt.DisplayName: Альбинос-недоросток
+			// .DisplayName: ""
 			EternalHorrorLaser.DisplayName: Смертельный лазер
 			EternalHorrorCloneExplosion.DisplayName: Демонический взрыв
 			EternalHorrorCloneExplosionSkull.DisplayName: Ужасающий череп

@@ -856,7 +856,7 @@ sealed partial class EternalHorror : ModNPC {
 
             float offsetFactor = 1f;
 
-            if (!NPC.HasValidTarget || _allPlayersAreDead || Dead) {
+            if (_allPlayersAreDead || Dead) {
                 offsetFactor *= 0f;
             }
 
@@ -869,7 +869,7 @@ sealed partial class EternalHorror : ModNPC {
                     lerpValue = 0.125f;
                 }
 
-                //if (!NPC.HasValidTarget || _allPlayersAreDead || Dead) {
+                //if (_allPlayersAreDead || Dead) {
                 //    angle *= 0f;
                 //}
 

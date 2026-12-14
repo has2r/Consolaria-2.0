@@ -142,6 +142,8 @@ sealed partial class EternalHorror : ModNPC {
     private float _shouldDoScytheAttackValue, _shouldDoSpiralAttackValue, _shouldDoBigLaserAttackValue;
     private float _shouldBurstLaserAfter;
 
+    private float _offsetFactor;
+
     internal Vector2 _targetPosition, _targetVelocity;
 
     private float _ai4, _ai5;
@@ -854,10 +856,11 @@ sealed partial class EternalHorror : ModNPC {
 
             result += rotationStep * 45f * (_eyeScale - 1f);
 
-            float offsetFactor = 1f;
-
             if (_allPlayersAreDead || Dead) {
-                offsetFactor *= 0f;
+                _offsetFactor = Helper.Approach(_offsetFactor, 0f, 0.125f);
+            }
+            else {
+                _offsetFactor = Helper.Approach(_offsetFactor, 1f, 0.125f);
             }
 
             if (angle == -10f) {
@@ -877,7 +880,7 @@ sealed partial class EternalHorror : ModNPC {
                 angle = _eyeAngle2;
             }
             Vector2 angleToPlayer = Vector2.UnitX.RotatedBy(angle);
-            result += angleToPlayer * 7.5f * offsetFactor * eyeScale;
+            result += angleToPlayer * 7.5f * _offsetFactor * eyeScale;
 
             if (!forDrawing) {
                 result -= rotationStep * 45f * eyeScale;

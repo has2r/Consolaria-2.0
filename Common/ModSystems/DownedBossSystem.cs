@@ -99,6 +99,7 @@ namespace Consolaria.Common.ModSystems {
         private void On_Main_LoadWorlds(On_Main.orig_LoadWorlds orig) {
             orig();
 
+            if (DownedBossSystem.downedEternalHorror)
             {
                 for (int i = 0; i < Main.WorldList.Count; i++) {
                     if (Main.WorldList[i].ForTheWorthy) {

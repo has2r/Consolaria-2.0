@@ -934,7 +934,7 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
             _opacity2 = MathHelper.Clamp(_opacity2 + num2 * (float)_wantsToBeSeen.ToDirectionInt(), 0f, 1f);
         }
         if (_opacity < 0.75f && _opacity2 < 0.75f && !_wantsToBeSeen) {
-            if (_isActive && !CreditsRollEvent.IsEventOngoing) {
+            if (_isActive && !CreditsRollEvent.IsEventOngoing && NPC.downedMoonlord) {
                 CreditsRollEvent.TryStartingCreditsRoll();
             }
             //_isActive = false;

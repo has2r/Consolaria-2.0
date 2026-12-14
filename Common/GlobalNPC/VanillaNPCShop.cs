@@ -1,5 +1,6 @@
 ﻿using Consolaria.Common.ModSystems;
 using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -23,10 +24,14 @@ namespace Consolaria.Common {
                 return;
             }
 
-            short[] planterBoxes = [ItemID.FamiliarWig, ItemID.FamiliarShirt, ItemID.FamiliarPants,
+            int itemInShopCount = items.Where(x => !x.IsEmpty()).Count();
+
+            if (itemInShopCount >= 40) {
+                short[] planterBoxes = [ItemID.FamiliarWig, ItemID.FamiliarShirt, ItemID.FamiliarPants,
                                     ItemID.ClownHat, ItemID.ClownShirt, ItemID.ClownPants];
-            if (Main.bloodMoon) {
-                Helper.ExcludeFrom(items, out short position, planterBoxes);
+                if (Main.bloodMoon) {
+                    Helper.ExcludeFrom(items, out short position, planterBoxes);
+                }
             }
         }
 

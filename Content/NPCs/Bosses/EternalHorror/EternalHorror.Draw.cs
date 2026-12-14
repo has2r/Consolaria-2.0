@@ -395,11 +395,14 @@ sealed partial class EternalHorror : ModNPC {
     public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor) {
         if (Init || NPC.IsABestiaryIconDummy) {
             drawColor = NPC.GetNPCColorTintedByBuffs(npcColor: drawColor);
+            Color drawColor2 = drawColor;
             drawColor = Color.Lerp(drawColor, Color.White, 1f);
+            drawColor2 = Color.Lerp(drawColor, Color.White, 0.75f);
 
             drawColor = Color.Lerp(drawColor, CloneStateEffectColor, СloneStateEffectOpacity);
+            drawColor2 = Color.Lerp(drawColor, CloneStateEffectColor, СloneStateEffectOpacity);
 
-            Draw(spriteBatch, screenPos, drawColor * NPC.Opacity, drawColor, rayOpacity: 1f - SecondPhaseOpacity);
+            Draw(spriteBatch, screenPos, drawColor * NPC.Opacity, drawColor2, rayOpacity: 1f - SecondPhaseOpacity);
         }
 
         return false;

@@ -494,7 +494,7 @@ sealed class EternalServant : ModNPC {
     public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor) {
         if (EternalHorror.CanDrawOnTopOfBlinking || !NPC.AnyNPCs(EternalHorror.SelfType) || NPC.IsABestiaryIconDummy) {
             drawColor = NPC.GetNPCColorTintedByBuffs(npcColor: drawColor);
-            drawColor = Color.Lerp(drawColor, Color.White, 0.375f);
+            drawColor = Color.Lerp(drawColor, Color.White, 0.5f);
 
             //if (EternalHorror.CanDrawOnTopOfBlinking) {
             //    drawColor *= 0.875f;
@@ -618,7 +618,7 @@ sealed class EternalServant : ModNPC {
                 float scale2 = MathHelper.Lerp(3.5f, 1f, appearanceFactor);
                 Color color2 = drawColor;
                 color2 = color2.MultiplyRGBA(Color.Lerp(EternalHorror.MainPurpleColor, Color.White, 0f));
-                color2 = color2.MultiplyRGBA(Color.Lerp(EternalHorror.MainPurpleColor, Color.White, 0.75f));
+                color2 = color2.MultiplyRGBA(Color.Lerp(EternalHorror.MainPurpleColor, Color.White, 0.5f));
                 color2 = color2.MultiplyAlpha(0.5f);
                 color2 *= 1f - appearanceFactor;
                 color2 *= Utils.GetLerpValue(0f, 0.125f, appearanceFactor, true);

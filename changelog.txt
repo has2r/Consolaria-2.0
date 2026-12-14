@@ -6,6 +6,7 @@
 - Updated existing achievement sprites
 - Updated the Consolaria logo and mod icon
 - Updated the Otherworldly Lepus and Turkor tracks by Jteoh
+- Replaced the temporary Otherworldly Ocram track by Jteoh with Delicious Saturn's Ocram theme
 - Rebalanced health and damage scaling of all bosses and their minions
 - Improved the rendering of all enemies in the Bestiary
 - Boss and Wyvern health bars are now 1.5x larger and centered correctly

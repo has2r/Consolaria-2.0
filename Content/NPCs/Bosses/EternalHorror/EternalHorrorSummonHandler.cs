@@ -122,9 +122,9 @@ sealed class EternalHorrorSummonHandler : ModSystem {
         _eyeData = new EyeInfo[400];
         _soulData = new SoulInfo[400];
 
-        if (!Helper.IsServer()) {
-            Helper.NewMessage(Language.GetTextValue("Mods.Consolaria.EternalHorrorSpawnMessage"), new Color(50, 255, 130));
-        }
+        //if (!Helper.IsServer()) {
+        //    Helper.NewMessage(Language.GetTextValue("Mods.Consolaria.EternalHorrorSpawnMessage"), new Color(50, 255, 130));
+        //}
     }
 
     public override void Load() {

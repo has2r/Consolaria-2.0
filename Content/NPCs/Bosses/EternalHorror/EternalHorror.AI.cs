@@ -260,6 +260,8 @@ sealed partial class EternalHorror : ModNPC {
     public override bool PreAI() => base.PreAI();
 
     public override void AI() {
+        NPC.ShowNameOnHover = false;
+
         if (!EternalHorrorSummonHandler.EternalHorrorSummonEnded && !EternalHorrorSummonHandler.EternalHorrorShouldBeSummoned) {
             TargetPlayer();
             NPC.FaceTarget_New();
@@ -281,6 +283,8 @@ sealed partial class EternalHorror : ModNPC {
 
             return;
         }
+
+        NPC.ShowNameOnHover = true;
 
         //if (!Main.dedServ) {
         //    bool drank = !Main.swapMusic == Main.drunkWorld && !Main.remixWorld;

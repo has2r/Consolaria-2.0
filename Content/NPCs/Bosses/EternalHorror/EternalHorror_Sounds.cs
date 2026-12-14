@@ -139,13 +139,13 @@ sealed partial class EternalHorror : ModNPC {
         Helper.GetSoundAndAdjust(_spiralSoundSlot, (result) => {
             result.Stop();
         });
-        for (int i = 0; i < _ambientSoundSlots.Length; i++) {
-            if (_ambientSoundSlots[i].Time > 0) {
-                Helper.GetSoundAndAdjust(_ambientSoundSlots[i].SlotID, (result) => {
-                    result.Stop();
-                });
-            }
-        }
+        //for (int i = 0; i < _ambientSoundSlots.Length; i++) {
+        //    if (_ambientSoundSlots[i].Time > 0) {
+        //        Helper.GetSoundAndAdjust(_ambientSoundSlots[i].SlotID, (result) => {
+        //            result.Stop();
+        //        });
+        //    }
+        //}
     }
 
     private void AdjustSoundPositions() {

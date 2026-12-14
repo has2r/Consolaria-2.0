@@ -345,8 +345,6 @@ sealed partial class EternalHorror : ModNPC {
         else {
             EternalHorrorSummonHandler.Blackening_ForDeath = Helper.Approach(EternalHorrorSummonHandler.Blackening_ForDeath, 1f, 1 / 60f * 0.75f);
             if (EternalHorrorSummonHandler.Blackening_ForDeath >= 1f) {
-                StopAllSounds();
-
                 NPC.KillNPC();
                 foreach (NPC npc in Main.ActiveNPCs) {
                     if (npc.type == ModContent.NPCType<EternalServant>()) {
@@ -364,6 +362,8 @@ sealed partial class EternalHorror : ModNPC {
         if (!Dead) {
             DeactivateAllStates();
             if (!HasActiveState<DeathState>()) {
+                StopAllSounds();
+
                 PlayDeathRoarSound();
                 if (!DownedBossSystem.downedEternalHorror)
                 {

@@ -39,26 +39,27 @@ Mods: {
 			4: Obesedog
 			5: Nokilos
 			6: MeuRan
-			7: OrcaRequiem
-			8: minichibis
-			9: cleo.
-			10: Lion8cake
-			11: Gaerzi
-			12: kittenchilly
+			7: shekel
+			8: OrcaRequiem
+			9: minichibis
+			10: cleo.
+			11: ma3allim
+			12: Lion8cake
 		}
 
 		ConsolariaCreditsRollCategory_Contributors4: {
 		}
 
 		ConsolariaCreditsRollCategory_Contributors5: {
-			1: Efromomr
-			2: HenryChe
-			3: htoya23
-			4: alinahvoshch
-			5: Auraz
-			6: Ningunomas
-			7: KaffaZ
-			8: shekel
+			1: Gaerzi
+			2: kittenchilly
+			3: Efromomr
+			4: HenryChe
+			5: htoya23
+			6: alinahvoshch
+			7: Auraz
+			8: Ningunomas
+			9: KaffaZ
 		}
 
 		EternalHorrorSpawnMessage: Your inner fears begin to reveal themselves...

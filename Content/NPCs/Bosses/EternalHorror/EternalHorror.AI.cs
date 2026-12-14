@@ -334,11 +334,13 @@ sealed partial class EternalHorror : ModNPC {
         UpdateCustomImmunityFrames();
 
         if (!_allPlayersAreDead) {
-            if (/*NPC.GetTargetPlayer().dead || */!NPC.HasValidTarget) {
-                TargetPlayer();
-                NPC.FaceTarget_New();
+            if (!Dead) {
                 if (/*NPC.GetTargetPlayer().dead || */!NPC.HasValidTarget) {
-                    _allPlayersAreDead = true;
+                    TargetPlayer();
+                    NPC.FaceTarget_New();
+                    if (/*NPC.GetTargetPlayer().dead || */!NPC.HasValidTarget) {
+                        _allPlayersAreDead = true;
+                    }
                 }
             }
         }

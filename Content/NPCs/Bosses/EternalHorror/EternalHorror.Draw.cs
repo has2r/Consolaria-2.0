@@ -397,7 +397,7 @@ sealed partial class EternalHorror : ModNPC {
             drawColor = NPC.GetNPCColorTintedByBuffs(npcColor: drawColor);
             Color drawColor2 = drawColor;
             drawColor = Color.Lerp(drawColor, Color.White, 1f);
-            drawColor2 = Color.Lerp(drawColor2, Color.White, 0.5f);
+            drawColor2 = Color.Lerp(drawColor2, Color.White, 0.75f);
 
             drawColor = Color.Lerp(drawColor, CloneStateEffectColor, СloneStateEffectOpacity);
             drawColor2 = Color.Lerp(drawColor2, CloneStateEffectColor, СloneStateEffectOpacity);

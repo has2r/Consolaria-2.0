@@ -83,8 +83,9 @@ namespace Consolaria.Common.ModSystems {
             {
                 //if (!_canAppendNewUIElement[data.UniqueId])
                 {
-                    UIImage_OcramCrown element = new UIImage_OcramCrown(Main.Assets.Request<Texture2D>("Images/UI/IconCompletion")) {
-                        Top = new StyleDimension(-10f, 0f),
+                    UIImage_OcramCrown element = new UIImage_OcramCrown(ModContent.Request<Texture2D>("Consolaria/Assets/Textures/EternalHorrorIconCompletion"),
+                                                                        ModContent.Request<Texture2D>("Consolaria/Assets/Textures/EternalHorrorIconCompletion_Eye")) {
+                        Top = new StyleDimension(-10f - 6f, 0f),
                         Left = new StyleDimension(-3f, 0f),
                         IgnoresMouseInteraction = true
                     };

@@ -494,7 +494,7 @@ sealed class EternalServant : ModNPC {
     public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor) {
         if (EternalHorror.CanDrawOnTopOfBlinking || !NPC.AnyNPCs(EternalHorror.SelfType) || NPC.IsABestiaryIconDummy) {
             drawColor = NPC.GetNPCColorTintedByBuffs(npcColor: drawColor);
-            drawColor = Color.Lerp(drawColor, Color.White, 0.5f);
+            drawColor = Color.Lerp(drawColor, Color.White, MathHelper.Lerp(0.375f, 0.5f, 0.5f));
 
             //if (EternalHorror.CanDrawOnTopOfBlinking) {
             //    drawColor *= 0.875f;

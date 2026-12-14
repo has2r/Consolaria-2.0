@@ -26,7 +26,7 @@ namespace Consolaria.Common {
 
             int itemInShopCount = items.Where(x => !x.IsEmpty()).Count();
 
-            if (itemInShopCount >= 40) {
+            if (itemInShopCount >= items.Length) {
                 short[] planterBoxes = [ItemID.FamiliarWig, ItemID.FamiliarShirt, ItemID.FamiliarPants,
                                     ItemID.ClownHat, ItemID.ClownShirt, ItemID.ClownPants];
                 if (Main.bloodMoon) {

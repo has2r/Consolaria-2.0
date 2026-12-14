@@ -857,10 +857,10 @@ sealed partial class EternalHorror : ModNPC {
             result += rotationStep * 45f * (_eyeScale - 1f);
 
             if (_allPlayersAreDead || Dead) {
-                _offsetFactor = Helper.Approach(_offsetFactor, 0f, 0.125f);
+                _offsetFactor = Helper.Approach(_offsetFactor, 0f, 1 / 60f);
             }
             else {
-                _offsetFactor = Helper.Approach(_offsetFactor, 1f, 0.125f);
+                _offsetFactor = Helper.Approach(_offsetFactor, 1f, 1 / 60f);
             }
 
             if (angle == -10f) {

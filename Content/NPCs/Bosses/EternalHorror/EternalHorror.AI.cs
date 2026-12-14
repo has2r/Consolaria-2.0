@@ -853,7 +853,7 @@ sealed partial class EternalHorror : ModNPC {
             result += rotationStep * 45f * (_eyeScale - 1f);
 
             if (angle == -10f) {
-                angle = result.AngleTo(NPC.GetTargetData().Center);
+                angle = result.AngleTo(_targetPosition);
 
                 float lerpValue = 1f;
                 if (LaserRotation != 0f) {
@@ -861,9 +861,9 @@ sealed partial class EternalHorror : ModNPC {
                     lerpValue = 0.125f;
                 }
 
-                if (!NPC.HasValidTarget || Dead) {
-                    angle *= 0f;
-                }
+                //if (!NPC.HasValidTarget || Dead) {
+                //    angle *= 0f;
+                //}
 
                 _eyeAngle2 = Utils.AngleLerp(_eyeAngle2, angle, lerpValue);
                 angle = _eyeAngle2;

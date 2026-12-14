@@ -913,7 +913,7 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
     }
 
     public override void Update(GameTime gameTime) {
-        Star.starfallBoost = 10f;
+        Star.starfallBoost = 5f;
 
         if (Main.gamePaused || !Main.hasFocus)
             return;
@@ -929,7 +929,7 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
             num2 *= 0.25f;
         }
 
-        _canPlayMusic = _wantsToBeSeen || GetOpacity() >= 0.625f;
+        _canPlayMusic = _currentTime >= _preparationTime && (_wantsToBeSeen || GetOpacity() >= 0.625f);
 
         _opacity = MathHelper.Clamp(_opacity + num * (float)_wantsToBeSeen.ToDirectionInt(), 0f, 1f);
         if (_currentTime > _preparationTime || !_wantsToBeSeen) {

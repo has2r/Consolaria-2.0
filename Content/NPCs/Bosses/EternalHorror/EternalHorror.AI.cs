@@ -500,7 +500,13 @@ sealed partial class EternalHorror : ModNPC {
                 continue;
             }
             int nextCloneAddedIndex = 0;
-            OnIterateActiveCloneData((ref cloneInfo) => nextCloneAddedIndex++);
+            for (int i = 0; i < _cloneData.Length; i++) {
+                ref CloneInfo cloneInfo = ref _cloneData[i];
+                if (cloneInfo.Active) {
+                    nextCloneAddedIndex++;
+                }
+            }
+            //OnIterateActiveCloneData((ref cloneInfo) => nextCloneAddedIndex++);
             if (nextCloneAddedIndex >= CLONECOUNTAVAILABLE) {
                 continue;
             }
@@ -594,9 +600,15 @@ sealed partial class EternalHorror : ModNPC {
     }
 
     public void PrepareLaserAttackForClones(ushort time) {
-        OnIterateActiveCloneData((ref cloneInfo) => {
-            cloneInfo.PrepareLaserAttack(time);
-        });
+        for (int i = 0; i < _cloneData.Length; i++) {
+            ref CloneInfo cloneInfo = ref _cloneData[i];
+            if (cloneInfo.Active) {
+                cloneInfo.PrepareLaserAttack(time);
+            }
+        }
+        //OnIterateActiveCloneData((ref cloneInfo) => {
+        //    cloneInfo.PrepareLaserAttack(time);
+        //});
     }
 
     private void UpdateClones() {
@@ -796,14 +808,14 @@ sealed partial class EternalHorror : ModNPC {
     }
 
     private delegate void RefAction<T>(ref T value);
-    private void OnIterateActiveCloneData(RefAction<CloneInfo> actionWithClone) {
-        for (int i = 0; i < _cloneData.Length; i++) {
-            ref CloneInfo cloneInfo = ref _cloneData[i];
-            if (cloneInfo.Active) {
-                actionWithClone(ref cloneInfo);
-            }
-        }
-    }
+    //private void OnIterateActiveCloneData(RefAction<CloneInfo> actionWithClone) {
+    //    for (int i = 0; i < _cloneData.Length; i++) {
+    //        ref CloneInfo cloneInfo = ref _cloneData[i];
+    //        if (cloneInfo.Active) {
+    //            actionWithClone(ref cloneInfo);
+    //        }
+    //    }
+    //}
 
     private void TargetPlayer(bool faceTarget = false) {
         NPC.TargetClosest(faceTarget: faceTarget);
@@ -1227,14 +1239,25 @@ sealed partial class EternalHorror : ModNPC {
     }
 
     private void PrepareCloneToExplode() {
-        OnIterateActiveCloneData((ref cloneInfo) => {
-            if (!cloneInfo.ShouldFade) {
-                cloneInfo.ShouldFade = true;
-                //cloneInfo.ForceFade();
+        for (int i = 0; i < _cloneData.Length; i++) {
+            ref CloneInfo cloneInfo = ref _cloneData[i];
+            if (cloneInfo.Active) {
+                if (!cloneInfo.ShouldFade) {
+                    cloneInfo.ShouldFade = true;
+                    //cloneInfo.ForceFade();
 
-                cloneInfo.ExplosionTime = CloneInfo.EXPLOSIONTIME;
+                    cloneInfo.ExplosionTime = CloneInfo.EXPLOSIONTIME;
+                }
             }
-        });
+        }
+        //OnIterateActiveCloneData((ref cloneInfo) => {
+        //    if (!cloneInfo.ShouldFade) {
+        //        cloneInfo.ShouldFade = true;
+        //        //cloneInfo.ForceFade();
+
+        //        cloneInfo.ExplosionTime = CloneInfo.EXPLOSIONTIME;
+        //    }
+        //});
     }
 
     private void DestroyLaser() {

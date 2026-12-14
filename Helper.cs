@@ -17,6 +17,8 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.Utilities;
 
+using System.Linq;
+
 using static Consolaria.Helper;
 
 namespace Consolaria;

@@ -1110,9 +1110,15 @@ sealed partial class EternalHorror : ModNPC {
 
         _copiesIntensity = Helper.Approach(_copiesIntensity, 0f, 1 / 60f);
 
-        OnIterateActiveCloneData((ref cloneInfo) => {
-            cloneInfo.DashOpacity = Helper.Approach(cloneInfo.DashOpacity, 0f, 1 / 60f);
-        });
+        //OnIterateActiveCloneData((ref cloneInfo) => {
+        //    cloneInfo.DashOpacity = Helper.Approach(cloneInfo.DashOpacity, 0f, 1 / 60f);
+        //});
+        for (int i = 0; i < _cloneData.Length; i++) {
+            ref CloneInfo cloneInfo = ref _cloneData[i];
+            if (cloneInfo.Active) {
+                cloneInfo.DashOpacity = Helper.Approach(cloneInfo.DashOpacity, 0f, 1 / 60f);
+            }
+        }
 
         if (!HasActiveState<Phase2ScytheAttack>()) {
             _cloneStateEffectOpacity = Helper.Approach(_cloneStateEffectOpacity, 0f, 1 / 60f);

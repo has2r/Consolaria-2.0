@@ -10,6 +10,7 @@ using Terraria.GameContent;
 using Terraria.Graphics.Renderers;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static Consolaria.Content.NPCs.Bosses.EternalHorror.EternalHorror;
 
 namespace Consolaria.Content.NPCs.Bosses.EternalHorror;
 
@@ -407,9 +408,16 @@ sealed partial class EternalHorror : ModNPC {
 
                     boss._dashOpacity = 1f;
 
-                    boss.OnIterateActiveCloneData((ref cloneInfo) => {
-                        cloneInfo.DashOpacity = 1f;
-                    });
+                    for (int i = 0; i < boss._cloneData.Length; i++) {
+                        ref CloneInfo cloneInfo = ref boss._cloneData[i];
+                        if (cloneInfo.Active) {
+                            cloneInfo.DashOpacity = 1f;
+                        }
+                    }
+
+                    //boss.OnIterateActiveCloneData((ref cloneInfo) => {
+                    //    cloneInfo.DashOpacity = 1f;
+                    //});
 
                     boss._eyeEffectOpacity = 1f;
 
@@ -586,9 +594,15 @@ sealed partial class EternalHorror : ModNPC {
                 }
             }
 
-            boss.OnIterateActiveCloneData((ref cloneInfo) => {
-                cloneInfo.DashOpacity = Helper.Approach(cloneInfo.DashOpacity, 0f, 1f / 60f);
-            });
+            //boss.OnIterateActiveCloneData((ref cloneInfo) => {
+            //    cloneInfo.DashOpacity = Helper.Approach(cloneInfo.DashOpacity, 0f, 1f / 60f);
+            //});
+            for (int i = 0; i < boss._cloneData.Length; i++) {
+                ref CloneInfo cloneInfo = ref boss._cloneData[i];
+                if (cloneInfo.Active) {
+                    cloneInfo.DashOpacity = Helper.Approach(cloneInfo.DashOpacity, 0f, 1f / 60f);
+                }
+            }
 
             bool shouldResetState() {
                 if (boss.Phase1DashAttackCount >= DASHATTACKCOUNT) {
@@ -742,14 +756,26 @@ sealed partial class EternalHorror : ModNPC {
             boss.TargetPlayer();
             npc.FaceTarget_New();
 
-            boss.OnIterateActiveCloneData((ref cloneInfo) => {
-                Vector2 position = cloneInfo.VisualPosition;
-                float maxDistance = 600f;
-                float distanceFactor = npc.Distance(position) / maxDistance;
-                distanceFactor = Helper.Clamp01(distanceFactor);
-                distanceFactor = 1f - distanceFactor;
-                npc.Center += npc.DirectionFrom(position) * distanceFactor * 2.5f;
-            });
+            for (int i = 0; i < boss._cloneData.Length; i++) {
+                ref CloneInfo cloneInfo = ref boss._cloneData[i];
+                if (cloneInfo.Active) {
+                    Vector2 position = cloneInfo.VisualPosition;
+                    float maxDistance = 600f;
+                    float distanceFactor = npc.Distance(position) / maxDistance;
+                    distanceFactor = Helper.Clamp01(distanceFactor);
+                    distanceFactor = 1f - distanceFactor;
+                    npc.Center += npc.DirectionFrom(position) * distanceFactor * 2.5f;
+                }
+            }
+
+            //boss.OnIterateActiveCloneData((ref cloneInfo) => {
+            //    Vector2 position = cloneInfo.VisualPosition;
+            //    float maxDistance = 600f;
+            //    float distanceFactor = npc.Distance(position) / maxDistance;
+            //    distanceFactor = Helper.Clamp01(distanceFactor);
+            //    distanceFactor = 1f - distanceFactor;
+            //    npc.Center += npc.DirectionFrom(position) * distanceFactor * 2.5f;
+            //});
 
             lookAtTarget();
             extraSlowDownAfterDash();
@@ -944,9 +970,15 @@ sealed partial class EternalHorror : ModNPC {
 
                 float dashOpacity = 0.5f;
                 boss._dashOpacity = Helper.Approach(boss._dashOpacity, dashOpacity, smoothFactor * 0.25f);
-                boss.OnIterateActiveCloneData((ref cloneInfo) => {
-                    cloneInfo.DashOpacity = Helper.Approach(cloneInfo.DashOpacity, dashOpacity, smoothFactor * 0.25f);
-                });
+                //boss.OnIterateActiveCloneData((ref cloneInfo) => {
+                //    cloneInfo.DashOpacity = Helper.Approach(cloneInfo.DashOpacity, dashOpacity, smoothFactor * 0.25f);
+                //});
+                for (int i = 0; i < boss._cloneData.Length; i++) {
+                    ref CloneInfo cloneInfo = ref boss._cloneData[i];
+                    if (cloneInfo.Active) {
+                        cloneInfo.DashOpacity = Helper.Approach(cloneInfo.DashOpacity, dashOpacity, smoothFactor * 0.25f);
+                    }
+                }
 
                 Vector2 destination = boss._tempPosition;
                 Vector2 velocity = npc.DirectionTo(destination);
@@ -1266,14 +1298,25 @@ sealed partial class EternalHorror : ModNPC {
             //boss.ActivateState<Phase2MoveToPlayer>();
             //boss.ActivateState<Phase2BurstLaserAttack>();
 
-            boss.OnIterateActiveCloneData((ref cloneInfo) => {
-                //cloneInfo.ShouldUpdateVisualPosition = true;
-                //cloneInfo.ShouldUpdateVisualPosition = true;
-                //cloneInfo.Velocity *= 0f;
-                //cloneInfo.DashOpacity *= 0f;
-                cloneInfo.ShouldFade = true;
-                cloneInfo.ForceFade();
-            });
+            //boss.OnIterateActiveCloneData((ref cloneInfo) => {
+            //    //cloneInfo.ShouldUpdateVisualPosition = true;
+            //    //cloneInfo.ShouldUpdateVisualPosition = true;
+            //    //cloneInfo.Velocity *= 0f;
+            //    //cloneInfo.DashOpacity *= 0f;
+            //    cloneInfo.ShouldFade = true;
+            //    cloneInfo.ForceFade();
+            //});
+            for (int i = 0; i < boss._cloneData.Length; i++) {
+                ref CloneInfo cloneInfo = ref boss._cloneData[i];
+                if (cloneInfo.Active) {
+                    //cloneInfo.ShouldUpdateVisualPosition = true;
+                    //cloneInfo.ShouldUpdateVisualPosition = true;
+                    //cloneInfo.Velocity *= 0f;
+                    //cloneInfo.DashOpacity *= 0f;
+                    cloneInfo.ShouldFade = true;
+                    cloneInfo.ForceFade();
+                }
+            }
 
             //boss.SpawnRays(startRaySpeed: 0.5f);
         }
@@ -1407,9 +1450,15 @@ sealed partial class EternalHorror : ModNPC {
             float laserProgress = boss.Phase1BurstLaserAttackProgress;
             float laserProgress_ForLaserRotation = laserProgress * Utils.GetLerpValue(1f, 0.5f, laserProgress, true);
 
-            boss.OnIterateActiveCloneData((ref cloneInfo) => {
-                cloneInfo.DashOpacity = Helper.Approach(cloneInfo.DashOpacity, 0f, 1f / 60f);
-            });
+            //boss.OnIterateActiveCloneData((ref cloneInfo) => {
+            //    cloneInfo.DashOpacity = Helper.Approach(cloneInfo.DashOpacity, 0f, 1f / 60f);
+            //});
+            for (int i = 0; i < boss._cloneData.Length; i++) {
+                ref CloneInfo cloneInfo = ref boss._cloneData[i];
+                if (cloneInfo.Active) {
+                    cloneInfo.DashOpacity = Helper.Approach(cloneInfo.DashOpacity, 0f, 1f / 60f);
+                }
+            }
 
             void shootLasers() {
                 if ((boss.AICounter < 0f && laserProgress > 0f) || boss.AICounter >= LASERATTACKTIME * 0.5f) {
@@ -1607,9 +1656,15 @@ sealed partial class EternalHorror : ModNPC {
 
             boss._cloneStateEffectOpacity = Helper.Approach(boss._cloneStateEffectOpacity, dashProgress, 1f / 60f * MathHelper.Lerp(1f, 2.5f, 0f));
 
-            boss.OnIterateActiveCloneData((ref cloneInfo) => {
-                cloneInfo.DashOpacity = Helper.Approach(cloneInfo.DashOpacity, 0f, 1f / 60f);
-            });
+            //boss.OnIterateActiveCloneData((ref cloneInfo) => {
+            //    cloneInfo.DashOpacity = Helper.Approach(cloneInfo.DashOpacity, 0f, 1f / 60f);
+            //});
+            for (int i = 0; i < boss._cloneData.Length; i++) {
+                ref CloneInfo cloneInfo = ref boss._cloneData[i];
+                if (cloneInfo.Active) {
+                    cloneInfo.DashOpacity = Helper.Approach(cloneInfo.DashOpacity, 0f, 1f / 60f);
+                }
+            }
 
             float dashPreparationFactor = 0.25f;
 
@@ -1739,10 +1794,17 @@ sealed partial class EternalHorror : ModNPC {
                 float dashOpacity = boss._dashVelocity.Length() / dashStrength;
                 //if (!boss.Phase1LastDash) 
                 {
-                    boss.OnIterateActiveCloneData((ref cloneInfo) => {
-                        cloneInfo.Velocity *= velocityDeceleration;
-                        //cloneInfo.DashOpacity = Helper.Approach(cloneInfo.DashOpacity, dashOpacity, 1f);
-                    });
+                    //boss.OnIterateActiveCloneData((ref cloneInfo) => {
+                    //    cloneInfo.Velocity *= velocityDeceleration;
+                    //    //cloneInfo.DashOpacity = Helper.Approach(cloneInfo.DashOpacity, dashOpacity, 1f);
+                    //});
+                    for (int i = 0; i < boss._cloneData.Length; i++) {
+                        ref CloneInfo cloneInfo = ref boss._cloneData[i];
+                        if (cloneInfo.Active) {
+                            cloneInfo.Velocity *= velocityDeceleration;
+                            //cloneInfo.DashOpacity = Helper.Approach(cloneInfo.DashOpacity, dashOpacity, 1f);
+                        }
+                    }
                 }
                 boss._dashOpacity = Helper.Approach(boss._dashOpacity, dashOpacity, 1f);
 
@@ -1797,14 +1859,25 @@ sealed partial class EternalHorror : ModNPC {
             boss.TargetPlayer();
             npc.FaceTarget_New();
 
-            boss.OnIterateActiveCloneData((ref cloneInfo) => {
-                Vector2 position = cloneInfo.VisualPosition;
-                float maxDistance = 600f;
-                float distanceFactor = npc.Distance(position) / maxDistance;
-                distanceFactor = Helper.Clamp01(distanceFactor);
-                distanceFactor = 1f - distanceFactor;
-                npc.Center += npc.DirectionFrom(position) * distanceFactor * 2.5f;
-            });
+            //boss.OnIterateActiveCloneData((ref cloneInfo) => {
+            //    Vector2 position = cloneInfo.VisualPosition;
+            //    float maxDistance = 600f;
+            //    float distanceFactor = npc.Distance(position) / maxDistance;
+            //    distanceFactor = Helper.Clamp01(distanceFactor);
+            //    distanceFactor = 1f - distanceFactor;
+            //    npc.Center += npc.DirectionFrom(position) * distanceFactor * 2.5f;
+            //});
+            for (int i = 0; i < boss._cloneData.Length; i++) {
+                ref CloneInfo cloneInfo = ref boss._cloneData[i];
+                if (cloneInfo.Active) {
+                    Vector2 position = cloneInfo.VisualPosition;
+                    float maxDistance = 600f;
+                    float distanceFactor = npc.Distance(position) / maxDistance;
+                    distanceFactor = Helper.Clamp01(distanceFactor);
+                    distanceFactor = 1f - distanceFactor;
+                    npc.Center += npc.DirectionFrom(position) * distanceFactor * 2.5f;
+                }
+            }
 
             lookAtTarget();
             extraSlowDownAfterDash();
@@ -1979,9 +2052,15 @@ sealed partial class EternalHorror : ModNPC {
 
                     boss._dashOpacity = 1f;
 
-                    boss.OnIterateActiveCloneData((ref cloneInfo) => {
-                        cloneInfo.DashOpacity = 1f;
-                    });
+                    //boss.OnIterateActiveCloneData((ref cloneInfo) => {
+                    //    cloneInfo.DashOpacity = 1f;
+                    //});
+                    for (int i = 0; i < boss._cloneData.Length; i++) {
+                        ref CloneInfo cloneInfo = ref boss._cloneData[i];
+                        if (cloneInfo.Active) {
+                            cloneInfo.DashOpacity = 1f;
+                        }
+                    }
 
                     boss._eyeEffectOpacity = 1f;
 

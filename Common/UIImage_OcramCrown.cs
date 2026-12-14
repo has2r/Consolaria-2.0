@@ -93,7 +93,7 @@ public class UIImage_OcramCrown : UIElement {
 
         float strength = 2f;
 
-        if (!Main.instance.IsActive || new Rectangle(0, 0, Main.screenWidth, Main.screenHeight).Contains(Main.MouseScreen.ToPoint())) {
+        if (!Main.instance.IsActive || !new Rectangle(0, 0, Main.screenWidth, Main.screenHeight).Contains(Main.MouseScreen.ToPoint())) {
             strength = 0f;
         }
 

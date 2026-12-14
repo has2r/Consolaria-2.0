@@ -7,6 +7,7 @@ using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent;
@@ -57,7 +58,7 @@ sealed class ConsolariaCreditsRollComposer {
         // test remove later
         //PlaySegment_SerorkAndMoneypants(num - num3, new Vector2(vector2.X * -1f, vector2.Y));
 
-        num += PlaySegment_TextRoll(num, "Mods.Consolaria.ConsolariaCreditsRollCategory_Creators", vector2 * new Vector2(0f, 1f), true).totalTime;
+        num += PlaySegment_TextRoll(num, "Mods.Consolaria.ConsolariaCreditsRollCategory_Creators", vector2 * new Vector2(0f, 1f), true, applyLastAlpha: false).totalTime;
         num += num3;
         num += num3;
         num += 60;
@@ -66,7 +67,7 @@ sealed class ConsolariaCreditsRollComposer {
         PlaySegment_Has2rLaughingWhyIsHeDoingSo(num - num3, new Vector2(vector2.X, vector2.Y));
 
         vector2.X *= -1f;
-        num += PlaySegment_TextRoll(num, "Mods.Consolaria.ConsolariaCreditsRollCategory_Contributors1", vector2, true).totalTime;
+        num += PlaySegment_TextRoll(num, "Mods.Consolaria.ConsolariaCreditsRollCategory_Contributors1", vector2, true, opacityEnd: MathHelper.Lerp(1.25f, 1.375f, 0.25f)).totalTime;
         num += num3;
         num += num3;
 
@@ -83,7 +84,7 @@ sealed class ConsolariaCreditsRollComposer {
         PlaySegment_PeegeOnAndBirds(num - num3, new Vector2(vector2.X, vector2.Y));
 
         vector2.X *= -1f;
-        num += PlaySegment_TextRoll(num, "Mods.Consolaria.ConsolariaCreditsRollCategory_Contributors3", vector2).totalTime;
+        num += PlaySegment_TextRoll(num, "Mods.Consolaria.ConsolariaCreditsRollCategory_Contributors3", vector2, opacityEnd: MathHelper.Lerp(1.125f, 1.25f, 0.5f)).totalTime;
         num += num3;
         num += num3;
 
@@ -100,7 +101,7 @@ sealed class ConsolariaCreditsRollComposer {
         PlaySegment_SerorkAndSomeFuckingBusinessman(num - num3, new Vector2(vector2.X, vector2.Y));
 
         vector2.X *= -1f;
-        num += PlaySegment_TextRoll(num, "Mods.Consolaria.ConsolariaCreditsRollCategory_Contributors5", vector2).totalTime;
+        num += PlaySegment_TextRoll(num, "Mods.Consolaria.ConsolariaCreditsRollCategory_Contributors5", vector2, opacityEnd: MathHelper.Lerp(1.125f, 1.25f, 0f)).totalTime;
         num += num3;
         num += num3;
 
@@ -113,6 +114,10 @@ sealed class ConsolariaCreditsRollComposer {
         num += num6;
 
         _endTime = num + 10;
+
+        //_endTime -= 450;
+        _endTime -= 160;
+
         endTime = _endTime;
 
         ConsolariaCreditsSky._allTime = _endTime;
@@ -120,22 +125,92 @@ sealed class ConsolariaCreditsRollComposer {
 
     private Vector2 GetSceneFixVector() => new Vector2(0f - _backgroundOffset.X, 0f);
 
-    private SegmentInforReport PlaySegment_TextRoll(int startTime, string sourceCategory, Vector2 anchorOffset = default(Vector2), bool header = false) {
+    private SegmentInforReport PlaySegment_TextRoll(int startTime, string sourceCategory, Vector2 anchorOffset = default(Vector2), bool header = false, bool applyLastAlpha = true, float opacityEnd = 2f) {
         anchorOffset.Y -= 40f;
-        int num = 80;
+        int num = 80 / 2;
         LocalizedText[] array = Language.FindAll(Lang.CreateDialogFilter(sourceCategory + ".", null));
+        int length = !applyLastAlpha ? 20 : array.Length;
         for (int i = 0; i < array.Length; i++) {
             if (i == 0 && header) {
-                _segments.Add(new LocalizedTextSegment_Title(startTime + i * num, array[i], anchorOffset));
+                _segments.Add(new LocalizedTextSegment_Title(startTime + i * num, array[i], anchorOffset, i, length, opacityEnd));
             }
             else {
-                _segments.Add(new Segments.LocalizedTextSegment(startTime + i * num, array[i], anchorOffset));
+                _segments.Add(new LocalizedTextSegment(startTime + i * num, array[i], anchorOffset, i, length, opacityEnd));
             }
         }
+
+        num = (int)(num * 1.75f);
 
         SegmentInforReport result = default(SegmentInforReport);
         result.totalTime = array.Length * num + num * -1;
         return result;
+    }
+
+    public class LocalizedTextSegment : IAnimationSegment {
+        private const int PixelsForALine = 120;
+        private LocalizedText _text;
+        private float _timeToShowPeak;
+        private Vector2 _anchorOffset;
+        private int _index, _length;
+        private float _opacityEnd;
+
+        public float DedicatedTimeNeeded => 240f;
+
+        public LocalizedTextSegment(float timeInAnimation, string textKey, int index, int length, float opacityEnd) {
+            _text = Language.GetText(textKey);
+            _timeToShowPeak = timeInAnimation;
+            _index = index;
+            _length = length;
+            _opacityEnd = opacityEnd;
+        }
+
+        public LocalizedTextSegment(float timeInAnimation, LocalizedText textObject, Vector2 anchorOffset, int index, int length, float opacityEnd) {
+            _text = textObject;
+            _timeToShowPeak = timeInAnimation;
+            _anchorOffset = anchorOffset;
+            _index = index;
+            _length = length;
+            _opacityEnd = opacityEnd;
+        }
+
+        public void Draw(ref GameAnimationSegment info) {
+            float num = 250f;
+            float num2 = 250f;
+
+            int timeInAnimation = info.TimeInAnimation;
+
+            float timeToShowPeak = _timeToShowPeak;
+            timeToShowPeak += 40f * _index;
+
+            float num3 = Utils.GetLerpValue(timeToShowPeak - num, timeToShowPeak, timeInAnimation, clamped: true) * Utils.GetLerpValue(timeToShowPeak + num2, timeToShowPeak, timeInAnimation, clamped: true);
+            if (!(num3 <= 0f)) {
+                float num4 = _timeToShowPeak - (float)timeInAnimation;
+                Vector2 position = info.AnchorPositionOnScreen + new Vector2(0f, num4 * 0.5f);
+                position += _anchorOffset;
+
+                position.Y += 20f * _index;
+
+                Vector2 baseScale = new Vector2(0.7f);
+                float num5 = Main.GlobalTimeWrappedHourly * 0.02f % 1f;
+                if (num5 < 0f)
+                    num5 += 1f;
+
+                Color color = Main.hslToRgb(num5, 1f, 0.5f);
+                string value = _text.Value;
+                Vector2 origin = FontAssets.DeathText.Value.MeasureString(value);
+                origin *= 0.5f;
+                float num6 = 1f - (1f - num3) * (1f - num3);
+
+                if (_index >= _length - 7) {
+                    timeToShowPeak = _timeToShowPeak;
+                    timeToShowPeak *= _opacityEnd;
+                    num6 *= 1f - Utils.GetLerpValue(timeToShowPeak - num, timeToShowPeak, timeInAnimation, clamped: true);
+                }
+
+                ChatManager.DrawColorCodedStringShadow(info.SpriteBatch, FontAssets.DeathText.Value, value, position, color * num6 * num6 * 0.25f * info.DisplayOpacity, 0f, origin, baseScale);
+                ChatManager.DrawColorCodedString(info.SpriteBatch, FontAssets.DeathText.Value, value, position, Color.White * num6 * info.DisplayOpacity, 0f, origin, baseScale);
+            }
+        }
     }
 
     public class LocalizedTextSegment_Title : IAnimationSegment {
@@ -143,29 +218,45 @@ sealed class ConsolariaCreditsRollComposer {
         private LocalizedText _text;
         private float _timeToShowPeak;
         private Vector2 _anchorOffset;
+        private int _index, _length;
+        private float _opacityEnd;
 
         public float DedicatedTimeNeeded => 240f;
 
-        public LocalizedTextSegment_Title(float timeInAnimation, string textKey) {
+        public LocalizedTextSegment_Title(float timeInAnimation, string textKey, int index, int length, float opacityEnd) {
             _text = Language.GetText(textKey);
             _timeToShowPeak = timeInAnimation;
+            _index = index;
+            _length = length;
+            _opacityEnd = opacityEnd;
         }
 
-        public LocalizedTextSegment_Title(float timeInAnimation, LocalizedText textObject, Vector2 anchorOffset) {
+        public LocalizedTextSegment_Title(float timeInAnimation, LocalizedText textObject, Vector2 anchorOffset, int index, int length, float opacityEnd) {
             _text = textObject;
             _timeToShowPeak = timeInAnimation;
             _anchorOffset = anchorOffset;
+            _index = index;
+            _length = length;
+            _opacityEnd = opacityEnd;
         }
 
         public void Draw(ref GameAnimationSegment info) {
             float num = 250f;
             float num2 = 250f;
+
             int timeInAnimation = info.TimeInAnimation;
-            float num3 = Utils.GetLerpValue(_timeToShowPeak - num, _timeToShowPeak, timeInAnimation, clamped: true) * Utils.GetLerpValue(_timeToShowPeak + num2, _timeToShowPeak, timeInAnimation, clamped: true);
+
+            float timeToShowPeak = _timeToShowPeak;
+            timeToShowPeak += 40f * _index;
+
+            float num3 = Utils.GetLerpValue(timeToShowPeak - num, timeToShowPeak, timeInAnimation, clamped: true) * Utils.GetLerpValue(timeToShowPeak + num2, timeToShowPeak, timeInAnimation, clamped: true);
             if (!(num3 <= 0f)) {
                 float num4 = _timeToShowPeak - (float)timeInAnimation;
                 Vector2 position = info.AnchorPositionOnScreen + new Vector2(0f, num4 * 0.5f);
                 position += _anchorOffset;
+
+                position.Y += 20f * _index;
+
                 Vector2 baseScale = new Vector2(0.7f) * MathHelper.Lerp(1.125f, 1.25f, 0.375f);
                 float num5 = Main.GlobalTimeWrappedHourly * 0.02f % 1f;
                 if (num5 < 0f)
@@ -176,6 +267,13 @@ sealed class ConsolariaCreditsRollComposer {
                 Vector2 origin = FontAssets.DeathText.Value.MeasureString(value);
                 origin *= 0.5f;
                 float num6 = 1f - (1f - num3) * (1f - num3);
+
+                if (_index >= _length - 7) {
+                    timeToShowPeak = _timeToShowPeak;
+                    timeToShowPeak *= _opacityEnd;
+                    num6 *= 1f - Utils.GetLerpValue(timeToShowPeak - num, timeToShowPeak, timeInAnimation, clamped: true);
+                }
+
                 ChatManager.DrawColorCodedStringShadow(info.SpriteBatch, FontAssets.DeathText.Value, value, position, color * num6 * num6 * 0.375f * info.DisplayOpacity, 0f, origin, baseScale);
                 ChatManager.DrawColorCodedString(info.SpriteBatch, FontAssets.DeathText.Value, value, position, Color.White * num6 * info.DisplayOpacity, 0f, origin, baseScale);
             }

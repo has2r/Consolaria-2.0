@@ -1,4 +1,5 @@
-﻿using Consolaria.Content.NPCs.Bosses.EternalHorror;
+﻿using Consolaria.Common.ModSystems;
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -155,44 +156,46 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
     private void On_Main_DoDraw(On_Main.orig_DoDraw orig, Main self, GameTime gameTime) {
         orig(self, gameTime);
 
-        if (!CreditsRollEvent.IsEventOngoing) {
-            _wantsToBeSeen_Vanilla = false;
-        }
-        else {
-            _wantsToBeSeen_Vanilla = true;
-        }
-
-        bool _wantsToBeSeen = _wantsToBeSeen_Vanilla;
-
-        if (_wantsToBeSeen) {
-            _vanillaLogoTime++;
-        }
-        //else {
-        //    _vanillaLogoTime--;
-        //}
-
-        float num = 1f / 120f;
-        if (Main.gameMenu)
-            num = 1f / 15f;
-
-        float num2 = num;
-        if (_wantsToBeSeen_Vanilla) {
-            num2 *= 0.25f;
-        }
-
-        float consolariaLogoOpacity = GetOpacity();
-
-        if (_vanillaLogoTime >= 280) {
-            if (consolariaLogoOpacity > 0f/* && IsEventOngoing*/) {
-                _vanillaLogoOpacity = Helper.Approach(_vanillaLogoOpacity, 1f - consolariaLogoOpacity, num2);
+        if (Main.instance.IsActive && !Main.gamePaused) {
+            if (!CreditsRollEvent.IsEventOngoing) {
+                _wantsToBeSeen_Vanilla = false;
             }
             else {
-                _vanillaLogoOpacity = MathHelper.Clamp(_vanillaLogoOpacity + num2 * (float)_wantsToBeSeen.ToDirectionInt(), 0f, 1f);
+                _wantsToBeSeen_Vanilla = true;
             }
-        }
 
-        if (!_wantsToBeSeen_Vanilla && _vanillaLogoOpacity <= 0f) {
-            _vanillaLogoTime = 0;
+            bool _wantsToBeSeen = _wantsToBeSeen_Vanilla;
+
+            if (_wantsToBeSeen) {
+                _vanillaLogoTime++;
+            }
+            //else {
+            //    _vanillaLogoTime--;
+            //}
+
+            float num = 1f / 120f;
+            if (Main.gameMenu)
+                num = 1f / 15f;
+
+            float num2 = num;
+            if (_wantsToBeSeen_Vanilla) {
+                num2 *= 0.25f;
+            }
+
+            float consolariaLogoOpacity = GetOpacity();
+
+            if (_vanillaLogoTime >= 280) {
+                if (consolariaLogoOpacity > 0f/* && IsEventOngoing*/) {
+                    _vanillaLogoOpacity = Helper.Approach(_vanillaLogoOpacity, 1f - consolariaLogoOpacity, num2);
+                }
+                else {
+                    _vanillaLogoOpacity = MathHelper.Clamp(_vanillaLogoOpacity + num2 * (float)_wantsToBeSeen.ToDirectionInt(), 0f, 1f);
+                }
+            }
+
+            if (!_wantsToBeSeen_Vanilla && _vanillaLogoOpacity <= 0f) {
+                _vanillaLogoTime = 0;
+            }
         }
     }
 
@@ -440,7 +443,7 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
     }
 
     public static void EnsureSegmentsAreMade() {
-        if (_segmentsInMainMenu.Count <= 0 || _segmentsInGame.Count <= 0)
+        //if (_segmentsInMainMenu.Count <= 0 || _segmentsInGame.Count <= 0)
         {
             _segmentsInGame.Clear();
             _composer.FillSegments(_segmentsInGame, out _endTime, inGame: true);
@@ -562,51 +565,53 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
     private void On_CreditsRollSky_Draw(On_CreditsRollSky.orig_Draw orig, CreditsRollSky self, SpriteBatch spriteBatch, float minDepth, float maxDepth) {
         orig(self, spriteBatch, minDepth, maxDepth);
 
-        if (Main.gameMenu) {
-            return;
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            if (Main.gameMenu) {
+                return;
+            }
+
+            Vector2 position = Main.ScreenSize.ToVector2() / 2f;
+            position.Y = 200;
+
+            float lastPosY = Main.ScreenSize.Y / 2f - 100;
+
+            //double easeOutExpo(double t) => t >= 1.0 ? 1.0 : 1.0 - Math.Pow(2, -10 * t);
+
+            float lerp = Utils.GetLerpValue(400, 400 + Helper.SecondsToFrames(7.5f), _vanillaLogoTime, true);
+            //lerp = 1f - Ease.QuartOut(Ease.SineIn(lerp));
+            lerp = 1f - lerp;
+            lerp = Ease.SineInOut(lerp);
+
+            //lerp = Utils.Remap(lerp, 0f, 1f, 0f, 1f, true);
+
+            //lerp = 1f;
+
+            //if (_currentTime > _preparationTime) {
+            //    lerp = 1f - Utils.GetLerpValue(0, 120 * 0.375f, _currentTime - _preparationTime, true);
+            //    lerp = Utils.Remap(lerp, 0f, 1f, 0f, 0.375f, true);
+            //    lerp = Ease.CubeInOut(lerp);
+            //}
+
+            position.Y = MathHelper.Lerp(position.Y, lastPosY - 50, lerp);
+
+            Vector2 size = new(0.7f);
+
+            float opacity = GetOpacity_Vanilla();
+            float scale = GetScale_Vanilla();
+
+            size *= scale;
+
+            position.X -= 11.5f * (1f - scale);
+            position.Y -= 127.5f * (1f - scale);
+
+            Vector2 anchorPositionOnScreen2 = Main.ScreenSize.ToVector2() / 2f;
+            float offsetY = MathHelper.Lerp(150f, 162.5f, 0.5f);
+            anchorPositionOnScreen2.Y = offsetY - 50;
+            anchorPositionOnScreen2.Y = MathHelper.Lerp(anchorPositionOnScreen2.Y, lastPosY - 145f, lerp);
+            anchorPositionOnScreen2.Y += MathF.Sin(Main.GlobalTimeWrappedHourly * 1.25f) * 5f * GetScale_Vanilla() * GetOpacity_Vanilla();
+
+            DrawIcons_Vanilla(spriteBatch, anchorPositionOnScreen2 + Vector2.UnitY * 40f);
         }
-
-        Vector2 position = Main.ScreenSize.ToVector2() / 2f;
-        position.Y = 200;
-
-        float lastPosY = Main.ScreenSize.Y / 2f - 100;
-
-        //double easeOutExpo(double t) => t >= 1.0 ? 1.0 : 1.0 - Math.Pow(2, -10 * t);
-
-        float lerp = Utils.GetLerpValue(400, 400 + Helper.SecondsToFrames(7.5f), _vanillaLogoTime, true);
-        //lerp = 1f - Ease.QuartOut(Ease.SineIn(lerp));
-        lerp = 1f - lerp;
-        lerp = Ease.SineInOut(lerp);
-
-        //lerp = Utils.Remap(lerp, 0f, 1f, 0f, 1f, true);
-
-        //lerp = 1f;
-
-        //if (_currentTime > _preparationTime) {
-        //    lerp = 1f - Utils.GetLerpValue(0, 120 * 0.375f, _currentTime - _preparationTime, true);
-        //    lerp = Utils.Remap(lerp, 0f, 1f, 0f, 0.375f, true);
-        //    lerp = Ease.CubeInOut(lerp);
-        //}
-
-        position.Y = MathHelper.Lerp(position.Y, lastPosY - 50, lerp);
-
-        Vector2 size = new(0.7f);
-
-        float opacity = GetOpacity_Vanilla();
-        float scale = GetScale_Vanilla();
-
-        size *= scale;
-
-        position.X -= 11.5f * (1f - scale);
-        position.Y -= 127.5f * (1f - scale);
-
-        Vector2 anchorPositionOnScreen2 = Main.ScreenSize.ToVector2() / 2f;
-        float offsetY = MathHelper.Lerp(150f, 162.5f, 0.5f);
-        anchorPositionOnScreen2.Y = offsetY - 50;
-        anchorPositionOnScreen2.Y = MathHelper.Lerp(anchorPositionOnScreen2.Y, lastPosY - 145f, lerp);
-        anchorPositionOnScreen2.Y += MathF.Sin(Main.GlobalTimeWrappedHourly * 1.25f) * 5f * GetScale_Vanilla() * GetOpacity_Vanilla();
-
-        DrawIcons_Vanilla(spriteBatch, anchorPositionOnScreen2 + Vector2.UnitY * 40f);
     }
 
     private static float GetScale_Vanilla() {
@@ -913,6 +918,8 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
     }
 
     public override void Update(GameTime gameTime) {
+        DownedBossSystem.downedEternalHorror = false;
+
         Star.starfallBoost = 5f;
 
         if (Main.gamePaused || !Main.hasFocus)
@@ -929,7 +936,7 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
             num2 *= 0.25f;
         }
 
-        _canPlayMusic = _currentTime >= _preparationTime && (_wantsToBeSeen || GetOpacity() >= 0.625f);
+        _canPlayMusic = /*_currentTime >= _preparationTime && */(_wantsToBeSeen || GetOpacity() >= 0.625f);
 
         _opacity = MathHelper.Clamp(_opacity + num * (float)_wantsToBeSeen.ToDirectionInt(), 0f, 1f);
         if (_currentTime > _preparationTime || !_wantsToBeSeen) {

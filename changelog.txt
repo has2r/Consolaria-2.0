@@ -1,18 +1,19 @@
 - Added the Emperor of Darkness - a brand new, alternative Ocram fight available after Moon Lord in ‘For the worthy’ worlds (Remix will also be required from 1.4.5 onwards) or when activated via the config
 - Added unique behavior for Lepus and Turkor in ‘For the worthy’ worlds 
-- Added unique stats and behavior for Ocram items when obtained from the Emperor of Darkness
-- Added Suspicious Looking Sigil - a non-consumable summoning item for the Emperor of Darkness
-- Added a new icon frame for worlds where the Emperor of Darkness is defeated
+- Added unique stats and abilities for Ocram items when obtained from the Emperor of Darkness
+- Added a new icon frame for worlds where the Emperor of Darkness has been defeated
 - Added 4 new achievements: Dark Night of the Soul, Bräu and Brawn, Luckrative Deal and Warmth in the Cold
 - Updated existing achievement sprites
 - Updated the Consolaria logo and mod icon
+- Updated the Otherworldly Lepus and Turkor tracks by Jteoh
 - Rebalanced health and damage scaling of all bosses and their minions
 - Improved the rendering of all enemies in the Bestiary
 - Boss and Wyvern health bars are now 1.5x larger and centered correctly
 - Added Arch Wyvern Kite
 - Removed the "Mythical Wyvern Kite vanilla droprule" config option (the kite is now dropped by the Mythical Wyvern by default)
+- Removed the "Restrict George's set and Fabulous set by player's gender" config option and the gender detection technology (the sets now replace vanilla items if there are no shop slots available)
 - Improved Dragon armor set bonus visuals and increased its hitbox size
-- Improved Titan armor set bonus visuals and its damage application logic, increased its hitbox, and made its cooldown affect the glowmask brightness
+- Improved Titan armor set bonus visuals and its damage application logic, increased its hitbox size, and made its cooldown affect the glowmask brightness
 - Improved Phantasmal armor set bonus visuals and made its activation more reliable
 - Improved Warlock armor set bonus visuals
 - Improved how armor glowmasks interact with afterimage trails
@@ -28,7 +29,7 @@
 - Fixed some of the enemies not changing color when afflicted by debuffs
 - Fixed Lepus being unable to finish its Expert mode attack if the player is directly above it
 - Fixed Lepus occasionally dropping two Bunny Staves
-- Increased Bunny Staff hit cooldown from 10 to 15 ticks and changed its immunity frames to local
+- Increased Bunny Staff hit cooldown from 10 to 15 ticks and changed its immunity frame type to local
 - Ostara’s Gift now works correctly in multiplayer, and its activation chance is no longer affected by the source of damage
 - Ostara’s Gift now spawns the legendary Golden Eggs twice as often
 - Improved Jungle Sanctum generation speed during world creation
@@ -38,6 +39,6 @@
 - Boss Checklist’s status messages now appear correctly when bosses leave
 - Thorium mod crossover weapons no longer cost 5 platinum
 - Scythe Phantasma and its projectile now inflict Shadowflame on hit
-- Reduced Omunicodo damage from 85 to 75 and changed its immunity frames to static
+- Reduced Omunicodo damage from 85 to 75 and changed its immunity frame type to static
 - Seraphim armor now correctly displays its damage bonuses
 - Siren armor no longer grants the Cyberpunk armor set bonus

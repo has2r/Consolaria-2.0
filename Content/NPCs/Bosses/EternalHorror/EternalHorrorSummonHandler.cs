@@ -185,6 +185,10 @@ sealed class EternalHorrorSummonHandler : ModSystem {
             Main.time = EternalHorror._time;
             Main.dayTime = EternalHorror._dayTime;
         }
+        else {
+            EternalHorror._time = Main.time;
+            EternalHorror._dayTime = Main.dayTime;
+        }
     }
 
     public override void PreUpdateTime() {

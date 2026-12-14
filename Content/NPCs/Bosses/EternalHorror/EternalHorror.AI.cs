@@ -557,9 +557,9 @@ sealed partial class EternalHorror : ModNPC {
             float lerpValue = 1f - MathF.Exp(-expFactor);
             _time = MathHelper.Lerp((float)_time, to, lerpValue);
 
-            if (_time >= Main.dayLength) {
-                _time = 0.0;
-                _dayTime = false;
+            if (Main.time >= Main.dayLength - 1) {
+                Main.time = _time = 0.0;
+                Main.dayTime = _dayTime = false;
             }
         }
         else {
@@ -567,9 +567,9 @@ sealed partial class EternalHorror : ModNPC {
             float lerpValue = 1f - MathF.Exp(-expFactor);
             _time = MathHelper.Lerp((float)_time, to, lerpValue);
 
-            if (_time >= Main.nightLength) {
-                _time = 0.0;
-                _dayTime = true;
+            if (Main.time >= Main.nightLength - 1) {
+                Main.time = _time = 0.0;
+                Main.dayTime = _dayTime = true;
             }
         }
 

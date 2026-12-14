@@ -457,7 +457,7 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
             _currentTime = 0;
         }
 
-        ForcedStart();
+        //ForcedStart();
     }
 
     public override void Deactivate(params object[] args) {
@@ -958,7 +958,7 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
         }
 
         if (_currentTime >= _endTime + 280) {
-            Main.musicFade[MUSICSLOT] = 0f;
+            //Main.musicFade[MUSICSLOT] = 0f;
             _canPlayMusic = false;
         }
 

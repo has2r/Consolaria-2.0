@@ -48,6 +48,12 @@ public class UIImage_OcramCrown : UIElement {
         }
     }
 
+    private Vector2 _mouseVelocity;
+
+    public override void Update(GameTime gameTime) {
+        
+    }
+
     protected override void DrawSelf(SpriteBatch spriteBatch) {
         CalculatedStyle dimensions = GetDimensions();
         Texture2D texture2D = null;
@@ -84,7 +90,10 @@ public class UIImage_OcramCrown : UIElement {
             
             float distance = vector2.Distance(mousePosition) / 5f;
             distance = Helper.Clamp01(distance);
-            spriteBatch.Draw(texture2D2, vector2 + new Vector2(29f, 12f) + vector2.DirectionTo(mousePosition) * 2f * distance, null, Color/*.MultiplyRGBA(EternalHorror.MainPurpleColor).MultiplyAlpha(1f)*/, Rotation, vector_2 * NormalizedOrigin, ImageScale, SpriteEffects.None, 0f);
+
+            _mouseVelocity = Vector2.Lerp(_mouseVelocity, vector2.DirectionTo(mousePosition) * 2f * distance, 0.5f);
+
+            spriteBatch.Draw(texture2D2, vector2 + new Vector2(29f, 12f) + _mouseVelocity, null, Color/*.MultiplyRGBA(EternalHorror.MainPurpleColor).MultiplyAlpha(1f)*/, Rotation, vector_2 * NormalizedOrigin, ImageScale, SpriteEffects.None, 0f);
         //});
     }
 }

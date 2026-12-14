@@ -456,6 +456,8 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
             EnsureSegmentsAreMade();
             _currentTime = 0;
         }
+
+        ForcedStart();
     }
 
     public override void Deactivate(params object[] args) {

@@ -47,6 +47,7 @@ Contributors:
 [*][b]CKnight[/b] - Master mode Relic sprites
 [*][b]Heretic[/b] - sprites, animations and early wiki edits
 [*][b]Bripe, Obesedog, Nokilos, MeuRan[/b] - numerous sprites
+[*][b]shekel[/b] - Ocram's true form sprite
 [*][b]OrcaRequiem[/b] - Orca animation rework
 [*][b]minichibis[/b] - Dragon Hornet sprite
 [*][b]cleo.[/b] - Mythical and Arch Wyvern kite sprites
@@ -58,7 +59,6 @@ Contributors:
 [*][b]HenryChe, htoya23, alinahvoshch[/b] - Russian localization
 [*][b]Auraz, Ningunomas[/b] - Spanish localization
 [*][b]KaffaZ[/b] - Brazilian Portuguese localization
-[*][b]shekel[/b] - Ocram's true form sprite
 [/list]
 
 [h1]Links[/h1]

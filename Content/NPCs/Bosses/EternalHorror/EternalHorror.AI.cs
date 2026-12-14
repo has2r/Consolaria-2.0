@@ -854,6 +854,12 @@ sealed partial class EternalHorror : ModNPC {
 
             result += rotationStep * 45f * (_eyeScale - 1f);
 
+            float offsetFactor = 1f;
+
+            if (!NPC.HasValidTarget || _allPlayersAreDead || Dead) {
+                offsetFactor *= 0f;
+            }
+
             if (angle == -10f) {
                 angle = result.AngleTo(_targetPosition);
 
@@ -863,15 +869,15 @@ sealed partial class EternalHorror : ModNPC {
                     lerpValue = 0.125f;
                 }
 
-                if (!NPC.HasValidTarget || _allPlayersAreDead || Dead) {
-                    angle *= 0f;
-                }
+                //if (!NPC.HasValidTarget || _allPlayersAreDead || Dead) {
+                //    angle *= 0f;
+                //}
 
                 _eyeAngle2 = Utils.AngleLerp(_eyeAngle2, angle, lerpValue);
                 angle = _eyeAngle2;
             }
             Vector2 angleToPlayer = Vector2.UnitX.RotatedBy(angle);
-            result += angleToPlayer * 7.5f * eyeScale;
+            result += angleToPlayer * 7.5f * offsetFactor * eyeScale;
 
             if (!forDrawing) {
                 result -= rotationStep * 45f * eyeScale;

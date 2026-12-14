@@ -443,7 +443,7 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
     }
 
     public static void EnsureSegmentsAreMade() {
-        //if (_segmentsInMainMenu.Count <= 0 || _segmentsInGame.Count <= 0)
+        if (_segmentsInMainMenu.Count <= 0 || _segmentsInGame.Count <= 0)
         {
             _segmentsInGame.Clear();
             _composer.FillSegments(_segmentsInGame, out _endTime, inGame: true);

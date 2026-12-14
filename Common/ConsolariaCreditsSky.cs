@@ -84,7 +84,7 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
     //sealed class ConsolariaCreditsSky_Music : ModSceneEffect {
     //    public override SceneEffectPriority Priority => SceneEffectPriority.BossHigh;
 
-    //    public override int Music => MusicLoader.GetMusicSlot(Mod, "Assets/Music/BlightofSpring");
+    //    public override int Music => MusicLoader.GetMusicSlot(Mod, "Assets/Music/OtherwordlyLepus");
 
     //    public override bool IsSceneEffectActive(Player player) => ConsolariaCreditsSky.IsEventOngoing;
     //}
@@ -976,7 +976,7 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
         }
     }
 
-    private static int MUSICSLOT => MusicLoader.GetMusicSlot(Consolaria.Instance, "Assets/Music/BlightofSpring");
+    private static int MUSICSLOT => MusicLoader.GetMusicSlot(Consolaria.Instance, "Assets/Music/OtherwordlyLepus");
 
     private void On_Main_UpdateAudio_DecideOnNewMusic(On_Main.orig_UpdateAudio_DecideOnNewMusic orig, Main self) {
         orig(self);

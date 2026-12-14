@@ -7,7 +7,7 @@ namespace Consolaria.Content.Items.Placeable {
         public override void SetStaticDefaults() {
             Item.ResearchUnlockCount = 1;
             MusicLoader.AddMusicBox(Mod,
-                MusicLoader.GetMusicSlot(Mod, "Assets/Music/OtherwordlyOcram"),
+                MusicLoader.GetMusicSlot(Mod, "Assets/Music/EmperorOfDarkness"),
                 ModContent.ItemType<OtherworldlyMusicBox3>(), ModContent.TileType<Tiles.OtherworldlyMusicBox3>());
             ItemID.Sets.ShimmerTransformToItem[Type] = ItemID.MusicBox;
             ItemID.Sets.CanGetPrefixes[Type] = false;

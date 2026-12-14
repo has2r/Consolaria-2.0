@@ -12,10 +12,11 @@ sealed class EternalHorrorSceneEffect : ModSceneEffect {
         get {
             if (!Main.dedServ) {
                 bool drank = !Main.swapMusic == Main.drunkWorld && !Main.remixWorld;
-                int result = ModContent.GetInstance<ConsolariaConfig>().vanillaBossMusicEnabled ?
-                                (drank ? MusicID.OtherworldlyBoss2 : MusicID.Boss5)
-                                : EternalHorror.bloodMoon ? MusicLoader.GetMusicSlot(Mod, "Assets/Music/Ocram") :
-                                (drank ? MusicLoader.GetMusicSlot(Mod, "Assets/Music/OtherwordlyOcram") : MusicLoader.GetMusicSlot(Mod, "Assets/Music/EerieOcram"));
+                int result = EternalHorror.bloodMoon ? MusicLoader.GetMusicSlot(Mod, "Assets/Music/Ocram") :
+                    ModContent.GetInstance<ConsolariaConfig>().vanillaBossMusicEnabled ? 
+                    (drank ? MusicID.OtherworldlyBoss2 : MusicID.Boss5)
+                    : 
+                    (drank ? MusicLoader.GetMusicSlot(Mod, "Assets/Music/Ocram") : MusicLoader.GetMusicSlot(Mod, "Assets/Music/EmperorOfDarkness"));
                 return result;
             }
 

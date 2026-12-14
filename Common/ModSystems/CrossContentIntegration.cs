@@ -67,7 +67,7 @@ namespace Consolaria.Common {
 
             addIntergationFor("AltLepus", "Assets/Music/OtherwordlyLepus");
             addIntergationFor("AltTurkor", "Assets/Music/OtherwordlyTurkor");
-            addIntergationFor("AltOcram", "Assets/Music/OtherwordlyOcram");
+            addIntergationFor("AltOcram", "Assets/Music/EmperorOfDarkness");
         }
 
         private void DoBossChecklistIntegration() {

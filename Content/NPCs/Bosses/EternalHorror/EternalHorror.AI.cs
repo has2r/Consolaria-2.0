@@ -293,7 +293,7 @@ sealed partial class EternalHorror : ModNPC {
         //    Music = ModContent.GetInstance<ConsolariaConfig>().vanillaBossMusicEnabled ?
         //        (drank ? MusicID.OtherworldlyBoss2 : MusicID.Boss5)
         //        : bloodMoon ? MusicLoader.GetMusicSlot(Mod, "Assets/Music/EerieOcram") :
-        //        (drank ? MusicLoader.GetMusicSlot(Mod, "Assets/Music/OtherwordlyOcram") : MusicLoader.GetMusicSlot(Mod, "Assets/Music/Ocram"));
+        //        (drank ? MusicLoader.GetMusicSlot(Mod, "Assets/Music/EmperorOfDarkness") : MusicLoader.GetMusicSlot(Mod, "Assets/Music/Ocram"));
 
         //    Main.NewText(Music);
         //}

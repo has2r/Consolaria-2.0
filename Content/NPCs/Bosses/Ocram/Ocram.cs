@@ -171,10 +171,10 @@ namespace Consolaria.Content.NPCs.Bosses.Ocram {
         public override void AI() {
             if (!Main.dedServ) {
                 bool drank = !Main.swapMusic == Main.drunkWorld && !Main.remixWorld;
-                Music = ModContent.GetInstance<ConsolariaConfig>().vanillaBossMusicEnabled ?
-                    (drank ? MusicID.OtherworldlyBoss2 : MusicID.Boss5)
-                    : bloodMoonMode ? MusicLoader.GetMusicSlot(Mod, "Assets/Music/EerieOcram") :
-                    (drank ? MusicLoader.GetMusicSlot(Mod, "Assets/Music/OtherwordlyOcram") : MusicLoader.GetMusicSlot(Mod, "Assets/Music/Ocram"));
+                Music = bloodMoonMode ? MusicLoader.GetMusicSlot(Mod, "Assets/Music/EerieOcram") 
+                    : ModContent.GetInstance<ConsolariaConfig>().vanillaBossMusicEnabled ?
+                    (drank ? MusicID.OtherworldlyBoss2 : MusicID.Boss5) :  
+                    (drank ? MusicLoader.GetMusicSlot(Mod, "Assets/Music/EmperorOfDarkness") : MusicLoader.GetMusicSlot(Mod, "Assets/Music/Ocram"));
             }
 
             if (NPC.target < 0 || NPC.target == 255 || Main.player[NPC.target].dead || !Main.player[NPC.target].active) {

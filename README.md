@@ -32,7 +32,8 @@ Contributors:
 - **KondiU** - countless code additions and parity changes
 - **DrunkenCat** - original boss AIs
 - **Synoxsis** - Lepus, Turkor & Ocram themes
-- **Jteoh** - Otherworldly boss themes
+- **Jteoh** - Otherworldly Lepus & Turkor themes
+- **Delicious Saturn** – Otherworldly Ocram theme
 - **Fyerow & Croul** - legacy Ocram theme
 - **EduaRRdo** - Thorium cross-mod content sprites and ideas
 - **StrikerRKT** - extracting files from Japanese versions of the game

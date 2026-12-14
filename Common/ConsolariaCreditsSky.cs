@@ -913,6 +913,8 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
     }
 
     public override void Update(GameTime gameTime) {
+        Star.starfallBoost = 10f;
+
         if (Main.gamePaused || !Main.hasFocus)
             return;
 

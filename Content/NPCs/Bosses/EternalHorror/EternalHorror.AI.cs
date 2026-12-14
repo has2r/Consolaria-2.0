@@ -855,6 +855,10 @@ sealed partial class EternalHorror : ModNPC {
             if (angle == -10f) {
                 angle = result.AngleTo(NPC.GetTargetData().Center);
 
+                if (!NPC.HasValidTarget) {
+                    angle *= 0f;
+                }
+
                 float lerpValue = 1f;
                 if (LaserRotation != 0f) {
                     angle = LaserRotation + MathHelper.PiOver2;

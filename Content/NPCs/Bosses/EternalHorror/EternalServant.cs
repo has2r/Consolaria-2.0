@@ -618,7 +618,7 @@ sealed class EternalServant : ModNPC {
                 float scale2 = MathHelper.Lerp(3.5f, 1f, appearanceFactor);
                 Color color2 = drawColor;
                 color2 = color2.MultiplyRGBA(Color.Lerp(EternalHorror.MainPurpleColor, Color.White, 0f));
-                color2 = color2.MultiplyRGBA(Color.Lerp(EternalHorror.MainPurpleColor, Color.White, 0.5f));
+                color2 = color2.MultiplyRGBA(Color.Lerp(EternalHorror.MainPurpleColor, Color.White, MathHelper.Lerp(0.5f, 0.75f, 0.5f)));
                 color2 = color2.MultiplyAlpha(0.5f);
                 color2 *= 1f - appearanceFactor;
                 color2 *= Utils.GetLerpValue(0f, 0.125f, appearanceFactor, true);

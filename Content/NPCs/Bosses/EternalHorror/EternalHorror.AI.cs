@@ -863,9 +863,9 @@ sealed partial class EternalHorror : ModNPC {
                     lerpValue = 0.125f;
                 }
 
-                //if (!NPC.HasValidTarget || Dead) {
-                //    angle *= 0f;
-                //}
+                if (!NPC.HasValidTarget || _allPlayersAreDead || Dead) {
+                    angle *= 0f;
+                }
 
                 _eyeAngle2 = Utils.AngleLerp(_eyeAngle2, angle, lerpValue);
                 angle = _eyeAngle2;

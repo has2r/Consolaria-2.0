@@ -5,11 +5,11 @@ using Terraria.WorldBuilding;
 
 namespace Consolaria.Common {
     public static class WorldGenHelper {
-        public static bool TryStructureLocation(int[] tileType, int width, int height, ref int i, ref int j) {
+        public static bool TryStructureLocation(int[] tileType, int width, int height, ref int i, ref int j, int startX = -1, int endX = -1, int startY = -1, int endY = -1) {
             int minValue = int.MaxValue;
             int maxValue = int.MinValue;
-            for (int i1 = 0; i1 < Main.maxTilesX; ++i1) {
-                for (int j1 = 0; j1 < Main.maxTilesY; ++j1) {
+            for (int i1 = (startX == -1 ? 0 : startX); i1 < (endX == -1 ? Main.maxTilesX : endX); ++i1) {
+                for (int j1 = (startY == -1 ? 0 : startY); j1 < (endY == -1 ? Main.maxTilesY : endY); ++j1) {
                     Tile tileSafely = Framing.GetTileSafely(i1, j1);
                     if (tileSafely.TileType == (int)tileType.GetValue(0) || (tileType.Length != 1 && tileSafely.TileType == (int)tileType.GetValue(1))) {
                         if (i1 < minValue)

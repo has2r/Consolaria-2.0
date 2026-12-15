@@ -23,10 +23,7 @@ namespace Consolaria.Content.NPCs {
             NPCID.Sets.SpecificDebuffImmunity[Type][BuffID.CursedInferno] = true;
 
             NPCID.Sets.NPCBestiaryDrawModifiers value = new NPCID.Sets.NPCBestiaryDrawModifiers() {
-                Velocity = 0.8f,
-                Position = new Vector2(20f, 10f),
-                PortraitPositionXOverride = -5f,
-                PortraitPositionYOverride = 12f
+                Position = new Vector2(-1f, 21f)
             };
             NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, value);
 

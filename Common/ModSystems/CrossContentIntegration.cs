@@ -5,6 +5,7 @@ using Consolaria.Content.Items.Pets;
 using Consolaria.Content.Items.Placeable;
 using Consolaria.Content.Items.Vanity;
 using Consolaria.Content.NPCs;
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Consolaria.Content.NPCs.Bosses.Lepus;
 using Consolaria.Content.NPCs.Bosses.Ocram;
 using Consolaria.Content.NPCs.Bosses.Turkor;
@@ -15,7 +16,8 @@ using Microsoft.Xna.Framework.Graphics;
 
 using System;
 using System.Collections.Generic;
-
+using System.Linq;
+using Terraria;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
@@ -65,7 +67,7 @@ namespace Consolaria.Common {
 
             addIntergationFor("AltLepus", "Assets/Music/OtherwordlyLepus");
             addIntergationFor("AltTurkor", "Assets/Music/OtherwordlyTurkor");
-            addIntergationFor("AltOcram", "Assets/Music/OtherwordlyOcram");
+            addIntergationFor("AltOcram", "Assets/Music/EmperorOfDarkness");
         }
 
         private void DoBossChecklistIntegration() {
@@ -80,18 +82,26 @@ namespace Consolaria.Common {
             string turkorInternalName = "Turkor";
             string ocramInternalName = "Ocram";
 
+            string eternalHorrorInternalName = "EternalHorror";
+
             float lepusWeight = 1.8f;
             float turkorWeight = 5.75f;
             float ocramWeight = 13f;
+
+            float eternalHorrorWeight = 19f;
 
             Func<bool> downedLepus = () => DownedBossSystem.downedLepus;
             Func<bool> downedTurkor = () => DownedBossSystem.downedTurkor;
             Func<bool> downedOcram = () => DownedBossSystem.downedOcram;
 
+            Func<bool> downedEternalHorror = () => DownedBossSystem.downedEternalHorror;
+
             int lepusSpawnItem = ModContent.ItemType<Content.Items.Summons.SuspiciousLookingEgg>();
             List<int> turkorSpawnItems = new List<int>() { ModContent.ItemType<Content.Items.Summons.CursedStuffing>(), ModContent.ItemType<TurkeyFeather>() };
             int turkorSpawnItem = ModContent.ItemType<Content.Items.Summons.CursedStuffing>();
             int ocramSpawnItem = ModContent.ItemType<Content.Items.Summons.SuspiciousLookingSkull>();
+
+            int eternalHorrorSpawnItem = ModContent.ItemType<Content.Items.Summons.SuspiciousLookingSkull_EternalHorror>();
 
             List<int> lepusCollectibles = new List<int>()
             {
@@ -122,6 +132,17 @@ namespace Consolaria.Common {
                     ModContent.ItemType<CursedFang>()
             };
 
+            List<int> eternalHorrorCollectibles = new List<int>()
+{
+                    ModContent.ItemType<OcramMask>(),
+                    ModContent.ItemType<OcramTrophy>(),
+                    ModContent.ItemType<OcramMusicBox>(),
+                    ModContent.ItemType<EerieOcramMusicBox>(),
+                    ModContent.ItemType<OtherworldlyMusicBox3>(),
+                    ModContent.ItemType<OcramRelic>(),
+                    ModContent.ItemType<CursedFang>()
+            };
+
             var turkorCustomPortrait = (SpriteBatch sb, Rectangle rect, Color color) => {
                 Texture2D texture = ModContent.Request<Texture2D>("Consolaria/Assets/Textures/Bestiary/Turkor_Bestiary").Value;
                 Vector2 centered = new Vector2(rect.X + (rect.Width / 2) - (texture.Width / 2), rect.Y + (rect.Height / 2) - (texture.Height / 2));
@@ -133,6 +154,9 @@ namespace Consolaria.Common {
                 sb.Draw(texture, centered, color);
             };
 
+            Func<NPC, LocalizedText> lepusDespawnMessage = (npc) => {
+                return Language.GetText("Mods.Consolaria.Lepus.DespawnMessage").WithFormatArgs(npc.FullName);
+            };
             bossChecklistMod.Call(
                 "LogBoss",
                 Mod,
@@ -142,9 +166,14 @@ namespace Consolaria.Common {
                 ModContent.NPCType<Lepus>(),
                 new Dictionary<string, object>() {
                     ["spawnItems"] = lepusSpawnItem,
-                    ["collectibles"] = lepusCollectibles
+                    ["collectibles"] = lepusCollectibles,
+                    ["despawnMessage"] = lepusDespawnMessage
                 }
             );
+
+            Func<NPC, LocalizedText> turkorDespawnMessage = (npc) => {
+                return Language.GetText("Mods.Consolaria.TurkortheUngrateful.DespawnMessage").WithFormatArgs(npc.FullName);
+            };
             bossChecklistMod.Call(
                "LogBoss",
                Mod,
@@ -155,9 +184,14 @@ namespace Consolaria.Common {
                new Dictionary<string, object>() {
                    ["spawnItems"] = turkorSpawnItems,
                    ["collectibles"] = turkorCollectibles,
-                   ["customPortrait"] = turkorCustomPortrait
+                   ["customPortrait"] = turkorCustomPortrait,
+                   ["despawnMessage"] = turkorDespawnMessage
                }
-           );
+            );
+
+            Func<NPC, LocalizedText> ocramDespawnMessage = (npc) => {
+                return Language.GetText("Mods.Consolaria.Ocram.DespawnMessage").WithFormatArgs(npc.FullName);
+            };
             bossChecklistMod.Call(
                "LogBoss",
                Mod,
@@ -168,9 +202,29 @@ namespace Consolaria.Common {
                new Dictionary<string, object>() {
                    ["spawnItems"] = ocramSpawnItem,
                    ["collectibles"] = ocramCollectibles,
-                   ["customPortrait"] = ocramCustomPortrait
+                   ["customPortrait"] = ocramCustomPortrait,
+                   ["availability"] = () => !EternalHorror.CanEternalHorrorExistInAWorld,
+                   ["despawnMessage"] = ocramDespawnMessage
                }
            );
+
+            Func<NPC, LocalizedText> eternalHorrorDespawnMessage = (npc) => {
+                return Language.GetText("Mods.Consolaria.EternalHorror.DespawnMessage").WithFormatArgs(npc.FullName);
+            };
+            bossChecklistMod.Call(
+               "LogBoss",
+               Mod,
+               eternalHorrorInternalName,
+               eternalHorrorWeight,
+               downedEternalHorror,
+               ModContent.NPCType<EternalHorror>(),
+               new Dictionary<string, object>() {
+                   ["spawnItems"] = eternalHorrorSpawnItem,
+                   ["collectibles"] = eternalHorrorCollectibles,
+                   ["availability"] = () => EternalHorror.CanEternalHorrorExistInAWorld,
+                   ["despawnMessage"] = eternalHorrorDespawnMessage
+               }
+            );
         }
 
         private void DoFargosIntegration() {
@@ -178,6 +232,8 @@ namespace Consolaria.Common {
                 fargos.Call("AddSummon", 1.8f, "Consolaria", "SuspiciousLookingEgg", () => DownedBossSystem.downedLepus, 60000);
                 fargos.Call("AddSummon", 5.75f, "Consolaria", "CursedStuffing", () => DownedBossSystem.downedTurkor, 180000);
                 fargos.Call("AddSummon", 12f, "Consolaria", "SuspiciousLookingSkull", () => DownedBossSystem.downedOcram, 500000);
+
+                fargos.Call("AddSummon", 12f, "Consolaria", "SuspiciousLookingSkull_EternalHorror", () => DownedBossSystem.downedEternalHorror, 500000 * 3);
             }
         }
 

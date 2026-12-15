@@ -83,7 +83,8 @@ namespace Consolaria.Content.Structures {
 
             int structureCount = 0;
             do {
-                while (!WorldGenHelper.TryStructureLocation(new int[] { TileID.JungleGrass }, width, height, ref JungleSanctumPositionX, ref JungleSanctumPositionY))
+                while (!WorldGenHelper.TryStructureLocation(new int[] { TileID.JungleGrass }, width, height, ref JungleSanctumPositionX, ref JungleSanctumPositionY,
+                    startX: GenVars.jungleMinX, endX: GenVars.jungleMaxX, startY: 200, endY: Main.maxTilesY - 200))
                     goto it;
 
                 if (attempts > 0 && !(JungleSanctumPositionX > GenVars.jungleMinX && JungleSanctumPositionX < GenVars.jungleMaxX)) {

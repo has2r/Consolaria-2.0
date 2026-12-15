@@ -1,5 +1,5 @@
 ﻿using Consolaria.Common;
-
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -9,6 +9,7 @@ using Terraria;
 using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static Terraria.GameContent.Animations.Actions.Sprites;
 
 namespace Consolaria.Content.Projectiles.Friendly {
     public class TizonaProjectile : ModProjectile {
@@ -42,11 +43,13 @@ namespace Consolaria.Content.Projectiles.Friendly {
             Player player = Main.player[Projectile.owner];
             Projectile.localAI[0]++;
             float percentageOfLife = Projectile.localAI[0] / Projectile.ai[1];
-            float scaleMulti = 0.8f;
+            float scaleMulti = EternalHorror.CanEternalHorrorExistInAWorld ? 1f : 0.8f;
             float scaleAdder = 1f;
 
             Projectile.Center = player.RotatedRelativePoint(player.MountedCenter) - Projectile.velocity;
             Projectile.scale = scaleAdder + percentageOfLife * scaleMulti;
+
+            Projectile.scale *= Projectile.ai[2];
 
             float offset = Projectile.rotation + Main.rand.NextFloatDirection() * ((float)Math.PI / 2f) * 0.7f;
             Vector2 position = Projectile.Center + offset.ToRotationVector2() * 84f * Projectile.scale;
@@ -65,7 +68,32 @@ namespace Consolaria.Content.Projectiles.Friendly {
             if (Projectile.localAI[0] >= Projectile.ai[1])
                 Projectile.Kill();
 
-            Projectile.scale *= Projectile.ai[2];
+            float num = percentageOfLife;
+
+            float num11 = Projectile.rotation + Main.rand.NextFloatDirection() * ((float)Math.PI / 2f) * 0.7f;
+            Vector2 vector7 = Projectile.Center + num11.ToRotationVector2() * 85f * Projectile.scale;
+            Vector2 vector8 = (num11 + Projectile.ai[0] * ((float)Math.PI / 2f)).ToRotationVector2();
+            Color value = Color.Purple;
+            Color value2 = Color.MediumPurple;
+            Lighting.AddLight(Projectile.Center, value2.ToVector3());
+            if (Main.rand.NextFloat() * 2f < Projectile.Opacity) {
+                Color value3 = Color.Lerp(value2, value, Utils.Remap(num, 0f, 0.6f, 0f, 1f));
+                value3 = Color.Lerp(value3, Color.White, Utils.Remap(num, 0.6f, 0.8f, 0f, 0.5f));
+                Dust dust5 = Dust.NewDustPerfect(Projectile.Center + num11.ToRotationVector2() * (Main.rand.NextFloat() * 80f * Projectile.scale + 20f * Projectile.scale), 278, vector8 * 1f, 100, Color.Lerp(value3, Color.White, Main.rand.NextFloat() * 0.3f), 0.4f);
+                dust5.fadeIn = 0.4f + Main.rand.NextFloat() * 0.15f;
+                dust5.scale *= MathHelper.Lerp(1f, Projectile.scale, 0.5f);
+                dust5.noGravity = true;
+            }
+
+            if (Main.rand.NextFloat() < Projectile.Opacity) {
+                Color.Lerp(Color.Lerp(Color.Lerp(value2, value, Utils.Remap(num, 0f, 0.6f, 0f, 1f)), Color.White, Utils.Remap(num, 0.6f, 0.8f, 0f, 0.5f)), Color.White, Main.rand.NextFloat() * 0.3f);
+                Dust dust6 = Dust.NewDustPerfect(vector7, 86, vector8 * 3f, 0, default(Color) * Projectile.Opacity, 0.8f * Projectile.Opacity);
+                dust6.velocity += player.velocity * 0.1f;
+                dust6.velocity += new Vector2(player.direction, 0f);
+                dust6.position -= dust6.velocity * 6f;
+                dust6.scale *= MathHelper.Lerp(1f, Projectile.scale, 0.5f);
+                dust6.noGravity = true;
+            }
 
             for (float i = -MathHelper.PiOver4; i <= MathHelper.PiOver4; i += MathHelper.PiOver2) {
                 Rectangle rectangle = Utils.CenteredRectangle(Projectile.Center + (Projectile.rotation + i).ToRotationVector2() * 70f * Projectile.scale, new Vector2(60f * Projectile.scale, 60f * Projectile.scale));
@@ -74,17 +102,18 @@ namespace Consolaria.Content.Projectiles.Friendly {
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
-            ParticleOrchestrator.RequestParticleSpawn(clientOnly: false, ParticleOrchestraType.NightsEdge,
-            new ParticleOrchestraSettings { PositionInWorld = Main.rand.NextVector2FromRectangle(target.Hitbox) }, Projectile.owner);
+            TizonaShoot.Spawn_NightsEdge(new ParticleOrchestraSettings { PositionInWorld = Main.rand.NextVector2FromRectangle(target.Hitbox) });
+
             hit.HitDirection = (Main.player[Projectile.owner].Center.X < target.Center.X) ? 1 : (-1);
             target.AddBuff(BuffID.ShadowFlame, 180);
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info) {
-            ParticleOrchestrator.RequestParticleSpawn(clientOnly: false, ParticleOrchestraType.NightsEdge,
-            new ParticleOrchestraSettings { PositionInWorld = Main.rand.NextVector2FromRectangle(target.Hitbox) }, Projectile.owner);
+            TizonaShoot.Spawn_NightsEdge(new ParticleOrchestraSettings { PositionInWorld = Main.rand.NextVector2FromRectangle(target.Hitbox) });
+
             info.HitDirection = (Main.player[Projectile.owner].Center.X < target.Center.X) ? 1 : (-1);
-            if (info.PvP) target.AddBuff(BuffID.ShadowFlame, 180);
+            //if (info.PvP) 
+                target.AddBuff(BuffID.ShadowFlame, 180);
         }
 
         private void DrawLikeExcalibur(SpriteBatch spriteBatch) {
@@ -98,6 +127,9 @@ namespace Consolaria.Content.Projectiles.Friendly {
             float lerpTime = Utils.Remap(percentageOfLife, 0f, 0.5f, 0f, 1f) * Utils.Remap(percentageOfLife, 0.5f, 1f, 1f, 0f);
             float lightningValue = Lighting.GetColor(Projectile.Center.ToTileCoordinates()).ToVector3().Length() / (float)Math.Sqrt(3.0);
             lightningValue = Utils.Remap(lightningValue, 0.2f, 1f, 0f, 1f);
+
+            //lightningValue = 1f;
+
             Color value = Color.Lerp(new Color(80, 70, 210, 220), new Color(180, 60, 140, 220), lerpTime); //last part
             spriteBatch.Draw(texture, position, sourceRectangle, value * lightningValue * lerpTime, Projectile.rotation + Projectile.ai[0] * ((float)Math.PI / 4f) * -1f * (1f - percentageOfLife), origin, projectileScale, effects, 0f);
             Color value2 = Color.Lerp(new Color(210, 60, 80, 220), new Color(70, 30, 240, 220), lerpTime) * 1.25f; //central part
@@ -126,6 +158,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
         public override bool PreDraw(ref Color lightColor) {
             SpriteBatch spriteBatch = Main.spriteBatch;
+            DrawLikeExcalibur(spriteBatch);
             DrawLikeExcalibur(spriteBatch);
             return false;
         }

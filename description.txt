@@ -9,6 +9,8 @@ This includes:
 - Exclusive vanity items - including the Horned God set, George's set & many others
 - A variety of ported pets, complete with extra animations
 - Mc MoneyPants NPC
+- 7 achievements to unlock
+- Emperor of Darkness - an optional endgame rework of the Ocram fight
 - Cross-mod content for Thorium Mod's Bard, Healer and Thrower classes
 - Support for Boss Checklist, Fargo's Mutant Mod, Achievement Mod, Music Display and Munchies
 - Holy Hand Grenade!
@@ -27,7 +29,8 @@ Contributors:
 - KondiU - countless code additions and parity changes
 - DrunkenCat - original boss AIs
 - Synoxsis - Lepus, Turkor & Ocram themes
-- Jteoh - Otherworldly boss themes
+- Jteoh - Otherworldly Lepus & Turkor themes
+- Delicious Saturn – Otherworldly Ocram theme
 - Fyerow & Croul - legacy Ocram theme
 - EduaRRdo - Thorium cross-mod content sprites and ideas
 - StrikerRKT - extracting files from Japanese versions of the game
@@ -37,9 +40,11 @@ Contributors:
 - CKnight - Master mode Relic sprites
 - Heretic - sprites, animations and early wiki edits
 - Bripe, Obesedog, Nokilos, MeuRan - numerous sprites
+- shekel - Ocram's true form sprite
 - OrcaRequiem - Orca animation rework
 - minichibis - Dragon Hornet sprite
-- cleo. - Mythical Wyvern kite sprite
+- cleo. - Mythical and Arch Wyvern kite sprites
+- ma3allim - Warmth in the Cold achievement idea and sprite
 - Lion8cake - Zenith projectile & recipe patch for Tizona
 - Gaerzi - calendar code optimization
 - kittenchilly - multiplayer boss scaling improvement

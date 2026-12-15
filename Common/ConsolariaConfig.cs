@@ -19,6 +19,15 @@ namespace Consolaria.Common {
         [ReloadRequired]
         public bool smallEventsEnabled;
 
+        [Header("WorldGeneration")]
+        [DefaultValue(false)]
+        [ReloadRequired]
+        public bool pyramidEnabled;
+
+        [DefaultValue(false)]
+        [ReloadRequired]
+        public bool pyramidMessageLoot;
+
         [Header("Miscellaneous")]
         [DefaultValue(false)]
         public bool vanillaBossMusicEnabled;
@@ -29,31 +38,19 @@ namespace Consolaria.Common {
 
         [DefaultValue(false)]
         [ReloadRequired]
-        public bool genderRestrictShopEnabled;
-
-        [DefaultValue(false)]
-        [ReloadRequired]
         public bool oktoberLocksEnabled;
 
         [DefaultValue(false)]
         [ReloadRequired]
         public bool originalAncientHeroSetRecipeEnabled;
 
-        [DefaultValue(false)]
-        [ReloadRequired]
-        public bool mythicalWyvernKiteVanillaDropruleEnabled;
-
         [DefaultValue(true)]
         [ReloadRequired]
         public bool tizonaZenithIntegrationEnabled;
 
-        [Header("WorldGeneration")]
+        [Header("Special")]
         [DefaultValue(false)]
         [ReloadRequired]
-        public bool pyramidEnabled;
-
-        [DefaultValue(false)]
-        [ReloadRequired]
-        public bool pyramidMessageLoot;
+        public bool Ocram;
     }
 }

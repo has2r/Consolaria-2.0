@@ -1,20 +1,35 @@
 ﻿using Consolaria.Common;
-
+using Consolaria.Common.Particles;
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 using System;
-
+using System.IO;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Drawing;
+using Terraria.Graphics.Renderers;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Consolaria.Content.Projectiles.Friendly {
     public class TizonaShoot : ModProjectile {
         private Vector2 _extraVelocity = Vector2.Zero;
+        private Vector2 _extraVelocity2 = Vector2.Zero;
         private Vector2 velRem;
+
+        private bool _eternal;
+
+        private Vector2 _mousePosition;
+
+        public override void SendExtraAI(BinaryWriter writer) {
+            writer.WriteVector2(_mousePosition);
+        }
+
+        public override void ReceiveExtraAI(BinaryReader reader) {
+            _mousePosition = reader.ReadVector2();
+        }
 
         public override void SetStaticDefaults() {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 5;
@@ -32,11 +47,11 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
             Projectile.friendly = true;
             Projectile.tileCollide = false;
-            Projectile.penetrate = 2;
+            Projectile.penetrate = EternalHorror.CanEternalHorrorExistInAWorld ? -1 : 2;
 
             Projectile.usesLocalNPCImmunity = true;
             Projectile.ignoreWater = true;
-            Projectile.localNPCHitCooldown = 10;
+            Projectile.localNPCHitCooldown = EternalHorror.CanEternalHorrorExistInAWorld ? 5 : 10;
 
             Projectile.alpha = 0;
             Projectile.timeLeft = 360;
@@ -76,8 +91,13 @@ namespace Consolaria.Content.Projectiles.Friendly {
 
             if (Projectile.velocity.Length() > 4f) {
                 Projectile.velocity += _extraVelocity;
+
                 _extraVelocity = Vector2.Zero;
+                //_extraVelocity2 = Vector2.Zero;
             }
+
+            Projectile.velocity += _extraVelocity2;
+            _extraVelocity2 *= 0f;
         }
 
         private void SwingAI() {
@@ -92,6 +112,10 @@ namespace Consolaria.Content.Projectiles.Friendly {
             if (Projectile.localAI[0] == 0f) {
                 SoundEngine.PlaySound(SoundID.Item8 with { Volume = 0.75f, PitchVariance = 0.1f }, Projectile.position);
                 velRem = Projectile.velocity;
+
+                _eternal = EternalHorror.CanEternalHorrorExistInAWorld;
+
+                Projectile.rotation = MathHelper.TwoPi * Main.rand.NextFloat();
             }
 
             Projectile.localAI[0] += 1f;
@@ -110,7 +134,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
             if (Projectile.damage != 0 && Projectile.localAI[0] >= num5 + num7)
                 Projectile.damage = 0;
 
-            if (Projectile.damage != 0) {
+            if (Projectile.damage != 0 && !EternalHorror.CanEternalHorrorExistInAWorld) {
                 int num8 = 40;
                 bool flag = false;
                 float num9 = Projectile.velocity.ToRotation();
@@ -132,23 +156,40 @@ namespace Consolaria.Content.Projectiles.Friendly {
             float num6 = Utils.Remap(Projectile.localAI[1], Projectile.ai[1] * 0.4f, num4, 0f, 1.6f);
             Projectile.Center = player.RotatedRelativePoint(player.MountedCenter) - Projectile.velocity + Projectile.velocity * num6 * num6 * num5 + velRem * 8f;
             Projectile.rotation += Projectile.ai[0] * ((float)Math.PI * 2f) * (4f + Projectile.Opacity * 4f) / 90f;
-            Projectile.scale = Utils.Remap(Projectile.localAI[0], Projectile.ai[1] + 2f, num4, 1.12f, 1f) * 0.75f;
+            Projectile.scale = Utils.Remap(Projectile.localAI[0], Projectile.ai[1] + 2f, num4, 1.12f, 1f) * (EternalHorror.CanEternalHorrorExistInAWorld ? 0.875f : 0.75f);
             float f = Projectile.rotation + Main.rand.NextFloatDirection() * ((float)Math.PI / 2f) * 0.7f;
             Vector2 position3 = Projectile.Center + f.ToRotationVector2() * 50f * Projectile.scale;
-            if (Main.rand.NextBool(10)) {
-                Dust dust = Dust.NewDustPerfect(position3, 14, null, 150, default, 1.1f);
-                dust.noLight = (dust.noLightEmittence = true);
-            }
+            //if (Main.rand.NextBool(10)) {
+            //    Dust dust = Dust.NewDustPerfect(position3, 14, null, 150, default, 1.1f);
+            //    dust.noLight = (dust.noLightEmittence = true);
+            //}
+            {
+                {
+                    float num11 = Projectile.rotation + Main.rand.NextFloatDirection() * ((float)Math.PI / 2f) * 0.7f;
+                    Color value = Color.Purple;
+                    Color value2 = Color.MediumPurple;
+                    Lighting.AddLight(Projectile.Center, value2.ToVector3() * 1f);
+                    if (Main.rand.NextFloat() * 2f < Projectile.Opacity && Main.rand.NextBool(5)) {
+                        Vector2 vector8 = Projectile.velocity;
+                        Color value3 = Color.Lerp(value2, value, Utils.Remap(num, 0f, 0.6f, 0f, 1f));
+                        value3 = Color.Lerp(value3, Color.White, Utils.Remap(num, 0.6f, 0.8f, 0f, 0.5f));
+                        Dust dust5 = Dust.NewDustPerfect(Projectile.Center + num11.ToRotationVector2() * (Main.rand.NextFloat() * 80f * Projectile.scale + 20f * Projectile.scale), 278, vector8 * 1f, 100, Color.Lerp(value3, Color.White, Main.rand.NextFloat() * 0.3f), 0.4f);
+                        dust5.fadeIn = 0.4f + Main.rand.NextFloat() * 0.15f;
+                        dust5.noGravity = true;
+                        dust5.scale *= MathHelper.Lerp(1f, Projectile.scale, 0.5f);
+                    }
+                }
 
-            for (int i = 0; i < 3f * Projectile.Opacity; i++) {
-                if (Main.rand.NextBool(4)) {
-                    Vector2 value = Projectile.velocity.SafeNormalize(Vector2.UnitX);
-                    Dust dust2 = Dust.NewDustPerfect(position3, 27, Projectile.velocity * 0.2f + value * 3f, 100, default, 1.2f);
-                    dust2.noGravity = true;
-                    dust2.customData = Projectile.Opacity * 0.2f;
+                for (int i = 0; i < 3f * Projectile.Opacity; i++) {
+                    if (Main.rand.NextBool(4) && Main.rand.NextBool(2)) {
+                        Vector2 value = Projectile.velocity.SafeNormalize(Vector2.UnitX);
+                        Dust dust2 = Dust.NewDustPerfect(position3, 27, Projectile.velocity * 0.2f + value * 3f, 100, default, 1.2f);
+                        dust2.noGravity = true;
+                        dust2.customData = Projectile.Opacity * 0.2f;
+                        dust2.scale *= MathHelper.Lerp(1f, Projectile.scale, 0.5f);
+                    }
                 }
             }
-
 
             Projectile.ownerHitCheck = (Projectile.localAI[0] <= 6f);
             if (Projectile.localAI[0] >= MathHelper.Lerp(num3, num4, 0.65f))
@@ -176,22 +217,42 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 }
             }
 
-            float num13 = Projectile.rotation + Main.rand.NextFloatDirection() * ((float)Math.PI / 2f) * 0.9f;
-            Vector2 position6 = Projectile.Center + num13.ToRotationVector2() * 50f * Projectile.scale;
-            (num13 + Projectile.ai[0] * ((float)Math.PI / 2f)).ToRotationVector2();
-            Color value2 = new Color(200, 191, 231);
-            Color value3 = new Color(15, 84, 125);
+            {
+                float num13 = Projectile.rotation + Main.rand.NextFloatDirection() * ((float)Math.PI / 2f) * 0.9f;
+                Vector2 position6 = Projectile.Center + num13.ToRotationVector2() * 50f * Projectile.scale;
+                (num13 + Projectile.ai[0] * ((float)Math.PI / 2f)).ToRotationVector2();
+                Color value2 = new Color(200, 191, 231);
+                Color value3 = new Color(15, 84, 125);
 
-            if (Main.rand.NextFloat() < Projectile.Opacity - 0.3f) {
-                Color.Lerp(Color.Lerp(Color.Lerp(value3, value2, Utils.Remap(fromValue, 0f, 0.6f, 0f, 1f)), Color.White, Utils.Remap(fromValue, 0.6f, 0.8f, 0f, 0.5f)), Color.White, Main.rand.NextFloat() * 0.3f);
-                Dust dust3 = Dust.NewDustPerfect(position6, 27, Projectile.velocity * 0.6f, 100, default(Color) * Projectile.Opacity, 0.6f * Projectile.Opacity);
-                dust3.velocity += player.velocity * 0.1f;
-                dust3.position -= dust3.velocity * 6f;
+                if (Main.rand.NextFloat() < Projectile.Opacity - 0.3f && Main.rand.NextBool(2)) {
+                    Color.Lerp(Color.Lerp(Color.Lerp(value3, value2, Utils.Remap(fromValue, 0f, 0.6f, 0f, 1f)), Color.White, Utils.Remap(fromValue, 0.6f, 0.8f, 0f, 0.5f)), Color.White, Main.rand.NextFloat() * 0.3f);
+                    Dust dust3 = Dust.NewDustPerfect(position6, 27, Projectile.velocity * 0.6f, 100, default(Color) * Projectile.Opacity, 0.6f * Projectile.Opacity);
+                    dust3.velocity += player.velocity * 0.1f;
+                    dust3.position -= dust3.velocity * 6f;
+                    dust3.scale *= MathHelper.Lerp(1f, Projectile.scale, 0.5f);
+                }
+
+                for (float i = -MathHelper.PiOver4; i <= MathHelper.PiOver4; i += MathHelper.PiOver2) {
+                    Rectangle rectangle = Utils.CenteredRectangle(Projectile.Center + (Projectile.rotation + i).ToRotationVector2() * 70f * Projectile.scale, new Vector2(60f * Projectile.scale, 60f * Projectile.scale));
+                    Projectile.EmitEnchantmentVisualsAt(rectangle.TopLeft(), rectangle.Width, rectangle.Height);
+                }
             }
 
-            for (float i = -MathHelper.PiOver4; i <= MathHelper.PiOver4; i += MathHelper.PiOver2) {
-                Rectangle rectangle = Utils.CenteredRectangle(Projectile.Center + (Projectile.rotation + i).ToRotationVector2() * 70f * Projectile.scale, new Vector2(60f * Projectile.scale, 60f * Projectile.scale));
-                Projectile.EmitEnchantmentVisualsAt(rectangle.TopLeft(), rectangle.Width, rectangle.Height);
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                if (Projectile.IsOwnerLocal() && _mousePosition.Distance(player.GetViableMousePosition()) > 5f) {
+                    _mousePosition = player.GetViableMousePosition();
+                    Projectile.netUpdate = true;
+                }
+
+                float attackSpeedModifier = 1f / (1f / player.GetTotalAttackSpeed(DamageClass.Melee));
+
+                Vector2 destination = _mousePosition;
+                float distanceToDestination = Vector2.Distance(Projectile.position, destination);
+                float minDistance = 60f;
+                float inertiaValue = 30, extraInertiaValue = inertiaValue * 5;
+                float extraInertiaFactor = 1f - Helper.Clamp01(distanceToDestination / minDistance);
+                float inertia = inertiaValue + extraInertiaValue * extraInertiaFactor;
+                Helper.InertiaMoveTowards(ref _extraVelocity2, Projectile.position, destination, speed: 5f * attackSpeedModifier, inertia: inertia);
             }
         }
 
@@ -210,17 +271,81 @@ namespace Consolaria.Content.Projectiles.Friendly {
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
-            ParticleOrchestrator.RequestParticleSpawn(clientOnly: false, ParticleOrchestraType.NightsEdge,
-            new ParticleOrchestraSettings { PositionInWorld = Main.rand.NextVector2FromRectangle(target.Hitbox) }, Projectile.owner);
+            Spawn_NightsEdge(new ParticleOrchestraSettings { PositionInWorld = Main.rand.NextVector2FromRectangle(target.Hitbox) });
+
             hit.HitDirection = (Main.player[Projectile.owner].Center.X < target.Center.X) ? 1 : (-1);
             target.AddBuff(BuffID.ShadowFlame, 180);
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info) {
-            ParticleOrchestrator.RequestParticleSpawn(clientOnly: false, ParticleOrchestraType.NightsEdge,
-            new ParticleOrchestraSettings { PositionInWorld = Main.rand.NextVector2FromRectangle(target.Hitbox) }, Projectile.owner);
+            Spawn_NightsEdge(new ParticleOrchestraSettings { PositionInWorld = Main.rand.NextVector2FromRectangle(target.Hitbox) });
+
             info.HitDirection = (Main.player[Projectile.owner].Center.X < target.Center.X) ? 1 : (-1);
-            if (info.PvP) target.AddBuff(BuffID.ShadowFlame, 180);
+            //if (info.PvP)
+                target.AddBuff(BuffID.ShadowFlame, 180);
+        }
+
+        public static void Spawn_NightsEdge(ParticleOrchestraSettings settings) {
+            if (Main.dedServ) {
+                return;
+            }
+
+            float num = 30f;
+
+            float num2 = MathHelper.TwoPi * Main.rand.NextFloat();
+
+            for (float num3 = 0f; num3 < 3f; num3 += 1f) {
+                PrettySparkleParticle prettySparkleParticle = ParticlePools.PrettySparkleParticlePool.RequestParticle();
+                Vector2 vector = ((float)Math.PI / 4f + num2).ToRotationVector2() * 4f;
+                prettySparkleParticle.ColorTint = new Color(0.25f, 0.05f, 0.5f, 0.5f) * 1f;
+                prettySparkleParticle.LocalPosition = settings.PositionInWorld;
+                prettySparkleParticle.Rotation = vector.ToRotation();
+                prettySparkleParticle.Scale = new Vector2(2f, 1f) * 1.1f * 0.75f;
+                prettySparkleParticle.FadeInNormalizedTime = 5E-06f;
+                prettySparkleParticle.FadeOutNormalizedTime = 0.95f;
+                prettySparkleParticle.TimeToLive = num;
+                prettySparkleParticle.FadeOutEnd = num;
+                prettySparkleParticle.FadeInEnd = num / 2f;
+                prettySparkleParticle.FadeOutStart = num / 2f;
+                prettySparkleParticle.AdditiveAmount = 0.35f;
+                prettySparkleParticle.LocalPosition -= vector * num * 0.25f;
+                prettySparkleParticle.Velocity = vector;
+                prettySparkleParticle.DrawVerticalAxis = false;
+                //if (num3 == 1f)
+                {
+                    prettySparkleParticle.Scale *= 1.5f;
+                    prettySparkleParticle.Velocity *= 1.5f;
+                    prettySparkleParticle.LocalPosition -= prettySparkleParticle.Velocity * 4f;
+                }
+
+                Main.ParticleSystem_World_OverPlayers.Add(prettySparkleParticle);
+            }
+
+            for (float num4 = 0f; num4 < 3f; num4 += 1f) {
+                PrettySparkleParticle prettySparkleParticle2 = ParticlePools.PrettySparkleParticlePool.RequestParticle();
+                Vector2 vector2 = ((float)Math.PI / 4f + num2 + MathHelper.PiOver2).ToRotationVector2() * 4f;
+                prettySparkleParticle2.ColorTint = new Color(0.25f, 0.25f, 1f, 1f) * 1f;
+                prettySparkleParticle2.LocalPosition = settings.PositionInWorld;
+                prettySparkleParticle2.Rotation = vector2.ToRotation();
+                prettySparkleParticle2.Scale = new Vector2(2f, 1f) * 0.7f * 0.75f;
+                prettySparkleParticle2.FadeInNormalizedTime = 5E-06f;
+                prettySparkleParticle2.FadeOutNormalizedTime = 0.95f;
+                prettySparkleParticle2.TimeToLive = num;
+                prettySparkleParticle2.FadeOutEnd = num;
+                prettySparkleParticle2.FadeInEnd = num / 2f;
+                prettySparkleParticle2.FadeOutStart = num / 2f;
+                prettySparkleParticle2.LocalPosition -= vector2 * num * 0.25f;
+                prettySparkleParticle2.Velocity = vector2;
+                prettySparkleParticle2.DrawVerticalAxis = false;
+                //if (num4 == 1f) 
+                {
+                    prettySparkleParticle2.Scale *= 1.5f;
+                    prettySparkleParticle2.Velocity *= 1.5f;
+                    prettySparkleParticle2.LocalPosition -= prettySparkleParticle2.Velocity * 4f;
+                }
+
+                Main.ParticleSystem_World_OverPlayers.Add(prettySparkleParticle2);
+            }
         }
 
         private void DrawLikeTrueNightsEdge(SpriteBatch spriteBatch) {
@@ -232,6 +357,9 @@ namespace Consolaria.Content.Projectiles.Friendly {
             float projectileUnscale = 0.975f;
             float fromValue = Lighting.GetColor(Projectile.Center.ToTileCoordinates()).ToVector3().Length() / (float)Math.Sqrt(3.0);
             fromValue = Utils.Remap(fromValue, 0.2f, 1f, 0f, 1f);
+
+            //fromValue = 1f;
+
             float colorLerp = MathHelper.Min(0.15f + fromValue * 0.85f, Utils.Remap(Projectile.localAI[0], 30f, 96f, 1f, 0f));
             for (float i = 2; i >= 0f; i -= 1f) {
                 if (!(Projectile.oldPos[(int)i] == Vector2.Zero)) {
@@ -241,7 +369,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
                     float changeOpacity = 1f - i / 2;
                     float scale = Projectile.Opacity * changeOpacity * changeOpacity * 0.85f;
                     float amount = Projectile.timeLeft / 360;
-                    Color value2 = Color.Lerp(new Color(65, 30, 135, 160), new Color(135, 40, 165, 120), amount); //further big part
+                    Color value2 = Color.Lerp(Color.Lerp(new Color(175, 85, 255, 160), new Color(65, 30, 135, 160), 0.5f), new Color(135, 40, 165, 120), amount); //further big part
                     spriteBatch.Draw(texture, position, rectangle, value2 * colorLerp * scale, projectileRotation + Projectile.ai[0] * ((float)Math.PI / 4f) * -1f, origin, projectileScale * projectileUnscale, effects, 0f);
                     Color value3 = Color.Lerp(new Color(145, 40, 115, 120), new Color(125, 90, 140, 120), amount); //closer big part
                     Color value4 = Color.White * scale * 0.5f;
@@ -277,6 +405,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
             if (Projectile.localAI[0] == 0)
                 return false;
             SpriteBatch spriteBatch = Main.spriteBatch;
+            DrawLikeTrueNightsEdge(spriteBatch);
             DrawLikeTrueNightsEdge(spriteBatch);
             return false;
         }

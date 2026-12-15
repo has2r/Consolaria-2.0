@@ -1,4 +1,6 @@
-﻿using Microsoft.Xna.Framework;
+﻿using Consolaria.Content.Items.Weapons.Melee;
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
+using Microsoft.Xna.Framework;
 
 using Terraria;
 using Terraria.DataStructures;
@@ -7,6 +9,10 @@ using Terraria.ModLoader;
 
 namespace Consolaria.Content.Items.Weapons.Summon {
     public class EternityStaff : ModItem {
+        public override Color? GetAlpha(Color lightColor) {
+            return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(Item.GetDefaultAlpha(lightColor), new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+        }
+
         public override void SetStaticDefaults() {
 
             ItemID.Sets.GamepadWholeScreenUseRange[Item.type] = true;
@@ -20,7 +26,7 @@ namespace Consolaria.Content.Items.Weapons.Summon {
             Item.Size = new Vector2(width, height);
 
             Item.useStyle = ItemUseStyleID.Swing;
-            Item.useTime = Item.useAnimation = 20;
+            Item.useTime = Item.useAnimation = 36;
 
             Item.mana = 10;
             Item.noMelee = true;
@@ -37,6 +43,25 @@ namespace Consolaria.Content.Items.Weapons.Summon {
             Item.buffType = ModContent.BuffType<Buffs.EyeOfEternity>();
 
             Item.autoReuse = true;
+
+            Item.reuseDelay = 2;
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Item.rare = ItemRarityID.Red;
+
+                Item.damage = 108;
+
+                Item.value = Item.sellPrice(gold: 17, silver: 25);
+            }
+        }
+
+        public override void UpdateInventory(Player player) {
+            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
+                return;
+            }
+            int type = Item.type;
+            Helper.ChangeItemType(Item, ModContent.ItemType<EternityStaff>());
+            //Helper.AfterItemSwap(type, Item.type);
         }
 
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)

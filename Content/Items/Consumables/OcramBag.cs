@@ -7,10 +7,10 @@ using Consolaria.Content.Items.Weapons.Magic;
 using Consolaria.Content.Items.Weapons.Melee;
 using Consolaria.Content.Items.Weapons.Ranged;
 using Consolaria.Content.Items.Weapons.Summon;
-
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-
+using System.Collections.Generic;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.GameContent.ItemDropRules;
@@ -38,6 +38,10 @@ namespace Consolaria.Content.Items.Consumables {
 
         public override bool CanRightClick()
             => true;
+
+        public override void ModifyTooltips(List<TooltipLine> tooltips) {
+            Helper.ReplaceWithLegendaryOcramName<OcramBag>(tooltips);
+        }
 
         public override void ModifyItemLoot(ItemLoot itemLoot) {
             if (ModLoader.HasMod(ThoriumCompat.THORIUMMODNAME)) {

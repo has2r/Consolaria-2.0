@@ -1,3 +1,4 @@
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Consolaria.Content.Projectiles.Friendly;
 
 using Microsoft.Xna.Framework;
@@ -9,6 +10,10 @@ using Terraria.ModLoader;
 
 namespace Consolaria.Content.Items.Weapons.Melee {
     public class Tonbogiri : ModItem {
+        public override Color? GetAlpha(Color lightColor) {
+            return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(Item.GetDefaultAlpha(lightColor), new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+        }
+
         public override void SetStaticDefaults() {
             ItemID.Sets.SkipsInitialUseSound[Item.type] = true;
             ItemID.Sets.Spears[Item.type] = true;
@@ -41,6 +46,26 @@ namespace Consolaria.Content.Items.Weapons.Melee {
             Item.autoReuse = true;
             Item.noMelee = true;
             Item.channel = true;
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Item.rare = ItemRarityID.Red;
+
+                Item.useTime = Item.useAnimation = 20;
+
+                Item.damage = 340;
+                Item.crit = 25;
+
+                Item.value = Item.buyPrice(gold: 15, silver: 90);
+            }
+        }
+
+        public override void UpdateInventory(Player player) {
+            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
+                return;
+            }
+            int type = Item.type;
+            Helper.ChangeItemType(Item, ModContent.ItemType<Tonbogiri>());
+            //Helper.AfterItemSwap(type, Item.type);
         }
 
         public override bool CanUseItem(Player player)

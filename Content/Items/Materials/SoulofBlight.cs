@@ -1,3 +1,5 @@
+using Consolaria.Content.Items.Weapons.Melee;
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 
 using Terraria;
@@ -29,6 +31,21 @@ namespace Consolaria.Content.Items.Materials {
             Item.value = Item.sellPrice(gold: 1, silver: 50);
 
             Item.maxStack = 9999;
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Item.rare = ItemRarityID.Red;
+
+                Item.value = Item.sellPrice(gold: 4, silver: 50);
+            }
+        }
+
+        public override void UpdateInventory(Player player) {
+            if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
+                return;
+            }
+            int type = Item.type;
+            Helper.ChangeItemType(Item, ModContent.ItemType<SoulofBlight>());
+            //Helper.AfterItemSwap(type, Item.type);
         }
 
         public override void PostUpdate()

@@ -99,7 +99,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
             => target.AddBuff(BuffID.ShadowFlame, 180);
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info) {
-            if (info.PvP)
+            //if (info.PvP)
                 target.AddBuff(BuffID.ShadowFlame, 180);
         }
 

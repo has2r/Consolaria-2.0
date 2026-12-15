@@ -1,5 +1,68 @@
 Mods: {
 	Consolaria: {
+		// OcramSummonCondition: ""
+		EternalHorrorSummonCondition: в Легендарном мире
+		CantUseSusSkull: «Не действует в этом мире»
+		Credits: Титры Консолярии
+		Credits_Terraria: Титры Террарии
+		Ty: "[w/0: Спасибо, что играли!]"
+
+		ConsolariaCreditsRollCategory_Creators: {
+			1: Разработчики
+			// 2: has2r
+			// 3: peege.on
+			// 4: Serork
+		}
+
+		ConsolariaCreditsRollCategory_Contributors1: {
+			1: Контрибьюторы
+			// 2: KondiU
+			// 3: DrunkenCat
+			// 4: Synoxsis
+			// 5: Jteoh
+			// 6: DeliciousSaturn
+			// 7: Fyerow
+			// 8: Croul
+			// 9: EduaRRdo
+			// 10: StrikerRKT
+			// 11: Sparcdoctor
+			// 12: CrezyDud
+		}
+
+		ConsolariaCreditsRollCategory_Contributors2: {
+		}
+
+		ConsolariaCreditsRollCategory_Contributors3: {
+			// 1: OnesAndZer0s
+			// 2: CKnight
+			// 3: Heretic
+			// 4: Bripe
+			// 5: Obesedog
+			// 6: Nokilos
+			// 7: MeuRan
+			// 8: shekel
+			// 9: OrcaRequiem
+			// 10: minichibis
+			// 11: cleo.
+			// 12: ma3allim
+		}
+
+		ConsolariaCreditsRollCategory_Contributors4: {
+		}
+
+		ConsolariaCreditsRollCategory_Contributors5: {
+			// 1: Lion8cake
+			// 2: Gaerzi
+			// 3: kittenchilly
+			// 4: Efromomr
+			// 5: HenryChe
+			// 6: htoya23
+			// 7: alinahvoshch
+			// 8: Auraz
+			// 9: Ningunomas
+			// 10: KaffaZ
+		}
+
 		DownloadRoA: Зацените Rise of Ages, мод от разработчиков Consolaria!
 		DownloadRoA2: (скрыть)
 		DownloadThorium: Consolaria x Thorium Mod - уже доступно!
@@ -210,16 +273,19 @@ Mods: {
 			AncientPhantasmalHeadgear: {
 				DisplayName: Древний призрачный головной убор
 				Tooltip: "{$Items.PhantasmalHeadgear.Tooltip}"
+				// Tooltip_Legendary: "{$Items.PhantasmalHeadgear.Tooltip_Legendary}"
 			}
 
 			AncientPhantasmalRobe: {
 				DisplayName: Древняя призрачная мантия
 				Tooltip: "{$Items.PhantasmalRobe.Tooltip}"
+				// Tooltip_Legendary: "{$Items.PhantasmalRobe.Tooltip_Legendary}"
 			}
 
 			AncientPhantasmalSubligar: {
 				DisplayName: Древние призрачные штиблеты
 				Tooltip: "{$Items.PhantasmalSubligar.Tooltip}"
+				// Tooltip_Legendary: "{$Items.PhantasmalSubligar.Tooltip_Legendary}"
 			}
 
 			PhantasmalHeadgear: {
@@ -229,6 +295,12 @@ Mods: {
 					Увеличивает максимальный запас маны на 50
 					Увеличивает магический урон на 10%
 					Увеличивает магический шанс критического удара на 10%
+					'''
+				Tooltip_Legendary:
+					'''
+					Увеличивает максимальный запас маны на 50
+					Увеличивает магический урон на 15%
+					Увеличивает магический шанс критического удара на 15%
 					'''
 				SetBonus: Высасывает ману из ближайших врагов
 			}
@@ -240,6 +312,11 @@ Mods: {
 					Увеличивает максимальный запас маны на 70
 					Увеличивает магический урон на 15%
 					'''
+				Tooltip_Legendary:
+					'''
+					Увеличивает максимальный запас маны на 70 и уменьшает расход маны на 23%
+					   Увеличивает магический урон на 23%
+					'''
 			}
 
 			PhantasmalSubligar: {
@@ -250,21 +327,30 @@ Mods: {
 					Увеличивает магический урон на 5%
 					Увеличивает скорость передвижения на 12%
 					'''
+				Tooltip_Legendary:
+					'''
+					Увеличивает максимальный запас маны на 30
+					Увеличивает магический урон на 8%
+					Увеличивает скорость передвижения на 18%
+					'''
 			}
 
 			AncientDragonBreastplate: {
 				DisplayName: Древний драконий нагрудник
 				Tooltip: "{$Items.DragonBreastplate.Tooltip}"
+				// Tooltip_Legendary: "{$Items.DragonBreastplate.Tooltip_Legendary}"
 			}
 
 			AncientDragonGreaves: {
 				DisplayName: Древние драконьи поножи
 				Tooltip: "{$Items.DragonGreaves.Tooltip}"
+				// Tooltip_Legendary: "{$Items.DragonGreaves.Tooltip_Legendary}"
 			}
 
 			AncientDragonMask: {
 				DisplayName: Древняя драконья маска
 				Tooltip: "{$Items.DragonMask.Tooltip}"
+				// Tooltip_Legendary: "{$Items.DragonMask.Tooltip_Legendary}"
 			}
 
 			DragonBreastplate: {
@@ -274,6 +360,14 @@ Mods: {
 					Увеличивает урон ближнего боя на 10%
 					Увеличивает шанс критического удара ближнего боя на 10%
 					Увеличивает скорость ближнего боя на 15%
+					'''
+				Tooltip_Legendary:
+					'''
+					Увеличивает урон ближнего боя на 15%
+					Увеличивает шанс критического удара ближнего боя на 15%
+					Увеличивает скорость ближнего боя на 15%
+					Даёт небольшое ускорение регенерации здоровья
+					Противники чаще будут выбирать вас в качестве цели для атаки
 					'''
 			}
 
@@ -285,6 +379,14 @@ Mods: {
 					Увеличивает шанс критического удара ближнего боя на 5%
 					Увеличивает скорость передвижения на 20%
 					'''
+				Tooltip_Legendary:
+					'''
+					Увеличивает урон ближнего боя на 8%
+					Увеличивает шанс критического удара ближнего боя на 8%
+					Увеличивает скорость передвижения на 30%
+					Даёт небольшое ускорение регенерации здоровья
+					Противники чаще будут выбирать вас в качестве цели для атаки
+					'''
 			}
 
 			DragonMask: {
@@ -293,6 +395,13 @@ Mods: {
 					'''
 					Увеличивает урон ближнего боя на 15%
 					Увеличивает скорость передвижения на 15%
+					'''
+				Tooltip_Legendary:
+					'''
+					Увеличивает урон ближнего боя на 23%
+					Увеличивает скорость передвижения на 15%
+					Даёт небольшое ускорение регенерации здоровья
+					Противники чаще будут выбирать вас в качестве цели для атаки
 					'''
 				SetBonus: Вызывает залп огня при получении урона
 			}
@@ -316,16 +425,19 @@ Mods: {
 			AncientTitanHelmet: {
 				DisplayName: Древний титанический шлем
 				Tooltip: "{$Items.TitanHelmet.Tooltip}"
+				// Tooltip_Legendary: "{$Items.TitanHelmet.Tooltip_Legendary}"
 			}
 
 			AncientTitanLeggings: {
 				DisplayName: Древние титанические поножи
 				Tooltip: "{$Items.TitanLeggings.Tooltip}"
+				// Tooltip_Legendary: "{$Items.TitanLeggings.Tooltip_Legendary}"
 			}
 
 			AncientTitanMail: {
 				DisplayName: Древний титанический нагрудник
 				Tooltip: "{$Items.TitanMail.Tooltip}"
+				// Tooltip_Legendary: "{$Items.TitanMail.Tooltip_Legendary}"
 			}
 
 			TitanHelmet: {
@@ -334,6 +446,12 @@ Mods: {
 					'''
 					Увеличивает стрелковый урон на 10%
 					Увеличивает стрелковый шанс критического удара на 10%
+					Даёт 25% шанс не потратить боеприпасы
+					'''
+				Tooltip_Legendary:
+					'''
+					Увеличивает стрелковый урон на 15%
+					Увеличивает стрелковый шанс критического удара на 15%
 					Даёт 25% шанс не потратить боеприпасы
 					'''
 				SetBonus:
@@ -350,7 +468,12 @@ Mods: {
 					Увеличивает стрелковый урон на 10%
 					Увеличивает скорость передвижения на 18%
 					Даёт 15% шанс не потратить боеприпасы
-
+					'''
+				Tooltip_Legendary:
+					'''
+					Увеличивает стрелковый урон на 15%
+					Увеличивает скорость передвижения на 27%
+					Даёт 15% шанс не потратить боеприпасы
 					'''
 			}
 
@@ -358,8 +481,14 @@ Mods: {
 				DisplayName: Титанический нагрудник
 				Tooltip:
 					'''
-					Увеличивает стрелковый урон на 10%
+					Увеличивает стрелковый урон на 15%
 					Увеличивает стрелковый шанс критического удара на 10%
+					Даёт 20% шанс не потратить боеприпасы
+					'''
+				Tooltip_Legendary:
+					'''
+					Увеличивает стрелковый урон на 23%
+					Увеличивает стрелковый шанс критического удара на 25%
 					Даёт 20% шанс не потратить боеприпасы
 					'''
 			}
@@ -367,16 +496,19 @@ Mods: {
 			AncientWarlockHood: {
 				DisplayName: Древний капюшон чернокнижника
 				Tooltip: "{$Items.WarlockHood.Tooltip}"
+				// Tooltip_Legendary: "{$Items.WarlockHood.Tooltip_Legendary}"
 			}
 
 			AncientWarlockLeggings: {
 				DisplayName: Древние поножи чернокнижника
 				Tooltip: "{$Items.WarlockLeggings.Tooltip}"
+				// Tooltip_Legendary: "{$Items.WarlockLeggings.Tooltip_Legendary}"
 			}
 
 			AncientWarlockRobe: {
 				DisplayName: Древняя мантия чернокнижника
 				Tooltip: "{$Items.WarlockRobe.Tooltip}"
+				// Tooltip_Legendary: "{$Items.WarlockRobe.Tooltip_Legendary}"
 			}
 
 			WarlockHood: {
@@ -385,6 +517,12 @@ Mods: {
 					'''
 					Увеличивает максимальное количество миньонов на 1
 					Увеличивает урон призывателя на 20%
+					'''
+				Tooltip_Legendary:
+					'''
+					Увеличивает максимальное количество миньонов на 1
+					Увеличивает урон призывателя на 27%
+					Увеличивает дальность хлыста на 23%
 					'''
 				SetBonus: Враги, убитые миньонами, восстанавливают ваше здоровье
 			}
@@ -397,6 +535,13 @@ Mods: {
 					Увеличивает урон призывателя на 20%
 					Увеличивает скорость передвижения на 15%
 					'''
+				Tooltip_Legendary:
+					'''
+					Увеличивает максимальное количество миньонов на 2
+					Увеличивает максимальное количество стражей на 1
+					Увеличивает урон призывателя на 27%
+					Увеличивает скорость передвижения на 23%
+					'''
 			}
 
 			WarlockRobe: {
@@ -405,6 +550,12 @@ Mods: {
 					'''
 					Увеличивает максимальное количество миньонов на 1
 					Увеличивает урон призывателя на 20%
+					'''
+				Tooltip_Legendary:
+					'''
+					Увеличивает максимальное количество миньонов на 2
+					Увеличивает максимальное количество стражей на 1
+					Увеличивает урон призывателя на 27%
 					'''
 			}
 
@@ -567,6 +718,7 @@ Mods: {
 
 			OcramBag: {
 				DisplayName: Мешок с сокровищами (Окрам)
+				DisplayName_Legendary: Сумка с сокровищами (Император Тьмы)
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
@@ -592,11 +744,7 @@ Mods: {
 
 			ShadowboundExoskeleton: {
 				DisplayName: Экзоскелет привязанных теней
-				Tooltip:
-					'''
-					{0} ед. урона ближнего боя
-					Дважды нажмите {1}, чтобы совершить взрывной прыжок
-					'''
+				Tooltip: Дважды нажмите {1}, чтобы совершить взрывной прыжок
 			}
 
 			FruitfulPlate: {
@@ -987,7 +1135,7 @@ Mods: {
 			}
 
 			VulcanBolt: {
-				DisplayName: Вулканический заряд
+				DisplayName: Вулканический болт
 				Tooltip: ""
 			}
 
@@ -1153,46 +1301,55 @@ Mods: {
 			OldSeraphimChestplate: {
 				DisplayName: Древнее одеяние серафима
 				Tooltip: "{$Items.SeraphimChestplate.Tooltip}"
+				// Tooltip_Legendary: "{$Items.SeraphimChestplate.Tooltip_Legendary}"
 			}
 
 			OldSeraphimHelmet: {
 				DisplayName: Древний шлем серафима
 				Tooltip: "{$Items.SeraphimHelmet.Tooltip}"
+				// Tooltip_Legendary: "{$Items.SeraphimHelmet.Tooltip_Legendary}"
 			}
 
 			OldSeraphimLegs: {
 				DisplayName: Древние ботфорты серафима
 				Tooltip: "{$Items.SeraphimLegs.Tooltip}"
+				// Tooltip_Legendary: "{$Items.SeraphimLegs.Tooltip_Legendary}"
 			}
 
 			OldSirenChestplate: {
 				DisplayName: Древний нагрудник сирены
 				Tooltip: "{$Items.SirenChestplate.Tooltip}"
+				// Tooltip_Legendary: "{$Items.SirenChestplate.Tooltip_Legendary}"
 			}
 
 			OldSirenHelmet: {
 				DisplayName: Древний головной убор сирены
 				Tooltip: "{$Items.SirenHelmet.Tooltip}"
+				// Tooltip_Legendary: "{$Items.SirenHelmet.Tooltip_Legendary}"
 			}
 
 			OldSirenLegs: {
 				DisplayName: Древний хвост сирены
 				Tooltip: "{$Items.SirenLegs.Tooltip}"
+				// Tooltip_Legendary: "{$Items.SirenLegs.Tooltip_Legendary}"
 			}
 
 			OldViperChestplate: {
 				DisplayName: Древняя рубашка гадюки
 				Tooltip: "{$Items.ViperChestplate.Tooltip}"
+				// Tooltip_Legendary: "{$Items.ViperChestplate.Tooltip_Legendary}"
 			}
 
 			OldViperHelmet: {
 				DisplayName: Древний шлем гадюки
 				Tooltip: "{$Items.ViperHelmet.Tooltip}"
+				// Tooltip_Legendary: "{$Items.ViperHelmet.Tooltip_Legendary}"
 			}
 
 			OldViperLegs: {
 				DisplayName: Древние штаны гадюки
 				Tooltip: "{$Items.ViperLegs.Tooltip}"
+				// Tooltip_Legendary: "{$Items.ViperLegs.Tooltip_Legendary}"
 			}
 
 			SeraphimChestplate: {
@@ -1200,9 +1357,16 @@ Mods: {
 				Tooltip:
 					'''
 					Снижает весь урон, кроме лучезарного, на 30%
-					Увеличивает лучезарный урон на 20%
+					Увеличивает лучезарный урон на 50%
 					Уменьшает расход маны на 20%
 					Исцеляющие заклинания восстанавливают дополнительно 3 ед. здоровья
+					'''
+				Tooltip_Legendary:
+					'''
+					Снижает весь урон, кроме лучезарного, на 45%
+					Увеличивает лучезарный урон на 75%
+					Уменьшает расход маны на 30%
+					Исцеляющие заклинания восстанавливают дополнительно 5 ед. здоровья
 					'''
 			}
 
@@ -1211,12 +1375,20 @@ Mods: {
 				Tooltip:
 					'''
 					Снижает весь урон, кроме лучезарного, на 20%
-					Увеличивает лучезарный урон на 15%
+					Увеличивает лучезарный урон на 35%
 					Уменьшает расход маны на 20%
 					Увеличивает максимальный запас маны на 60 
 					Исцеляющие заклинания восстанавливают дополнительно 2 ед. здоровья
 					'''
-				SetBonus: Нажатие клавиши «{$Mods.ThoriumMod.Keybinds.ArmorAbility.DisplayName}» активирует «Ангельские объятия», даруя бесконечный полёт с исцелением союзников при касании на 4 секунды
+				Tooltip_Legendary:
+					'''
+					Снижает весь урон, кроме лучезарного, на 30%
+					Увеличивает лучезарный урон на 53%
+					Уменьшает расход маны на 30%
+					Увеличивает максимальный запас маны на 90 
+					Исцеляющие заклинания восстанавливают дополнительно 4 ед. здоровья
+					'''
+				SetBonus: Нажатие клавиши «{$Mods.ThoriumMod.Keybinds.ArmorAbility.DisplayName}» активирует «Ангельские объятия», даруя бесконечный полёт на {0} секунды, а также способность исцелять союзников при касании
 			}
 
 			SeraphimLegs: {
@@ -1224,10 +1396,18 @@ Mods: {
 				Tooltip:
 					'''
 					Снижает весь урон, кроме лучезарного, на 20%
-					Увеличивает лучезарный урон на 15% 
+					Увеличивает лучезарный урон на 35% 
 					Уменьшает расход маны на 15%
 					Исцеляющие заклинания восстанавливают дополнительно 2 ед. здоровья
 					Увеличивает скорость передвижения на 15%
+					'''
+				Tooltip_Legendary:
+					'''
+					Снижает весь урон, кроме лучезарного, на 30%
+					Увеличивает лучезарный урон на 53% 
+					Уменьшает расход маны на 23%
+					Исцеляющие заклинания восстанавливают дополнительно 4 ед. здоровья
+					Увеличивает скорость передвижения на 23%
 					'''
 			}
 
@@ -1239,6 +1419,12 @@ Mods: {
 					Увеличивает шанс выпадения нот вдохновения на 10% 
 					Увеличивает продолжительность симфонических усилений на 6 секунд
 					'''
+				Tooltip_Legendary:
+					'''
+					Увеличивает симфонический урон на 15% 
+					Увеличивает шанс выпадения нот вдохновения на 15% 
+					Увеличивает продолжительность симфонических усилений на 9 секунд
+					'''
 			}
 
 			SirenHelmet: {
@@ -1248,6 +1434,12 @@ Mods: {
 					Увеличивает скорость симфонической игры на инструменте на 8% 
 					Увеличивает симфонический шанс критического удара на 4% 
 					Увеличивает скорость восстановления вдохновения на 20%
+					'''
+				Tooltip_Legendary:
+					'''
+					Увеличивает скорость симфонической игры на инструменте на 12% 
+					Увеличивает симфонический шанс критического удара на 6% 
+					Увеличивает скорость восстановления вдохновения на 30%
 					'''
 				SetBonus: Нанесение симфонического урона иногда призывает морское существо, дающее усиление ближайшим союзникам
 			}
@@ -1260,6 +1452,12 @@ Mods: {
 					Увеличивает симфонический шанс критического удара на 6% 
 					Увеличивает скорость передвижения на 15%
 					'''
+				Tooltip_Legendary:
+					'''
+					Увеличивает симфонический урон на 15% 
+					Увеличивает симфонический шанс критического удара на 9% 
+					Увеличивает скорость передвижения на 23%
+					'''
 			}
 
 			ViperChestplate: {
@@ -1269,6 +1467,12 @@ Mods: {
 					Увеличивает метательный урон на 10% 
 					Увеличивает скорость метательных снарядов на 20% 
 					Увеличивает метательную скорость атаки на 15% 
+					'''
+				Tooltip_Legendary:
+					'''
+					Увеличивает метательный урон на 15% 
+					Увеличивает скорость метательных снарядов на 30% 
+					Увеличивает метательную скорость атаки на 23% 
 					'''
 			}
 
@@ -1280,9 +1484,15 @@ Mods: {
 					Даёт 33% шанс не использовать метательный предмет 
 					Увеличивает максимальное число очков техники на 2
 					'''
+				Tooltip_Legendary:
+					'''
+					Увеличивает урон метателя на 30% 
+					Даёт 50% шанс не использовать метательный предмет 
+					Увеличивает максимальное число очков техники на 4
+					'''
 				SetBonus:
 					'''
-					Нанесение метательного урона с 10% шансом может наложить дебафф «{$BuffName.Poisoned}»
+					Нанесение метательного урона с {0}% шансом может наложить дебафф «{$BuffName.Poisoned}»
 					Ближайшие враги получают больше урона от дебаффов «{$BuffName.Poisoned} и «{$BuffName.Venom}»
 					'''
 			}
@@ -1294,6 +1504,12 @@ Mods: {
 					Увеличивает метательный урон на 20%
 					Увеличивает метательный шанс критического удара на 25% 
 					Увеличивает скорость передвижения на 15%
+					'''
+				Tooltip_Legendary:
+					'''
+					Увеличивает метательный урон на 30%
+					Увеличивает метательный шанс критического удара на 38% 
+					Увеличивает скорость передвижения на 23%
 					'''
 			}
 
@@ -1374,6 +1590,25 @@ Mods: {
 				DisplayName: Канистра отбеливателя
 				Tooltip: Призывает альбиноса-недоростка
 			}
+
+			SuspiciousLookingSkull_EternalHorror: {
+				DisplayName: Подозрительно выглядящий череп
+				Tooltip:
+					'''
+					Призывает ???
+					«Вот правда, не стоит»
+					'''
+			}
+
+			ConfettiGun_UI: {
+				DisplayName: ""
+				Tooltip: ""
+			}
+
+			ArchWyvernKite: {
+				DisplayName: Воздушный змей - архививерна
+				// Tooltip: ""
+			}
 		}
 
 		NPCs: {
@@ -1416,7 +1651,7 @@ Mods: {
 
 				BossChecklistIntegration: {
 					SpawnInfo: Используйте [i:Consolaria/SuspiciousLookingEgg].
-					DespawnMessage: Лепус упрыгивает туда, откуда пришёл.
+					DespawnMessage: "{0} упрыгивает туда, откуда пришёл."
 				}
 			}
 
@@ -1428,7 +1663,7 @@ Mods: {
 
 				BossChecklistIntegration: {
 					SpawnInfo: Используйте [i:Consolaria/SuspiciousLookingSkull] ночью.
-					DespawnMessage: Окрам исчезает обратно в тень...
+					DespawnMessage: "{0} исчезает обратно в тень..."
 				}
 			}
 
@@ -1446,7 +1681,7 @@ Mods: {
 				BossChecklistIntegration: {
 					EntryName: Индейкор Неблагодарный
 					SpawnInfo: Используйте [i:Consolaria/CursedStuffing], пока за вами следует питомец-индейка
-					DespawnMessage: Индейкор Неблагодарный сбегает с обеденной тарелки!
+					DespawnMessage: "{0} сбегает с обеденной тарелки!"
 				}
 			}
 
@@ -1469,7 +1704,7 @@ Mods: {
 
 			FleshAxe: {
 				DisplayName: Мясной топор
-				Bestiary: Заколдованное сущностью багрянца, этот топор передвигается и разрубает своих врагов по собственной воле.
+				Bestiary: Заколдованный сущностью багрянца, этот топор передвигается и разрубает своих врагов по собственной воле.
 			}
 
 			FleshMummy: {
@@ -1505,7 +1740,7 @@ Mods: {
 
 			ShadowHammer: {
 				DisplayName: Теневой молот
-				Bestiary: Заколдованное чистой ненавистью искажения, этот молот беспорядочно мечется от места к месту, пытаясь прибить всё, что дышит.
+				Bestiary: Заколдованный чистой ненавистью искажения, этот молот беспорядочно мечется от места к месту, пытаясь прибить всё, что дышит.
 			}
 
 			ShadowMummy: {
@@ -1515,7 +1750,7 @@ Mods: {
 
 			ShadowSlime: {
 				DisplayName: Теневой слизень
-				Bestiary: Пропитанные силой Порчи, эти слизни могут разбрасывать свои выделения.
+				Bestiary: Пропитанные силой искажения, эти слизни могут разбрасывать свои выделения.
 			}
 
 			SpectralElemental: {
@@ -1525,7 +1760,7 @@ Mods: {
 
 			SpectralGastropod: {
 				DisplayName: Спектральный брюхоног
-				Bestiary: Когда-то они были самыми обычными брюхоногим. Теперь эти слизни, одержимые духами света, могут плеваться в своих врагов сферами концентрированной эссенции.
+				Bestiary: Когда-то они были самыми обычными брюхоногами. Теперь эти слизни, одержимые духами света, могут плеваться в своих врагов сферами концентрированной эссенции.
 			}
 
 			SpectralMummy: {
@@ -1568,7 +1803,7 @@ Mods: {
 				Quote5: Я чувствую себя таким чистым, прямо как денежная машина!
 				Quote6: Знаешь, что мне нравится в золоте? Его количество в моих карманах!
 				Quote7: Эй, одно я могу вам пообещать: я никогда не прошу своих клиентов судить меня по моим победителям. Я прошу их судить обо мне по моим неудачникам, потому что их у меня так мало.
-				Quote8: Когда эти редкие блоки земли когда-нибудь вырастут в цене, я заработаю на них миллионы!
+				Quote8: Когда эти редкие блоки земли наконец вырастут в цене, я заработаю на них миллионы!
 				Quote9: Хочешь совет по финансам? Не используй ту мерзкую пушку, стреляющую монетами.
 				Quote10: Биткоин? Это та штука, делающая крутые биты?
 			}
@@ -1581,6 +1816,27 @@ Mods: {
 			GiantAlbinoSwarmer: {
 				Bestiary: Может, муравьиные львы-альбиносы и не могут сливаться с пейзажами дюн, как это делают их обыкновенные собратья, но одного лишь взгляда на их бледные тела уже достаточно, чтобы заставить любую дичь бояться.
 				DisplayName: Большой муравьиный роитель-альбинос
+			}
+
+			EternalHorror: {
+				DisplayName: Император Тьмы
+				Bestiary: Черпая силу из миллиона душ, Окрам наконец вернул себе титул величайшей угрозы Террарии.
+
+				BossChecklistIntegration: {
+					EntryName: Император Тьмы
+					SpawnInfo: Используйте [i:Consolaria/SuspiciousLookingSkull_EternalHorror] в любое время
+					DespawnMessage: "{0} исчезает обратно в бездну..."
+				}
+			}
+
+			EternalServant: {
+				DisplayName: Тёмный прислужник
+				Bestiary: Эти злобные существа, порождённые Окрамом, готовы защищать своего хозяина любыми способами.
+			}
+
+			EyeOfTheEnd: {
+				// Bestiary: Mods.Consolaria.NPCs.EyeOfTheEnd.Bestiary
+				// DisplayName: Eye Of The End
 			}
 		}
 
@@ -1673,6 +1929,17 @@ Mods: {
 			SirenSeaCreature.DisplayName: Морское существо сирены
 			AlbinoRunt.DisplayName: Альбинос-недоросток
 			// .DisplayName: ""
+			EternalHorrorLaser.DisplayName: Смертельный лазер
+			EternalHorrorCloneExplosion.DisplayName: Демонический взрыв
+			EternalHorrorCloneExplosionSkull.DisplayName: Ужасающий череп
+			EternalHorrorScythe.DisplayName: Высшая демонический коса
+			EternalHorrorLaser_Big.DisplayName: Летальный лазер
+			EternalHorrorLaser_Holdout.DisplayName: ""
+			ConfettiGun_UI_Shot.DisplayName: ""
+			EternalLaser_Remade.DisplayName: Вечный лазер
+			FlamethrowerShotCopy.DisplayName: Пламя
+			EternalScythe_Remade.DisplayName: Вечная коса
+			ArchWyvernKiteProjectile.DisplayName: "{$Items.ArchWyvernKite.DisplayName}"
 		}
 
 		Tiles: {
@@ -1699,6 +1966,7 @@ Mods: {
 					SeasonalEvents: Сезонные события
 					Miscellaneous: Другое
 					WorldGeneration: Создание мира
+					Special: Особое
 				}
 
 				easterEnabled: {
@@ -1731,11 +1999,6 @@ Mods: {
 					Tooltip: Портной будет продавать октоберские пряди во время Октоберфеста.
 				}
 
-				mythicalWyvernKiteVanillaDropruleEnabled: {
-					Label: Ванильное выпадение воздушного змея - мифической виверны
-					Tooltip: Вместо красного конверта, воздушный змей - мифическая виверна будет выпадать с шансом 4% из мифической виверны.
-				}
-
 				heartbeatariaIntegrationEnabled: {
 					Label: Интеграция мода Heartbeataria
 					Tooltip: Некоторые предметы из Heartbeataria можно будет получить из красных конвертов.
@@ -1746,16 +2009,6 @@ Mods: {
 					Tooltip: Древний костюм героя будет создаваться из шёлка и фиолетовых ниток на ткацком станке, вместо трансмутации в мерцании.
 				}
 
-				genderRestrictShopEnabled: {
-					Label: Ограничить продажу розовых костюмов по полу персонажа
-					Tooltip:
-						'''
-						Во время кровавой луны, портной будет продавать розовые костюмы в зависимости от пола персонажа:
-						Мужской - костюм Джорджа.
-						Женский - Потрясающий костюм.
-						'''
-				}
-
 				pyramidEnabled: {
 					Label: Гарантированная пирамида
 					Tooltip: При создании мира всегда будет генерироваться как минимум одна пирамида.
@@ -1764,6 +2017,11 @@ Mods: {
 				pyramidMessageLoot: {
 					Label: Особые предметы в пирамиде
 					Tooltip: При создании мира в сундуке тайной комнаты пирамиды появится зашифрованное сообщение.
+				}
+
+				Ocram: {
+					Label: Истинная форма Окрама
+					Tooltip: Истинная форма окрама будет активна во всех мирах.
 				}
 			}
 		}
@@ -1782,6 +2040,26 @@ Mods: {
 			TurkorKillAchievement: {
 				FriendlyName: Индейка - и точка
 				Description: Одержать победу над Индейкором Неблагодарным - пылающим чудищем Дня Благодарения.
+			}
+
+			EmperorOfDarknessKillAchievement: {
+				FriendlyName: Тёмная ночь души
+				Description: Одержать победу над Императором Тьмы - истинной инкарнацией Окрама.
+			}
+
+			WiensbrauAchievement: {
+				FriendlyName: Начали за здравие...
+				Description: Пережить смертельную атаку и похвалить за это Фестивальное пиво.
+			}
+
+			McMoneypantsAchievement: {
+				FriendlyName: Сделка наудачу
+				Description: Пригласить Мак МаниПэнтса в свой мир и инвестировать три дня подряд.
+			}
+
+			HeartShrineAchievement: {
+				FriendlyName: Тепло среди холода
+				Description: Отыскать святилище-сердце в ледяных пещерах.
 			}
 		}
 

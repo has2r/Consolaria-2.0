@@ -1,6 +1,7 @@
-﻿using Microsoft.Xna.Framework;
+﻿using Consolaria.Content.NPCs.Bosses.EternalHorror;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-
+using System;
 using System.Collections.Generic;
 
 using Terraria;
@@ -12,7 +13,7 @@ namespace Consolaria.Content.Crossmod.Thorium.Projectiles;
 public sealed class SeraphimHeal : ThoriumProjectile_HealerBase {
     private record struct RayInfo(float Rotation, float ScaleFactor = 1f, float Opacity = 1f);
 
-    private RayInfo[] _rayInfos = null!;
+    private RayInfo[] _rayInfos = null;
     private bool _onTop;
 
     public ref float HealTime => ref Projectile.localAI[0];
@@ -72,7 +73,7 @@ public sealed class SeraphimHeal : ThoriumProjectile_HealerBase {
             foreach (RayInfo rayInfo in _rayInfos) {
                 DelegateMethods.v3_1 = ThoriumPlayer_Consolaria.SERAPHIMGLOWCOLOR.ToVector3() * 0.25f;
                 Vector2 center = Projectile.Center;
-                Utils.PlotTileLine(center, center + Vector2.UnitY.RotatedBy(rayInfo.Rotation) * 30f * rayInfo.ScaleFactor, 4, DelegateMethods.CastLightOpen);
+                Utils.PlotTileLine(center, center + Vector2.UnitY.RotatedBy(rayInfo.Rotation) * 30f * rayInfo.ScaleFactor * (EternalHorror.CanEternalHorrorExistInAWorld ? 2f : 1f), 4, DelegateMethods.CastLightOpen);
             }
         }
 
@@ -92,17 +93,26 @@ public sealed class SeraphimHeal : ThoriumProjectile_HealerBase {
 
         Projectile.Center = owner.GetPlayerCorePoint();
 
-        float healTime = 15f;
+        float healTime = EternalHorror.CanEternalHorrorExistInAWorld ? 7.5f : 15f;
         if (++HealTime > healTime) {
-            int radius = 60;
-            int heal = 30;
+            int radius = EternalHorror.CanEternalHorrorExistInAWorld ? 120 : 60;
+            int heal = /*EternalHorror.CanEternalHorrorExistInAWorld ? 60 : */30;
+
+            bool canHeal(Player player) {
+                if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                    return player.whoAmI != Projectile.owner;
+                }
+
+                return player.whoAmI != Projectile.owner && player.GetModPlayer<ThoriumPlayer_Consolaria>().HealedBySeraphim_HealerWhoAmI != owner.whoAmI;
+            }
+
             Projectile.ThoriumHeal(heal, radius, onHealEffects: true, bonusHealing: true, (Player player, Player target, ref int heals, ref int selfHeals) => {
                 SoundEngine.PlaySound(in SoundID.Item85, Projectile.position);
 
-                target.GetModPlayer<ThoriumPlayer_Consolaria>().HealedBySeraphim_HealerWhoAmI = owner.whoAmI;
-            }, (player) => {
-                return player.whoAmI != Projectile.owner && player.GetModPlayer<ThoriumPlayer_Consolaria>().HealedBySeraphim_HealerWhoAmI != owner.whoAmI;
-            }, -1, ignoreHealer: false);
+                if (!EternalHorror.CanEternalHorrorExistInAWorld) {
+                    target.GetModPlayer<ThoriumPlayer_Consolaria>().HealedBySeraphim_HealerWhoAmI = owner.whoAmI;
+                }
+            }, canHeal, -1, ignoreHealer: false);
 
             HealTime = 0f;
         }
@@ -110,7 +120,7 @@ public sealed class SeraphimHeal : ThoriumProjectile_HealerBase {
         AICounter_ForDusts++;
 
         Projectile projectile = Projectile;
-        int num4 = 100;
+        int num4 = EternalHorror.CanEternalHorrorExistInAWorld ? 200 : 100;
         Vector2 vector2 = new Vector2(projectile.Top.X, projectile.position.Y + (float)num4);
         for (int j = 0; j < 4; j++) {
             if (!Main.rand.NextChance(Projectile.Opacity)) {
@@ -152,6 +162,9 @@ public sealed class SeraphimHeal : ThoriumProjectile_HealerBase {
             float wave2 = Helper.Wave(0.75f, 1.25f, 2.5f, 3 + index * 3 + Projectile.identity);
             float rotation = rayInfo.Rotation + wave * 0.25f;
             Vector2 scale = new Vector2(0.75f, 0.25f * rayInfo.ScaleFactor * Projectile.Opacity) * 0.375f * wave2;
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                scale *= 2f;
+            }
             Color color = ThoriumPlayer_Consolaria.SERAPHIMGLOWCOLOR.SetAlpha(255) * 0.875f * Ease.CubeOut(Projectile.Opacity) * rayInfo.Opacity;
             color *= Helper.Wave(0.75f, 0.875f, 5f, Projectile.identity) * 1.25f;
             Helper.DrawInfo drawInfo = new() {

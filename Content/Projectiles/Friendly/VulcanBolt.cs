@@ -1,3 +1,4 @@
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -33,11 +34,26 @@ namespace Consolaria.Content.Projectiles.Friendly {
             => target.AddBuff(BuffID.OnFire3, 300);
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info) {
-            if (info.PvP)
-                target.AddBuff(BuffID.OnFire3, 300);
+            target.AddBuff(BuffID.OnFire3, 300);
         }
 
         public override void AI() {
+            if (Projectile.localAI[2] == 0f) {
+                Projectile.localAI[2] = 1f;
+
+                if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                    Projectile.velocity *= 1.5f;
+
+                    for (float num4 = 0f; num4 < (float)Math.PI * 4f; num4 += (float)Math.PI / 2f) {
+                        int num5 = Dust.NewDust(new Vector2(Projectile.position.X, Projectile.position.Y), Projectile.width, Projectile.height, 170, Projectile.velocity.X, Projectile.velocity.Y, 50, default(Color), 1.2f);
+                        Main.dust[num5].noGravity = true;
+                        Main.dust[num5].velocity = ((float)Math.PI / 4f + num4).ToRotationVector2() * Main.rand.NextFloat() * 3f + Projectile.velocity * 0.3f * Main.rand.NextFloat();
+
+                        Main.dust[num5].velocity *= Main.rand.NextFloat(1f, 5f);
+                    }
+                }
+            }
+
             if (Main.netMode != NetmodeID.Server) {
                 if (Main.rand.NextBool(3)) {
                     int dust = Dust.NewDust(Projectile.position + Projectile.velocity, Projectile.width, Projectile.height, DustID.Torch, Projectile.velocity.X * 0.4f, Projectile.velocity.Y * 0.4f, 0, default, Main.rand.NextFloat(1f, 1.6f));
@@ -65,7 +81,9 @@ namespace Consolaria.Content.Projectiles.Friendly {
                 Gore.NewGore(Projectile.GetSource_Death(), new Vector2(Projectile.position.X + (Projectile.width / 2), Projectile.position.Y + (Projectile.height / 2)), default, Main.rand.Next(61, 64), 1f);
                 Gore.NewGore(Projectile.GetSource_Death(), new Vector2(Projectile.position.X + (Projectile.width / 2), Projectile.position.Y + (Projectile.height / 2)), default, Main.rand.Next(61, 64), 1f);
             }
-            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<VulcanBlast>(), (int)(Projectile.damage * 0.5f), Projectile.knockBack, player.whoAmI);
+            if (Projectile.IsOwnerLocal()) {
+                Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<VulcanBlast>(), (int)(Projectile.damage * 0.5f), Projectile.knockBack, player.whoAmI);
+            }
             SoundEngine.PlaySound(SoundID.Item14 with { Volume = 0.75f, MaxInstances = 3 }, Projectile.Center);
         }
 

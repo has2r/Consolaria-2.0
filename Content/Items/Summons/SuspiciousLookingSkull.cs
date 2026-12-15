@@ -1,18 +1,25 @@
+using Consolaria.Common;
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Consolaria.Content.NPCs.Bosses.Ocram;
-
 using Microsoft.Xna.Framework;
-
+using System;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Chat;
+using Terraria.GameContent.Items;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace Consolaria.Content.Items.Summons {
     public class SuspiciousLookingSkull : ModItem {
+        public static Condition ThisItemCondition => new Condition(Language.GetOrRegister("Mods.Consolaria.OcramSummonCondition"), () => !EternalHorror.CanEternalHorrorExistInAWorld);
+
         public override void SetStaticDefaults() {
             Item.ResearchUnlockCount = 3;
             ItemID.Sets.SortingPriorityBossSpawns[Type] = 12;
+
+            //ItemVariants.AddVariant(Type, ItemVariants.EnabledVariant, ThisItemCondition);
         }
 
         public override void SetDefaults() {
@@ -31,8 +38,21 @@ namespace Consolaria.Content.Items.Summons {
             Item.consumable = true;
         }
 
+        public override void ModifyTooltips(List<TooltipLine> tooltips) {
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                int index = tooltips.FindIndex(x => x.Name == "Tooltip0");
+                if (index != -1) {
+                    tooltips[index].Text = Language.GetTextValue("Mods.Consolaria.CantUseSusSkull");
+                    index = tooltips.FindIndex(x => x.Name == "Consumable");
+                    if (index != -1) {
+                        tooltips[index].Hide();
+                    }
+                }
+            }
+        }
+
         public override bool CanUseItem(Player player)
-            => !Main.IsItDay() && !NPC.AnyNPCs(ModContent.NPCType<Ocram>());
+            => !EternalHorror.CanEternalHorrorExistInAWorld && !Main.IsItDay() && !NPC.AnyNPCs(ModContent.NPCType<Ocram>());
 
         public override bool? UseItem(Player player) {
             int type = ModContent.NPCType<Ocram>();

@@ -45,7 +45,7 @@ namespace Consolaria.Content.Projectiles.Friendly {
         }
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info) {
-            if (info.PvP)
+            //if (info.PvP)
                 target.AddBuff(BuffID.Lovestruck, 90);
         }
 

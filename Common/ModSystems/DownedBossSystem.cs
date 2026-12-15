@@ -1,46 +1,154 @@
 ﻿using Consolaria.Content.Items.Consumables;
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Consolaria.Content.NPCs.Bosses.Lepus;
-
 using Microsoft.Xna.Framework;
-
+using Microsoft.Xna.Framework.Graphics;
+using MonoMod.Cil;
+using ReLogic.Content;
+using System;
 using System.Collections.Generic;
 using System.IO;
-
+using System.Reflection;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.ItemDropRules;
+using Terraria.GameContent.UI.Elements;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using Terraria.UI;
 
 namespace Consolaria.Common.ModSystems {
     public class DownedBossSystem : ModSystem {
         public static bool downedLepus = false;
         public static bool downedTurkor = false;
         public static bool downedOcram = false;
+        public static bool downedEternalHorror = false;
+
+        public override void Load() {
+            On_Main.LoadWorlds += On_Main_LoadWorlds;
+            On_UIWorldListItem.AddTmlElements += On_UIWorldListItem_AddTmlElements;
+
+            //IL_UIWorldListItem.ctor += IL_UIWorldListItem_ctor;
+        }
+
+        //private void IL_UIWorldListItem_ctor(MonoMod.Cil.ILContext il) {
+        //    var c = new ILCursor(il);
+
+        //    c.GotoNext(
+        //        MoveType.After,
+        //        i => i.MatchLdfld<UIWorldListItem>("_worldIcon"),
+        //        i => i.MatchCall<UIElement>(nameof(UIElement.Append))
+        //    );
+
+        //    c.EmitLdarg0();
+        //    c.EmitLdloc0();
+
+        //    c.EmitDelegate(
+        //        (UIWorldListItem elem, float totalWidth) => {
+        //            if (elem.Data.TryGetHeaderData<DownedBossSystem>(out TagCompound tag) && tag.ContainsKey("downedEternalHorror"))
+        //            //if (data.DefeatedMoonlord)
+        //            {
+        //                //if (!_canAppendNewUIElement[data.UniqueId])
+        //                {
+        //                    float topY = 0f;
+        //                    float leftX = 0f;
+        //                    //if (!justAdded) {
+        //                    //    leftX = -30;
+        //                    //    topY = -28;
+        //                    //}
+        //                    StyleDimension top = new StyleDimension(-111f + 100f + 1f + topY, 0f);
+        //                    StyleDimension left = new StyleDimension(-3f + leftX, 0f);
+        //                    UIImage_OcramCrown element = new UIImage_OcramCrown(Main.Assets.Request<Texture2D>("Images/UI/IconCompletion")) {
+        //                        HAlign = 0.5f,
+        //                        VAlign = 0.5f,
+        //                        Top = top,
+        //                        Left = left,
+        //                        IgnoresMouseInteraction = true
+        //                    };
+        //                    var field = typeof(UIWorldListItem).GetField("_worldIcon", BindingFlags.NonPublic | BindingFlags.Instance);
+        //                    (field.GetValue(elem) as UIElement).Append(element);
+        //                    //_canAppendNewUIElement[data.UniqueId] = true;
+        //                }
+        //            }
+        //        }
+        //    );
+        //}
+
+        private void On_UIWorldListItem_AddTmlElements(On_UIWorldListItem.orig_AddTmlElements orig, UIWorldListItem self, Terraria.IO.WorldFileData data, ref float offset) {
+            orig(self, data, ref offset);
+
+            if (self.Data.TryGetHeaderData<DownedBossSystem>(out TagCompound tag) && tag.ContainsKey("downedEternalHorror"))
+            //if (data.DefeatedMoonlord)
+            {
+                //if (!_canAppendNewUIElement[data.UniqueId])
+                {
+                    UIImage_OcramCrown element = new UIImage_OcramCrown(ModContent.Request<Texture2D>("Consolaria/Assets/Textures/EternalHorrorIconCompletion"),
+                                                                        ModContent.Request<Texture2D>("Consolaria/Assets/Textures/EternalHorrorIconCompletion_Eye")) {
+                        Top = new StyleDimension(-10f - 7f, 0f),
+                        Left = new StyleDimension(-3f, 0f),
+                        IgnoresMouseInteraction = true
+                    };
+                    var field = typeof(UIWorldListItem).GetField("_worldIcon", BindingFlags.NonPublic | BindingFlags.Instance);
+                    (field.GetValue(self) as UIElement).Append(element);
+                    //_canAppendNewUIElement[data.UniqueId] = true;
+                }
+            }
+        }
+
+        private void On_Main_LoadWorlds(On_Main.orig_LoadWorlds orig) {
+            orig();
+
+            if (DownedBossSystem.downedEternalHorror)
+            {
+                for (int i = 0; i < Main.WorldList.Count; i++) {
+                    if (Main.WorldList[i].ForTheWorthy) {
+                        Main.WorldList[i].DefeatedMoonlord = false;
+                    }
+                }
+            }
+        }
+
+        public override void SaveWorldHeader(TagCompound tag) {
+            if (downedEternalHorror) {
+                tag.Add("downedEternalHorror", true);
+            }
+        }
 
         public override void OnWorldLoad() {
             downedLepus = false;
             downedTurkor = false;
             downedOcram = false;
+            downedEternalHorror = false;
         }
 
         public override void OnWorldUnload() {
             downedLepus = false;
             downedTurkor = false;
             downedOcram = false;
+            downedEternalHorror = false;
         }
 
         public override void SaveWorldData(TagCompound tag) {
             if (downedLepus) tag["downedLepus"] = true;
             if (downedTurkor) tag["downedTurkor"] = true;
             if (downedOcram) tag["downedOcram"] = true;
+            if (downedEternalHorror) tag["downedEternalHorror"] = true;
+
+            //if (EternalHorror.CanEternalHorrorExistInAWorld || WorldGen.getGoodWorldGen) {
+            //    Main.ActiveWorldFileData.DefeatedMoonlord = downedEternalHorror;
+            //}
         }
 
         public override void LoadWorldData(TagCompound tag) {
             downedLepus = tag.ContainsKey("downedLepus");
             downedTurkor = tag.ContainsKey("downedTurkor");
             downedOcram = tag.ContainsKey("downedOcram");
+            downedEternalHorror = tag.ContainsKey("downedEternalHorror");
+
+            //if (EternalHorror.CanEternalHorrorExistInAWorld || WorldGen.getGoodWorldGen) {
+            //    Main.ActiveWorldFileData.DefeatedMoonlord = downedEternalHorror;
+            //}
         }
 
         public override void NetSend(BinaryWriter writer) {
@@ -48,6 +156,7 @@ namespace Consolaria.Common.ModSystems {
             flags[0] = downedLepus;
             flags[1] = downedTurkor;
             flags[2] = downedOcram;
+            flags[3] = downedEternalHorror;
             writer.Write(flags);
         }
 
@@ -56,6 +165,7 @@ namespace Consolaria.Common.ModSystems {
             downedLepus = flags[0];
             downedTurkor = flags[1];
             downedOcram = flags[2];
+            downedEternalHorror = flags[3];
         }
 
         public override void PostUpdateWorld() {

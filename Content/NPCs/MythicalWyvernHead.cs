@@ -25,9 +25,9 @@ namespace Consolaria.Content.NPCs {
         public override void SetStaticDefaults() {
             NPCID.Sets.NPCBestiaryDrawModifiers value = new NPCID.Sets.NPCBestiaryDrawModifiers() {
                 CustomTexturePath = "Consolaria/Assets/Textures/Bestiary/MythicalWyvern_Bestiary",
-                Position = new Vector2(20f, 14f),
-                PortraitPositionXOverride = 30f,
-                PortraitPositionYOverride = -6f
+                Position = new Vector2(55f, 15f),
+                PortraitPositionXOverride = 4f,
+                PortraitPositionYOverride = 10f
             };
             NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, value);
 
@@ -77,8 +77,15 @@ namespace Consolaria.Content.NPCs {
         }
 
         public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position) {
-            scale = 1.1f;
-            return new bool?();
+            scale = 1.5f;
+
+            return DrawWormHealthBar();
+        }
+
+        private bool DrawWormHealthBar() {
+            ArchWyvernHead.DrawInterface_Healthbar_Worm(NPC, ModContent.NPCType<MythicalWyvernHead>(), NPC.scale);
+
+            return false;
         }
 
         public override void AI() {
@@ -214,6 +221,13 @@ namespace Consolaria.Content.NPCs {
         }
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor) {
+            Color npcColor = drawColor;
+            npcColor = NPC.GetNPCColorTintedByBuffs(npcColor);
+            drawColor = npcColor;
+            if (NPC.IsABestiaryIconDummy) {
+                drawColor = NPC.GetBestiaryEntryColor();
+            }
+
             Texture2D texture = (Texture2D)ModContent.Request<Texture2D>(Texture);
             Vector2 origin = new Vector2(texture.Width / 2, texture.Height / 2);
             SpriteEffects effects = SpriteEffects.None;
@@ -233,9 +247,9 @@ namespace Consolaria.Content.NPCs {
             npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<GoldenLantern>(), 20));
             npcLoot.Add(ItemDropRule.Common(ItemID.SoulofFlight, 1, 5, 20));
 
-            if (ModContent.GetInstance<ConsolariaConfig>().mythicalWyvernKiteVanillaDropruleEnabled) {
-                npcLoot.Add(ItemDropRule.ByCondition(new Conditions.WindyEnoughForKiteDrops(), ModContent.ItemType<MythicalWyvernKite>(), 25, 1, 1));
-            }
+            //if (ModContent.GetInstance<ConsolariaConfig>().mythicalWyvernKiteVanillaDropruleEnabled) {
+                npcLoot.Add(ItemDropRule.ByCondition(new Conditions.WindyEnoughForKiteDrops(), ModContent.ItemType<MythicalWyvernKite>(), 8, 1, 1));
+            //}
         }
 
         public override float SpawnChance(NPCSpawnInfo spawnInfo) {

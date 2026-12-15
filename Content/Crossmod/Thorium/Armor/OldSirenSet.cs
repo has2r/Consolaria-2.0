@@ -1,7 +1,8 @@
 ﻿using Consolaria.Content.Crossmod.Thorium.Projectiles;
-
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
+using Microsoft.Xna.Framework;
 using System;
-
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Enums;
 using Terraria.ID;
@@ -15,6 +16,10 @@ namespace Consolaria.Content.Crossmod.Thorium.Armor;
 
 [AutoloadEquip(EquipType.Head)]
 public sealed class OldSirenHelmet : ThoriumItem_BardBase {
+    public override Color? GetAlpha(Color lightColor) {
+        return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(Item.GetDefaultAlpha(lightColor), new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+    }
+
     public override void SetStaticDefaults() {
         Item.ResearchUnlockCount = 1;
         ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<SirenHelmet>();
@@ -27,10 +32,35 @@ public sealed class OldSirenHelmet : ThoriumItem_BardBase {
 
         int defense = 18;
         Item.defense = defense;
+
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            Item.rare = ItemRarityID.Red;
+
+            Item.defense = 27;
+        }
+    }
+
+    public override void BardModifyTooltips(List<TooltipLine> tooltips) {
+        Helper.ReplaceWithLegendaryOcramTooltip<OldSirenHelmet>(tooltips);
     }
 
     public override void UpdateEquip(Player player) {
-        SirenHelmet.ApplyEquipEffects(player);
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            SirenHelmet.ApplyEquipEffects_Legendary(player);
+        }
+        else {
+            SirenHelmet.ApplyEquipEffects(player);
+        }
+
+        Helper.ReplaceWithLegendaryOcramVariant<OldSirenHelmet>(Item);
+    }
+
+    public override void UpdateVanity(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<OldSirenHelmet>(Item);
+    }
+
+    public override void UpdateInventory(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<OldSirenHelmet>(Item);
     }
 
     public override bool IsArmorSet(Item head, Item body, Item legs)
@@ -47,7 +77,7 @@ public sealed class OldSirenHelmet : ThoriumItem_BardBase {
         player.GetModPlayer<ThoriumPlayer_Consolaria>().IsSirenSetBonusActive = true;
 
         ThoriumPlayer thoriumPlayer = player.GetThoriumPlayer();
-        thoriumPlayer.setCyberPunk = true;
+        //thoriumPlayer.setCyberPunk = true;
         ApplyEmpowerments(player);
         Player player2 = player;
         if (Main.netMode == 1) {
@@ -92,7 +122,7 @@ public sealed class OldSirenHelmet : ThoriumItem_BardBase {
     }
 
     public override void ModifyEmpowermentPool(Player player, Player target, EmpowermentPool empPool) {
-        byte level = Convert.ToByte(1);
+        byte level = Convert.ToByte(EternalHorror.CanEternalHorrorExistInAWorld ? 2 : 1);
         foreach (Projectile projectile in Main.ActiveProjectiles) {
             if (projectile.type != ModContent.ProjectileType<SirenSeaCreature>()) {
                 continue;
@@ -124,14 +154,27 @@ public sealed class OldSirenHelmet : ThoriumItem_BardBase {
     }
 
     public override void ModifyEmpowerment(ThoriumPlayer player, ThoriumPlayer target, byte type, ref byte level, ref short duration) {
-        duration = 300;
+        level = Convert.ToByte(EternalHorror.CanEternalHorrorExistInAWorld ? 3 : 2);
+        duration = (short)(EternalHorror.CanEternalHorrorExistInAWorld ? 600 : 300);
     }
 
-    public override void ArmorSetShadows(Player player) => player.armorEffectDrawOutlines = true;
+    public override void ArmorSetShadows(Player player) {
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            player.armorEffectDrawShadowLokis = true;
+            player.armorEffectDrawOutlines = true;
+        }
+        else {
+            player.armorEffectDrawOutlines = true;
+        }
+    }
 }
 
 [AutoloadEquip(EquipType.Body)]
 public sealed class OldSirenChestplate : ThoriumItem_BardBase {
+    public override Color? GetAlpha(Color lightColor) {
+        return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(Item.GetDefaultAlpha(lightColor), new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+    }
+
     public override void SetStaticDefaults() {
         Item.ResearchUnlockCount = 1;
         ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<SirenChestplate>();
@@ -144,15 +187,44 @@ public sealed class OldSirenChestplate : ThoriumItem_BardBase {
 
         int defense = 20;
         Item.defense = defense;
+
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            Item.rare = ItemRarityID.Red;
+
+            Item.defense = 30;
+        }
+    }
+
+    public override void BardModifyTooltips(List<TooltipLine> tooltips) {
+        Helper.ReplaceWithLegendaryOcramTooltip<OldSirenChestplate>(tooltips);
     }
 
     public override void UpdateEquip(Player player) {
-        SirenChestplate.ApplyEquipEffects(player);
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            SirenChestplate.ApplyEquipEffects_Legendary(player);
+        }
+        else {
+            SirenChestplate.ApplyEquipEffects(player);
+        }
+
+        Helper.ReplaceWithLegendaryOcramVariant<OldSirenChestplate>(Item);
+    }
+
+    public override void UpdateVanity(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<OldSirenChestplate>(Item);
+    }
+
+    public override void UpdateInventory(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<OldSirenChestplate>(Item);
     }
 }
 
 [AutoloadEquip(EquipType.Legs)]
 public sealed class OldSirenLegs : ThoriumItem_BardBase {
+    public override Color? GetAlpha(Color lightColor) {
+        return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(Item.GetDefaultAlpha(lightColor), new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+    }
+
     public override void SetStaticDefaults() {
         Item.ResearchUnlockCount = 1;
         ItemID.Sets.ShimmerTransformToItem[Type] = ModContent.ItemType<SirenLegs>();
@@ -165,10 +237,35 @@ public sealed class OldSirenLegs : ThoriumItem_BardBase {
 
         int defense = 18;
         Item.defense = defense;
+
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            Item.rare = ItemRarityID.Red;
+
+            Item.defense = 27;
+        }
+    }
+
+    public override void BardModifyTooltips(List<TooltipLine> tooltips) {
+        Helper.ReplaceWithLegendaryOcramTooltip<OldSirenLegs>(tooltips);
     }
 
     public override void UpdateEquip(Player player) {
-        SirenLegs.ApplyEquipEffects(player);
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            SirenLegs.ApplyEquipEffects_Legendary(player);
+        }
+        else {
+            SirenLegs.ApplyEquipEffects(player);
+        }
+
+        Helper.ReplaceWithLegendaryOcramVariant<OldSirenLegs>(Item);
+    }
+
+    public override void UpdateVanity(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<OldSirenLegs>(Item);
+    }
+
+    public override void UpdateInventory(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<OldSirenLegs>(Item);
     }
 }
 

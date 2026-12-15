@@ -1,5 +1,68 @@
 Mods: {
 	Consolaria: {
+		OcramSummonCondition: ""
+		EternalHorrorSummonCondition: in a Legendary world
+		CantUseSusSkull: "'It has no effect in this world'"
+		Credits: Consolaria Credits
+		Credits_Terraria: Terraria Credits
+		Ty: "[w/0:Thank you for playing!]"
+
+		ConsolariaCreditsRollCategory_Creators: {
+			1: Developers
+			2: has2r
+			3: peege.on
+			4: Serork
+		}
+
+		ConsolariaCreditsRollCategory_Contributors1: {
+			1: Contributors
+			2: KondiU
+			3: DrunkenCat
+			4: Synoxsis
+			5: Jteoh
+			6: DeliciousSaturn
+			7: Fyerow
+			8: Croul
+			9: EduaRRdo
+			10: StrikerRKT
+			11: Sparcdoctor
+			12: CrezyDud
+		}
+
+		ConsolariaCreditsRollCategory_Contributors2: {
+		}
+
+		ConsolariaCreditsRollCategory_Contributors3: {
+			1: OnesAndZer0s
+			2: CKnight
+			3: Heretic
+			4: Bripe
+			5: Obesedog
+			6: Nokilos
+			7: MeuRan
+			8: shekel
+			9: OrcaRequiem
+			10: minichibis
+			11: cleo.
+			12: ma3allim
+		}
+
+		ConsolariaCreditsRollCategory_Contributors4: {
+		}
+
+		ConsolariaCreditsRollCategory_Contributors5: {
+			1: Lion8cake
+			2: Gaerzi
+			3: kittenchilly
+			4: Efromomr
+			5: HenryChe
+			6: htoya23
+			7: alinahvoshch
+			8: Auraz
+			9: Ningunomas
+			10: KaffaZ
+		}
+
 		DownloadRoA: Check out Rise of Ages, from the team behind Consolaria!
 		DownloadRoA2: (hide)
 		DownloadThorium: Consolaria x Thorium Mod is now available!
@@ -210,16 +273,19 @@ Mods: {
 			AncientPhantasmalHeadgear: {
 				DisplayName: Ancient Phantasmal Headgear
 				Tooltip: "{$Items.PhantasmalHeadgear.Tooltip}"
+				Tooltip_Legendary: "{$Items.PhantasmalHeadgear.Tooltip_Legendary}"
 			}
 
 			AncientPhantasmalRobe: {
 				DisplayName: Ancient Phantasmal Robe
 				Tooltip: "{$Items.PhantasmalRobe.Tooltip}"
+				Tooltip_Legendary: "{$Items.PhantasmalRobe.Tooltip_Legendary}"
 			}
 
 			AncientPhantasmalSubligar: {
 				DisplayName: Ancient Phantasmal Subligar
 				Tooltip: "{$Items.PhantasmalSubligar.Tooltip}"
+				Tooltip_Legendary: "{$Items.PhantasmalSubligar.Tooltip_Legendary}"
 			}
 
 			PhantasmalHeadgear: {
@@ -229,6 +295,12 @@ Mods: {
 					Increases maximum mana by 50
 					10% increased magic damage
 					10% increased magic critical strike chance
+					'''
+				Tooltip_Legendary:
+					'''
+					Increases maximum mana by 50
+					15% increased magic damage
+					15% increased magic critical strike chance
 					'''
 				SetBonus: Siphons mana out of nearby enemies
 			}
@@ -240,6 +312,11 @@ Mods: {
 					Increases maximum mana by 70
 					15% increased magic damage
 					'''
+				Tooltip_Legendary:
+					'''
+					Increases maximum mana by 70 and 23% reduced mana cost
+					23% increased magic damage
+					'''
 			}
 
 			PhantasmalSubligar: {
@@ -250,21 +327,30 @@ Mods: {
 					5% increased magic damage
 					12% increased movement speed
 					'''
+				Tooltip_Legendary:
+					'''
+					Increases maximum mana by 30
+					8% increased magic damage
+					18% increased movement speed
+					'''
 			}
 
 			AncientDragonBreastplate: {
 				DisplayName: Ancient Dragon Breastplate
 				Tooltip: "{$Items.DragonBreastplate.Tooltip}"
+				Tooltip_Legendary: "{$Items.DragonBreastplate.Tooltip_Legendary}"
 			}
 
 			AncientDragonGreaves: {
 				DisplayName: Ancient Dragon Greaves
 				Tooltip: "{$Items.DragonGreaves.Tooltip}"
+				Tooltip_Legendary: "{$Items.DragonGreaves.Tooltip_Legendary}"
 			}
 
 			AncientDragonMask: {
 				DisplayName: Ancient Dragon Mask
 				Tooltip: "{$Items.DragonMask.Tooltip}"
+				Tooltip_Legendary: "{$Items.DragonMask.Tooltip_Legendary}"
 			}
 
 			DragonBreastplate: {
@@ -274,6 +360,14 @@ Mods: {
 					10% increased melee damage
 					10% increased melee critical strike chance
 					15% increased melee speed
+					'''
+				Tooltip_Legendary:
+					'''
+					15% increased melee damage
+					15% increased melee critical strike chance
+					15% increased melee speed
+					Grants minor life regeneration
+					Enemies are more likely to target you
 					'''
 			}
 
@@ -285,6 +379,14 @@ Mods: {
 					5% increased melee critical strike chance
 					20% increased movement speed
 					'''
+				Tooltip_Legendary:
+					'''
+					8% increased melee damage
+					8% increased melee critical strike chance
+					30% increased movement speed
+					Grants minor life regeneration
+					Enemies are more likely to target you
+					'''
 			}
 
 			DragonMask: {
@@ -293,6 +395,13 @@ Mods: {
 					'''
 					15% increased melee damage
 					15% increased melee speed
+					'''
+				Tooltip_Legendary:
+					'''
+					23% increased melee damage
+					15% increased melee speed
+					Grants minor life regeneration
+					Enemies are more likely to target you
 					'''
 				SetBonus: Creates a burst of flames after taking damage
 			}
@@ -316,16 +425,19 @@ Mods: {
 			AncientTitanHelmet: {
 				DisplayName: Ancient Titan Helmet
 				Tooltip: "{$Items.TitanHelmet.Tooltip}"
+				Tooltip_Legendary: "{$Items.TitanHelmet.Tooltip_Legendary}"
 			}
 
 			AncientTitanLeggings: {
 				DisplayName: Ancient Titan Leggings
 				Tooltip: "{$Items.TitanLeggings.Tooltip}"
+				Tooltip_Legendary: "{$Items.TitanLeggings.Tooltip_Legendary}"
 			}
 
 			AncientTitanMail: {
 				DisplayName: Ancient Titan Mail
 				Tooltip: "{$Items.TitanMail.Tooltip}"
+				Tooltip_Legendary: "{$Items.TitanMail.Tooltip_Legendary}"
 			}
 
 			TitanHelmet: {
@@ -334,6 +446,12 @@ Mods: {
 					'''
 					10% increased ranged damage
 					10% increased ranged critical strike chance
+					25% chance to not consume ammo
+					'''
+				Tooltip_Legendary:
+					'''
+					15% increased ranged damage
+					15% increased ranged critical strike chance
 					25% chance to not consume ammo
 					'''
 				SetBonus:
@@ -351,6 +469,12 @@ Mods: {
 					18% increased movement speed
 					15% chance to not consume ammo
 					'''
+				Tooltip_Legendary:
+					'''
+					15% increased ranged damage
+					27% increased movement speed
+					15% chance to not consume ammo
+					'''
 			}
 
 			TitanMail: {
@@ -361,21 +485,30 @@ Mods: {
 					10% increased ranged critical strike chance
 					20% chance to not consume ammo
 					'''
+				Tooltip_Legendary:
+					'''
+					23% increased ranged damage
+					25% increased ranged critical strike chance
+					20% chance to not consume ammo
+					'''
 			}
 
 			AncientWarlockHood: {
 				DisplayName: Ancient Warlock Hood
 				Tooltip: "{$Items.WarlockHood.Tooltip}"
+				Tooltip_Legendary: "{$Items.WarlockHood.Tooltip_Legendary}"
 			}
 
 			AncientWarlockLeggings: {
 				DisplayName: Ancient Warlock Leggings
 				Tooltip: "{$Items.WarlockLeggings.Tooltip}"
+				Tooltip_Legendary: "{$Items.WarlockLeggings.Tooltip_Legendary}"
 			}
 
 			AncientWarlockRobe: {
 				DisplayName: Ancient Warlock Robe
 				Tooltip: "{$Items.WarlockRobe.Tooltip}"
+				Tooltip_Legendary: "{$Items.WarlockRobe.Tooltip_Legendary}"
 			}
 
 			WarlockHood: {
@@ -384,6 +517,12 @@ Mods: {
 					'''
 					Increases your max number of minions by 1
 					Increases summon damage by 20%
+					'''
+				Tooltip_Legendary:
+					'''
+					Increases your max number of minions by 1
+					Increases summon damage by 27%
+					Increases whip range by 23%
 					'''
 				SetBonus: Enemies killed by minions heal the player
 			}
@@ -396,6 +535,13 @@ Mods: {
 					Increases summon damage by 20%
 					15% increased movement speed
 					'''
+				Tooltip_Legendary:
+					'''
+					Increases your max number of minions by 2
+					Increases your max number of sentries by 1
+					Increases summon damage by 27%
+					23% increased movement speed
+					'''
 			}
 
 			WarlockRobe: {
@@ -404,6 +550,12 @@ Mods: {
 					'''
 					Increases your max number of minions by 1
 					Increases summon damage by 20%
+					'''
+				Tooltip_Legendary:
+					'''
+					Increases your max number of minions by 2
+					Increases your max number of sentries by 1
+					Increases summon damage by 27%
 					'''
 			}
 
@@ -566,6 +718,7 @@ Mods: {
 
 			OcramBag: {
 				DisplayName: Treasure Bag (Ocram)
+				DisplayName_Legendary: Treasure Bag (Emperor of Darkness)
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
@@ -593,7 +746,6 @@ Mods: {
 				DisplayName: Shadowbound Exoskeleton
 				Tooltip:
 					'''
-					{0} melee damage
 					Allows the player to rocket jump
 					Double tap {1}
 					'''
@@ -1153,46 +1305,55 @@ Mods: {
 			OldSeraphimChestplate: {
 				DisplayName: Ancient Seraphim Vesture
 				Tooltip: "{$Items.SeraphimChestplate.Tooltip}"
+				Tooltip_Legendary: "{$Items.SeraphimChestplate.Tooltip_Legendary}"
 			}
 
 			OldSeraphimHelmet: {
 				DisplayName: Ancient Seraphim Visage
 				Tooltip: "{$Items.SeraphimHelmet.Tooltip}"
+				Tooltip_Legendary: "{$Items.SeraphimHelmet.Tooltip_Legendary}"
 			}
 
 			OldSeraphimLegs: {
 				DisplayName: Ancient Seraphim Treads
 				Tooltip: "{$Items.SeraphimLegs.Tooltip}"
+				Tooltip_Legendary: "{$Items.SeraphimLegs.Tooltip_Legendary}"
 			}
 
 			OldSirenChestplate: {
 				DisplayName: Ancient Siren Chestplate
 				Tooltip: "{$Items.SirenChestplate.Tooltip}"
+				Tooltip_Legendary: "{$Items.SirenChestplate.Tooltip_Legendary}"
 			}
 
 			OldSirenHelmet: {
 				DisplayName: Ancient Siren Headgear
 				Tooltip: "{$Items.SirenHelmet.Tooltip}"
+				Tooltip_Legendary: "{$Items.SirenHelmet.Tooltip_Legendary}"
 			}
 
 			OldSirenLegs: {
 				DisplayName: Ancient Siren Tail
 				Tooltip: "{$Items.SirenLegs.Tooltip}"
+				Tooltip_Legendary: "{$Items.SirenLegs.Tooltip_Legendary}"
 			}
 
 			OldViperChestplate: {
 				DisplayName: Ancient Viper Jacket
 				Tooltip: "{$Items.ViperChestplate.Tooltip}"
+				Tooltip_Legendary: "{$Items.ViperChestplate.Tooltip_Legendary}"
 			}
 
 			OldViperHelmet: {
 				DisplayName: Ancient Viper Helmet
 				Tooltip: "{$Items.ViperHelmet.Tooltip}"
+				Tooltip_Legendary: "{$Items.ViperHelmet.Tooltip_Legendary}"
 			}
 
 			OldViperLegs: {
 				DisplayName: Ancient Viper Pants
 				Tooltip: "{$Items.ViperLegs.Tooltip}"
+				Tooltip_Legendary: "{$Items.ViperLegs.Tooltip_Legendary}"
 			}
 
 			SeraphimChestplate: {
@@ -1200,9 +1361,16 @@ Mods: {
 				Tooltip:
 					'''
 					30% decreased non-radiant damage
-					20% increased radiant damage
+					50% increased radiant damage
 					20% decreased mana cost
 					Healing spells will heal an additional 3 life
+					'''
+				Tooltip_Legendary:
+					'''
+					45% decreased non-radiant damage
+					75% increased radiant damage
+					30% decreased mana cost
+					Healing spells will heal an additional 5 life
 					'''
 			}
 
@@ -1211,12 +1379,20 @@ Mods: {
 				Tooltip:
 					'''
 					20% decreased non-radiant damage
-					15% increased radiant damage
+					35% increased radiant damage
 					20% decreased mana cost
 					Maximum mana increased by 60
 					Healing spells will heal an additional 2 life
 					'''
-				SetBonus: Pressing the Armor Ability key will activate Angelic Embrace, granting infinite flight and healing allies on touch for 4 seconds
+				Tooltip_Legendary:
+					'''
+					30% decreased non-radiant damage
+					53% increased radiant damage
+					30% decreased mana cost
+					Maximum mana increased by 90
+					Healing spells will heal an additional 4 life
+					'''
+				SetBonus: Pressing the Armor Ability key will activate Angelic Embrace, granting infinite flight and healing allies on touch for {0} seconds
 			}
 
 			SeraphimLegs: {
@@ -1224,10 +1400,18 @@ Mods: {
 				Tooltip:
 					'''
 					20% decreased non-radiant damage
-					15% increased radiant damage
+					35% increased radiant damage
 					15% decreased mana cost
 					Healing spells will heal an additional 2 life
 					15% increased movement speed
+					'''
+				Tooltip_Legendary:
+					'''
+					30% decreased non-radiant damage
+					53% increased radiant damage
+					23% decreased mana cost
+					Healing spells will heal an additional 4 life
+					23% increased movement speed
 					'''
 			}
 
@@ -1239,6 +1423,12 @@ Mods: {
 					Increases the chance for inspiration notes to drop by 10%
 					Increases the duration of your symphonic empowerments by 6 seconds
 					'''
+				Tooltip_Legendary:
+					'''
+					15% increased symphonic damage
+					Increases the chance for inspiration notes to drop by 15%
+					Increases the duration of your symphonic empowerments by 9 seconds
+					'''
 			}
 
 			SirenHelmet: {
@@ -1248,6 +1438,12 @@ Mods: {
 					8% increased symphonic playing speed
 					4% increased symphonic critical strike chance
 					Increases inspiration regeneration rate by 20%
+					'''
+				Tooltip_Legendary:
+					'''
+					12% increased symphonic playing speed
+					6% increased symphonic critical strike chance
+					Increases inspiration regeneration rate by 30%
 					'''
 				SetBonus: Striking an enemy with symphonic damage occasionally summons a sea creature to grant an empowerment to nearby allies
 			}
@@ -1260,6 +1456,12 @@ Mods: {
 					6% increased symphonic critical strike chance
 					15% increased movement speed
 					'''
+				Tooltip_Legendary:
+					'''
+					15% increased symphonic damage
+					9% increased symphonic critical strike chance
+					23% increased movement speed
+					'''
 			}
 
 			ViperChestplate: {
@@ -1269,6 +1471,12 @@ Mods: {
 					10% increased throwing damage
 					20% increased throwing velocity
 					15% increased throwing speed
+					'''
+				Tooltip_Legendary:
+					'''
+					15% increased throwing damage
+					30% increased throwing velocity
+					23% increased throwing speed
 					'''
 			}
 
@@ -1280,9 +1488,15 @@ Mods: {
 					33% chance not to consume thrown items
 					Increases your maximum technique points by 2
 					'''
+				Tooltip_Legendary:
+					'''
+					30% increased throwing damage
+					50% chance not to consume thrown items
+					Increases your maximum technique points by 4
+					'''
 				SetBonus:
 					'''
-					Throwing damage has a 10% chance to poison enemies
+					Throwing damage has a {0}% chance to poison enemies
 					Nearby enemies take extra damage from poison and venom
 					'''
 			}
@@ -1294,6 +1508,12 @@ Mods: {
 					20% increased throwing damage
 					25% increased throwing critical strike chance
 					15% increased movement speed
+					'''
+				Tooltip_Legendary:
+					'''
+					30% increased throwing damage
+					38% increased throwing critical strike chance
+					23% increased movement speed
 					'''
 			}
 
@@ -1374,6 +1594,25 @@ Mods: {
 				DisplayName: Bleach Canister
 				Tooltip: Summons a pet albino runt
 			}
+
+			SuspiciousLookingSkull_EternalHorror: {
+				DisplayName: Suspicious Looking Skull
+				Tooltip:
+					'''
+					Summons ???
+					'You really shouldn't'
+					'''
+			}
+
+			ConfettiGun_UI: {
+				DisplayName: ""
+				Tooltip: ""
+			}
+
+			ArchWyvernKite: {
+				DisplayName: Arch Wyvern Kite
+				Tooltip: ""
+			}
 		}
 
 		NPCs: {
@@ -1416,7 +1655,7 @@ Mods: {
 
 				BossChecklistIntegration: {
 					SpawnInfo: Use a [i:Consolaria/SuspiciousLookingEgg]
-					DespawnMessage: Lepus hops back to where it came from!
+					DespawnMessage: "{0} hops back to where it came from!"
 				}
 			}
 
@@ -1428,7 +1667,7 @@ Mods: {
 
 				BossChecklistIntegration: {
 					SpawnInfo: Use a [i:Consolaria/SuspiciousLookingSkull] at night
-					DespawnMessage: Ocram disappears back into shadows!
+					DespawnMessage: "{0} disappears back into shadows!"
 				}
 			}
 
@@ -1446,7 +1685,7 @@ Mods: {
 				BossChecklistIntegration: {
 					EntryName: Turkor The Ungrateful
 					SpawnInfo: Use a [i:Consolaria/CursedStuffing] after summoning a pet turkey
-					DespawnMessage: Turkor the Ungrateful escapes from the dinner plate!
+					DespawnMessage: "{0} escapes from the dinner plate!"
 				}
 			}
 
@@ -1582,6 +1821,27 @@ Mods: {
 				Bestiary: Albino antlions may not be suited to blending into the dunes, but the sight of their pale figure is said to instill primal fear in their prey.
 				DisplayName: Giant Albino Swarmer
 			}
+
+			EternalHorror: {
+				DisplayName: Emperor of Darkness
+				Bestiary: Drawing power from a million souls, Ocram has finally reclaimed his spot as the greatest threat Terraria must face.
+
+				BossChecklistIntegration: {
+					EntryName: Emperor of Darkness
+					SpawnInfo: Use a [i:Consolaria/SuspiciousLookingSkull_EternalHorror] at any time
+					DespawnMessage: "{0} disappears back into the abyss!"
+				}
+			}
+
+			EternalServant: {
+				DisplayName: Dark Servant
+				Bestiary: Evil creatures manifested from Emperor of Darkness, brought forth to protect their master by any means necessary.
+			}
+
+			EyeOfTheEnd: {
+				Bestiary: Mods.Consolaria.NPCs.EyeOfTheEnd.Bestiary
+				DisplayName: Eye Of The End
+			}
 		}
 
 		Projectiles: {
@@ -1673,6 +1933,17 @@ Mods: {
 			SirenSeaCreature.DisplayName: Siren Sea Creature
 			AlbinoRunt.DisplayName: Albino Runt
 			.DisplayName: ""
+			EternalHorrorLaser.DisplayName: Death Laser
+			EternalHorrorCloneExplosion.DisplayName: Demonic Explosion
+			EternalHorrorCloneExplosionSkull.DisplayName: Dread Skull
+			EternalHorrorScythe.DisplayName: Supreme Demon Scythe
+			EternalHorrorLaser_Big.DisplayName: Lethal Laser
+			EternalHorrorLaser_Holdout.DisplayName: ""
+			ConfettiGun_UI_Shot.DisplayName: ""
+			EternalLaser_Remade.DisplayName: Eternal Laser
+			FlamethrowerShotCopy.DisplayName: Flamethrower Shot Copy
+			EternalScythe_Remade.DisplayName: Eternal Scythe
+			ArchWyvernKiteProjectile.DisplayName: Arch Wyvern Kite
 		}
 
 		Tiles: {
@@ -1699,6 +1970,7 @@ Mods: {
 					SeasonalEvents: Seasonal Events
 					Miscellaneous: Miscellaneous
 					WorldGeneration: World Generation
+					Special: Special
 				}
 
 				easterEnabled: {
@@ -1739,11 +2011,6 @@ Mods: {
 					Tooltip: If enabled, the Oktober Locks will be available to buy from Clothier during Oktoberfest
 				}
 
-				mythicalWyvernKiteVanillaDropruleEnabled: {
-					Label: Mythical Wyvern Kite vanilla droprule
-					Tooltip: If enabled, Mythical Wyvern Kite will have a 4% chance to be dropped from Mythical Wyvern during the Windy Days instead of being obtained from Red Envelope
-				}
-
 				heartbeatariaIntegrationEnabled: {
 					Label: Heartbeataria Mod integration
 					Tooltip: If enabled, exclusive Heartbeataria Mod items can be obtained from Red Envelope
@@ -1754,16 +2021,6 @@ Mods: {
 					Tooltip: If enabled, the Ancient Hero set can be crafted using Silk and Purple Thread in a Loom instead of shimmering
 				}
 
-				genderRestrictShopEnabled: {
-					Label: Restrict George's set and Fabulous set by player's gender
-					Tooltip:
-						'''
-						If enabled, the relevant sets will only appear in Clothier's shop during Blood Moon if player has a certain gender
-						Male - George's set
-						Female - Fabulous set
-						'''
-				}
-
 				pyramidEnabled: {
 					Label: Guaranteed pyramid
 					Tooltip: If enabled, at least 1 pyramid will always generate in the world
@@ -1772,6 +2029,11 @@ Mods: {
 				pyramidMessageLoot: {
 					Label: Special pyramid loot
 					Tooltip: If enabled, a special message will appear in the second pyramid room chest
+				}
+
+				Ocram: {
+					Label: Ocram's True Form
+					Tooltip: Ocram's true form will be active in all worlds
 				}
 			}
 		}
@@ -1790,6 +2052,26 @@ Mods: {
 			TurkorKillAchievement: {
 				FriendlyName: Kentucky Fried Turkey
 				Description: Defeat Turkor the Ungrateful, the burning Thanksgiving monstrosity.
+			}
+
+			EmperorOfDarknessKillAchievement: {
+				FriendlyName: Dark Night of the Soul
+				Description: Defeat the Emperor of Darkness, Ocram's true incarnation.
+			}
+
+			WiensbrauAchievement: {
+				FriendlyName: Bräu and Brawn
+				Description: Survive a deadly attack with the power of Wiesnbräu.
+			}
+
+			McMoneypantsAchievement: {
+				FriendlyName: Luckrative Deal
+				Description: Invite Mc MoneyPants to your world and invest for three consecutive days.
+			}
+
+			HeartShrineAchievement: {
+				FriendlyName: Warmth in the Cold
+				Description: Discover a heart shrine in the icy depths.
 			}
 		}
 

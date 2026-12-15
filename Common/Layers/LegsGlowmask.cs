@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
+using ThoriumMod.PlayerLayers;
 
 namespace Consolaria {
     public sealed class LegsGlowmask : PlayerDrawLayer {
@@ -38,10 +39,27 @@ namespace Consolaria {
             if (!LegsLayerData.TryGetValue(drawPlayer.legs, out DrawLayerData data))
                 return;
             Color color = drawPlayer.GetImmuneAlphaPure(data.Color(), drawInfo.shadow);
-            if (drawPlayer.legs == EquipLoader.GetEquipSlot(Mod, nameof(TitanLeggings), EquipType.Legs) &&
-                drawPlayer.GetModPlayer<TitanPlayer>().titanPower2) {
-                color *= 0f;
+            //if (drawPlayer.legs == EquipLoader.GetEquipSlot(Mod, nameof(TitanLeggings), EquipType.Legs) &&
+            //    drawPlayer.GetModPlayer<TitanPlayer>().titanPower2) {
+            //    color *= 0f;
+            //}
+
+            TitanPlayer modPlayer = drawPlayer.GetModPlayer<TitanPlayer>();
+
+            if (drawPlayer.legs == EquipLoader.GetEquipSlot(Mod, nameof(TitanLeggings), EquipType.Legs)
+                //&&
+                //drawPlayer.GetModPlayer<TitanPlayer>().titanPower2
+                ) {
+                float progress = modPlayer.titanBlastTimer / (float)modPlayer.titanBlastTimerLimit;
+                if (!drawPlayer.active) {
+                    progress = 0f;
+                }
+                color = Color.Lerp(color, drawPlayer.GetImmuneAlphaPure(Color.Lerp(color, Color.Black, 0.625f), drawInfo.shadow), progress);
+                if (drawPlayer.GetModPlayer<TitanPlayer>().titanPower2) {
+                    color = Color.Lerp(color, drawPlayer.GetImmuneAlphaPure(Color.Transparent, drawInfo.shadow), drawPlayer.active.ToInt());
+                }
             }
+
             Texture2D texture = data.Texture.Value;
             Vector2 drawPos = drawInfo.Position - Main.screenPosition + new Vector2(drawPlayer.width / 2 - drawPlayer.legFrame.Width / 2, drawPlayer.height - drawPlayer.legFrame.Height + 4f) + drawPlayer.legPosition;
             Vector2 legsOffset = drawInfo.legsOffset;

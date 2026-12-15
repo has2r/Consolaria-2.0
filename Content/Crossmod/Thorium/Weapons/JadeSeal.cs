@@ -1,12 +1,10 @@
 ﻿using Consolaria.Content.Crossmod.Thorium.Buffs;
 using Consolaria.Content.Crossmod.Thorium.Dusts;
-
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 using ReLogic.Content;
-
-using RoA.Core.Utility.Vanilla;
 
 using System;
 using System.IO;
@@ -22,6 +20,10 @@ using ThoriumMod.Items;
 namespace Consolaria.Content.Crossmod.Thorium.Weapons;
 
 public sealed class JadeSeal : ThoriumItem_HealerBase {
+    public override Color? GetAlpha(Color lightColor) {
+        return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(Item.GetDefaultAlpha(lightColor), new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+    }
+
     public override void SetStaticDefaults() {
         Item.ResearchUnlockCount = 1;
 
@@ -31,19 +33,33 @@ public sealed class JadeSeal : ThoriumItem_HealerBase {
     public override void SetHealerDefaults() {
         Item.SetSizeValues(54, 54);
 
-        Item.SetShopValues(Terraria.Enums.ItemRarityColor.Lime7, Item.sellPrice(5));
+        Item.SetShopValues(Terraria.Enums.ItemRarityColor.Lime7, Item.sellPrice(gold: 5));
         Item.SetShootableValues<JadeSeal_Lamp>();
 
         Item.SetDefaultsToUsable(ItemUseStyleID.Shoot, 50, useSound: SoundID.Item82 with { Pitch = 0.5f });
 
         Item.mana = 100;
+
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            Item.rare = ItemRarityID.Red;
+
+            Item.value = Item.sellPrice(gold: 15);
+
+            Item.mana = 75;
+
+            Item.useTime = Item.useAnimation = 35;
+        }
+    }
+
+    public override void UpdateInventory(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<JadeSeal>(Item);
     }
 
     public override bool AltFunctionUse(Player player) => true;
 
     public override void SetHealerValues(ref bool IsDarkHealer, ref HealType healType, ref int healAmount, ref bool healDisplay, ref bool isAHealerTool) {
         healType = HealType.AllyAndPlayer;
-        healAmount = 2;
+        healAmount = EternalHorror.CanEternalHorrorExistInAWorld ? 4 : 2;
         healDisplay = true;
         isAHealerTool = true;
     }
@@ -85,7 +101,11 @@ public sealed class JadeSeal : ThoriumItem_HealerBase {
     }
 
     public sealed class JadeSeal_Lamp : ThoriumProjectile_HealerBase {
-        private static Asset<Texture2D> _glowTexture = null!;
+        public override Color? GetAlpha(Color lightColor) {
+            return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(lightColor, new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+        }
+
+        private static Asset<Texture2D> _glowTexture = null;
 
         public override void SetStaticDefaults() {
             Projectile.SetFrameCount(4);
@@ -113,7 +133,7 @@ public sealed class JadeSeal : ThoriumItem_HealerBase {
 
             Projectile.rotation = Projectile.velocity.X * 0.025f;
 
-            int radius = 125;
+            int radius = EternalHorror.CanEternalHorrorExistInAWorld ? 250 : 125;
             Player player = Main.player[Projectile.owner];
             IEntitySource source_FromThis = Projectile.GetSource_FromThis();
             foreach (Player player2 in Main.ActivePlayers) {
@@ -130,9 +150,12 @@ public sealed class JadeSeal : ThoriumItem_HealerBase {
             projectile.Opacity = Helper.Approach(projectile.Opacity, 1f, 0.2f * 0.75f);
 
             float progress = Ease.CubeOut(projectile.localAI[2]);
-            int num4 = (int)(300 * progress);
+            int num4 = (int)((EternalHorror.CanEternalHorrorExistInAWorld ? 600 : 300) * progress);
             Vector2 vector2 = new Vector2(projectile.Top.X, projectile.position.Y + (float)num4);
             int count = (int)(20 - 16 * progress);
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                count *= 2;
+            }
             for (int j = 0; j < count; j++) {
                 Vector2 vector3 = Main.rand.NextVector2Unit();
                 //if (!(Math.Abs(vector3.X) < 0.12f))
@@ -174,7 +197,7 @@ public sealed class JadeSeal : ThoriumItem_HealerBase {
         }
 
         public override bool PreDraw(ref Color lightColor) {
-            Projectile.QuickDrawAnimated(lightColor * Projectile.Opacity);
+            Projectile.QuickDrawAnimated(Projectile.GetAlpha(lightColor) * Projectile.Opacity);
             Projectile.QuickDrawAnimated(Color.White.MultiplyAlpha(0.5f) * 0.375f * Projectile.Opacity, texture: _glowTexture.Value);
 
             return false;
@@ -182,7 +205,11 @@ public sealed class JadeSeal : ThoriumItem_HealerBase {
     }
 
     public sealed class JadeSeal_GoldenLamp : ThoriumProjectile_HealerBase {
-        private static Asset<Texture2D> _glowTexture = null!;
+        public override Color? GetAlpha(Color lightColor) {
+            return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(lightColor, new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+        }
+
+        private static Asset<Texture2D> _glowTexture = null;
 
         private Vector2 _mousePosition;
 
@@ -210,10 +237,10 @@ public sealed class JadeSeal : ThoriumItem_HealerBase {
         public override void AI() {
             Lighting.AddLight(Projectile.Center, new Color(241, 206, 77).ToVector3());
 
-            float healTime = 30f;
+            float healTime = EternalHorror.CanEternalHorrorExistInAWorld ? 15f : 30f;
             if (++HealTime > healTime) {
-                int radius = 125;
-                Projectile.ThoriumHeal(2, radius, onHealEffects: true, bonusHealing: true, delegate {
+                int radius = EternalHorror.CanEternalHorrorExistInAWorld ? 250 : 125;
+                Projectile.ThoriumHeal(EternalHorror.CanEternalHorrorExistInAWorld ? 4 : 2, radius, onHealEffects: true, bonusHealing: true, delegate {
                     SoundEngine.PlaySound(in SoundID.Item85, Projectile.position);
                 }, null, -1, ignoreHealer: false);
                 HealTime = 0f;
@@ -226,7 +253,7 @@ public sealed class JadeSeal : ThoriumItem_HealerBase {
                 Projectile.netUpdate = true;
             }
 
-            Helper.InertiaMoveTowards(ref Projectile.velocity, Projectile.Center, _mousePosition, 20f, 2.5f, 60f);
+            Helper.InertiaMoveTowards(ref Projectile.velocity, Projectile.Center, _mousePosition, 20f, 2.5f * (EternalHorror.CanEternalHorrorExistInAWorld ? 3f : 1f), 60f);
 
             Projectile.rotation = Projectile.velocity.X * 0.025f;
 
@@ -242,7 +269,7 @@ public sealed class JadeSeal : ThoriumItem_HealerBase {
         }
 
         public override bool PreDraw(ref Color lightColor) {
-            Projectile.QuickDrawAnimated(lightColor * Projectile.Opacity);
+            Projectile.QuickDrawAnimated(Projectile.GetAlpha(lightColor) * Projectile.Opacity);
             Projectile.QuickDrawAnimated(Color.White.MultiplyAlpha(0.5f) * 0.375f * Projectile.Opacity, texture: _glowTexture.Value);
 
             return false;

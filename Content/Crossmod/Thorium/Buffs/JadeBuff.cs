@@ -1,4 +1,5 @@
-﻿using Terraria;
+﻿using Consolaria.Content.NPCs.Bosses.EternalHorror;
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -13,7 +14,7 @@ public sealed class JadeBuff : ThoriumBuff_Base {
     }
 
     public override void Update(Player player, ref int buffIndex) {
-        player.statDefense += 10;
-        player.GetDamage(DamageClass.Generic) += 0.15f;
+        player.statDefense += EternalHorror.CanEternalHorrorExistInAWorld ? 30 : 10;
+        player.GetDamage(DamageClass.Generic) += EternalHorror.CanEternalHorrorExistInAWorld ? 0.45f : 0.15f;
     }
 }

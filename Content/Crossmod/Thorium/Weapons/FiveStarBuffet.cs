@@ -3,8 +3,6 @@ using Microsoft.Xna.Framework.Graphics;
 
 using ReLogic.Content;
 
-using RoA.Core.Utility.Vanilla;
-
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -43,7 +41,7 @@ public sealed class FiveStarBuffet : ThoriumItem_HealerBase {
     }
 
     public sealed class FiveStarBuffet_Food : ThoriumProjectile_HealerBase {
-        public static Asset<Texture2D>[] FoodTextures { get; private set; } = null!;
+        public static Asset<Texture2D>[] FoodTextures { get; private set; } = null;
 
         public override string Texture => "Consolaria/Assets/Textures/Empty";
 
@@ -91,9 +89,9 @@ public sealed class FiveStarBuffet : ThoriumItem_HealerBase {
                         foreach (Player target in Main.ActivePlayers) {
                             if (target.IsAlive() && ThoriumUtils.CanBeHealed(Projectile, player, target) && !target.InOpposingTeam(player) && target.statLife < player.statLife) {
                                 if (target.Distance(Projectile.Center) > 16f * 30f) {
-									continue;
-								}
-								playerWhoAmIToHeal = target.whoAmI;
+                                    continue;
+                                }
+                                playerWhoAmIToHeal = target.whoAmI;
                             }
                         }
                         if (player.statLife == player.statLifeMax2 && playerWhoAmIToHeal == player.whoAmI) {
@@ -101,9 +99,9 @@ public sealed class FiveStarBuffet : ThoriumItem_HealerBase {
                             for (int u = 0; u < Main.maxNPCs; u++) {
                                 NPC dummy = Main.npc[u];
                                 if (((Entity)dummy).active && dummy.type == dummyType) {
-									if (dummy.Distance(Projectile.Center) > 16f * 30f) {
-										continue;
-									}
+                                    if (dummy.Distance(Projectile.Center) > 16f * 30f) {
+                                        continue;
+                                    }
                                     playerWhoAmIToHeal = -(u + 200);
                                 }
                             }
@@ -265,8 +263,8 @@ public sealed class FiveStarBuffet : ThoriumItem_HealerBase {
 
 
     public sealed class FiveStarBuffet_Use : ThoriumProjectile_BardBase {
-        private static Asset<Texture2D> _topTexture = null!,
-                                        _bottomTexture = null!;
+        private static Asset<Texture2D> _topTexture = null,
+                                        _bottomTexture = null;
 
         public override string Texture => "Consolaria/Assets/Textures/Empty";
 

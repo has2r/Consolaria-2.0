@@ -1,5 +1,5 @@
 ﻿using Consolaria.Content.Crossmod.Thorium.Dusts;
-
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
 
 using System;
@@ -17,6 +17,10 @@ using ThoriumMod.Sounds;
 namespace Consolaria.Content.Crossmod.Thorium.Weapons;
 
 public sealed class Omunikodo : ThoriumItem_BardBase {
+    public override Color? GetAlpha(Color lightColor) {
+        return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(Item.GetDefaultAlpha(lightColor), new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+    }
+
     public override BardInstrumentType InstrumentType => BardInstrumentType.Electronic;
 
     public override void SetStaticDefaults() {
@@ -28,10 +32,10 @@ public sealed class Omunikodo : ThoriumItem_BardBase {
     public override void SetBardDefaults() {
         Item.SetSizeValues(62, 32);
 
-        Item.SetShopValues(Terraria.Enums.ItemRarityColor.Lime7, Item.sellPrice(5));
+        Item.SetShopValues(Terraria.Enums.ItemRarityColor.Lime7, Item.sellPrice(gold: 5));
         Item.SetShootableValues<Omunikodo_Shot>(12f);
 
-        Item.SetWeaponValues(85, 4f, 6);
+        Item.SetWeaponValues(75, 4f, 6);
         Item.SetDefaultsToUsable(ItemUseStyleID.Shoot, 18, autoReuse: true, useSound: null);
 
         Item.holdStyle = ItemHoldStyleID.HoldHeavy;
@@ -40,6 +44,20 @@ public sealed class Omunikodo : ThoriumItem_BardBase {
         Item.reuseDelay = 2;
 
         InspirationCost = 1;
+
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            Item.rare = ItemRarityID.Red;
+
+            Item.damage = 225;
+
+            Item.crit = 25;
+
+            Item.value = Item.sellPrice(gold: 15);
+        }
+    }
+
+    public override void UpdateInventory(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<Omunikodo>(Item);
     }
 
     public override void BardUseAnimation(Player player) {
@@ -139,10 +157,17 @@ public sealed class Omunikodo : ThoriumItem_BardBase {
             Projectile.friendly = true;
             Projectile.tileCollide = false;
 
-            Projectile.penetrate = 1;
+            Projectile.penetrate = EternalHorror.CanEternalHorrorExistInAWorld ? 3 : 1;
             Projectile.timeLeft = 120;
 
+            Projectile.usesIDStaticNPCImmunity = true;
+            Projectile.idStaticNPCHitCooldown = EternalHorror.CanEternalHorrorExistInAWorld ? 5 : 10;
+
             Projectile.alpha = 255;
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Projectile.extraUpdates = 1;
+            }
         }
 
         public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac) {
@@ -168,7 +193,7 @@ public sealed class Omunikodo : ThoriumItem_BardBase {
                 _wave = 1f;
             }
             if (_wave < 20f) {
-                _wave += 0.2f;
+                _wave += EternalHorror.CanEternalHorrorExistInAWorld ? 0.1f : 0.2f;
             }
             if (_collided) {
                 _moveSpeed = Helper.Approach(_moveSpeed, 0f, 0.02f);
@@ -199,8 +224,10 @@ public sealed class Omunikodo : ThoriumItem_BardBase {
             }
 
             int size = 3;
-            if (Collision.SolidTiles(Projectile.Center - Vector2.One * size * 2, size, size)) {
-                bounce();
+            if (!EternalHorror.CanEternalHorrorExistInAWorld) {
+                if (Collision.SolidTiles(Projectile.Center - Vector2.One * size * 2, size, size)) {
+                    bounce();
+                }
             }
 
             float num3 = 0f;
@@ -232,9 +259,11 @@ public sealed class Omunikodo : ThoriumItem_BardBase {
 
                 obj.position = position;
 
-                if (!bounced && Collision.SolidTiles(position + Projectile.Size / 2 - Vector2.One * size * 2, size, size)) {
-                    bounce();
-                    bounced = true;
+                if (!EternalHorror.CanEternalHorrorExistInAWorld) {
+                    if (!bounced && Collision.SolidTiles(position + Projectile.Size / 2 - Vector2.One * size * 2, size, size)) {
+                        bounce();
+                        bounced = true;
+                    }
                 }
 
                 obj.noGravity = true;

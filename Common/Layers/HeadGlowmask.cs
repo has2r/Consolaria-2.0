@@ -1,5 +1,5 @@
 ﻿using Consolaria.Content.Items.Armor.Ranged;
-
+using Consolaria.Content.Items.Vanity.Developer;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
@@ -37,10 +37,32 @@ namespace Consolaria {
             Player drawPlayer = drawInfo.drawPlayer;
             if (!HeadLayerData.TryGetValue(drawPlayer.head, out DrawLayerData data))
                 return;
+            if ((drawPlayer.head == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(Has2rMask), EquipType.Head) ||
+                 drawPlayer.head == EquipLoader.GetEquipSlot(Consolaria.Instance, nameof(Has2rShades), EquipType.Head))) {
+                if (drawPlayer.hair != 26) {
+                    return;
+                }
+            }
             Color color = drawPlayer.GetImmuneAlphaPure(data.Color(), drawInfo.shadow);
-            if (drawPlayer.head == EquipLoader.GetEquipSlot(Mod, nameof(TitanHelmet), EquipType.Head) &&
-                drawPlayer.GetModPlayer<TitanPlayer>().titanPower2) {
-                color *= 0f;
+
+            TitanPlayer modPlayer = drawPlayer.GetModPlayer<TitanPlayer>();
+
+            //if (drawPlayer.head == EquipLoader.GetEquipSlot(Mod, nameof(TitanHelmet), EquipType.Head) &&
+            //    drawPlayer.GetModPlayer<TitanPlayer>().titanPower2) {
+            //    color *= 0f;
+            //}
+            if (drawPlayer.head == EquipLoader.GetEquipSlot(Mod, nameof(TitanHelmet), EquipType.Head)
+                //&&
+                //drawPlayer.GetModPlayer<TitanPlayer>().titanPower2
+            ) {
+                float progress = modPlayer.titanBlastTimer / (float)modPlayer.titanBlastTimerLimit;
+                if (!drawPlayer.active) {
+                    progress = 0f;
+                }
+                color = Color.Lerp(color, drawPlayer.GetImmuneAlphaPure(Color.Lerp(color, Color.Black, 0.625f), drawInfo.shadow), progress);
+                if (drawPlayer.GetModPlayer<TitanPlayer>().titanPower2) {
+                    color = Color.Lerp(color, drawPlayer.GetImmuneAlphaPure(Color.Transparent, drawInfo.shadow), drawPlayer.active.ToInt());
+                }
             }
             Texture2D texture = data.Texture.Value;
             Vector2 drawPos = drawInfo.Position - Main.screenPosition + new Vector2(drawPlayer.width / 2 - drawPlayer.bodyFrame.Width / 2, drawPlayer.height - drawPlayer.bodyFrame.Height + 4f) + drawPlayer.headPosition;

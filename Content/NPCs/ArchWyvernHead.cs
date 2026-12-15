@@ -1,12 +1,11 @@
 using Consolaria.Common;
+using Consolaria.Content.Items.Kites.Custom;
+using Consolaria.Content.Items.Pets;
 using Consolaria.Content.Items.Vanity;
 using Consolaria.Content.Projectiles.Enemies;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-
 using System;
-
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Bestiary;
@@ -26,9 +25,9 @@ namespace Consolaria.Content.NPCs {
         public override void SetStaticDefaults() {
             NPCID.Sets.NPCBestiaryDrawModifiers value = new NPCID.Sets.NPCBestiaryDrawModifiers() {
                 CustomTexturePath = "Consolaria/Assets/Textures/Bestiary/ArchWyvern_Bestiary",
-                Position = new Vector2(20f, 14f),
-                PortraitPositionXOverride = 30f,
-                PortraitPositionYOverride = -6f
+                Position = new Vector2(55f, 15f),
+                PortraitPositionXOverride = 4f,
+                PortraitPositionYOverride = 10f
             };
             NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, value);
 
@@ -77,9 +76,26 @@ namespace Consolaria.Content.NPCs {
             });
         }
 
-        public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position) {
-            scale = 1.1f;
-            return new bool?();
+        public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position)
+            => DrawWormHealthBar();
+
+        private bool DrawWormHealthBar() {
+            DrawInterface_Healthbar_Worm(NPC, ModContent.NPCType<ArchWyvernTail>(), NPC.scale);
+
+            return false;
+        }
+
+        public static void DrawInterface_Healthbar_Worm(NPC head, int tailID, float scale) {
+            NPC nPC = head;
+            for (int i = head.whoAmI + 1; i < 200; i++) {
+                if (Main.npc[i].active && Main.npc[i].type == tailID) {
+                    nPC = Main.npc[i];
+                    break;
+                }
+            }
+
+            Vector2 vector = (head.position + nPC.position) / 2f;
+            Main.instance.DrawHealthBar(vector.X + (float)(head.width / 2), vector.Y + (float)(head.height / 2), head.life, head.lifeMax, Lighting.Brightness((int)((head.position.X + (float)(head.width / 2)) / 16f), (int)((head.position.Y + (float)(head.height / 2) + head.gfxOffY) / 16f)), scale);
         }
 
         public override void AI() {
@@ -216,6 +232,13 @@ namespace Consolaria.Content.NPCs {
         }
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor) {
+            Color npcColor = drawColor;
+            npcColor = NPC.GetNPCColorTintedByBuffs(npcColor);
+            drawColor = npcColor;
+            if (NPC.IsABestiaryIconDummy) {
+                drawColor = NPC.GetBestiaryEntryColor();
+            }
+
             Texture2D texture = (Texture2D)ModContent.Request<Texture2D>(Texture);
             Vector2 origin = new Vector2(texture.Width / 2, texture.Height / 2);
             SpriteEffects effects = SpriteEffects.None;
@@ -237,6 +260,11 @@ namespace Consolaria.Content.NPCs {
 
             DrunkWorldCondition drunkWorldCondition = new DrunkWorldCondition();
             npcLoot.Add(ItemDropRule.ByCondition(drunkWorldCondition, ItemID.ShadowKey, 4, 1, 1, 3));
+
+            //if (ModContent.GetInstance<ConsolariaConfig>().archWyvernKiteVanillaDropruleEnabled)
+            {
+                npcLoot.Add(ItemDropRule.ByCondition(new Conditions.WindyEnoughForKiteDrops(), ModContent.ItemType<ArchWyvernKite>(), 8, 1, 1));
+            }
         }
 
         public override float SpawnChance(NPCSpawnInfo spawnInfo)

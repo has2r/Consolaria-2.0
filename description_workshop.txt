@@ -11,9 +11,11 @@ Tons of exclusive mobile & old-gen console features were removed with the releas
 [*][b]Arch Wyvern, Vampire Miner, Shadow Mummy[/b] and all the other removed enemies
 [*][b]Exclusive vanity items[/b] - including the Horned God set, George's set & many others
 [*][b]A variety of ported pets[/b], complete with extra animations
-[*][b]Mc MoneyPants NPC[/b]
+[*][b]Mc MoneyPants[/b] NPC
+[*][b]7 achievements[/b] to unlock
+[*][b]Emperor of Darkness[/b] - an optional endgame rework of the Ocram fight
 [*][b]Cross-mod content for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2909886416]Thorium Mod[/url]'s Bard, Healer and Thrower classes
-[*][b]Support for[/b] [b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2669644269]Boss Checklist[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073]Fargo's Mutant Mod[/url][/b], [b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2927542027]Achievement Mod[/url][/b], [b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2985966860]Music Display[/url][/b] and [b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3310041861]Munchies[/url][/b]
+[*][b]Support for[/b] [b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2669644269]Boss Checklist[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2570931073]Fargo's Mutant Mod[/url][/b], [b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=2985966860]Music Display[/url][/b] and [b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3310041861]Munchies[/url][/b]
 [*][b]Holy Hand Grenade![/b]
 [/list]
 
@@ -35,7 +37,8 @@ Contributors:
 [*][b]KondiU[/b] - countless code additions and parity changes
 [*][b]DrunkenCat[/b] - original boss AIs
 [*][b]Synoxsis[/b] - Lepus, Turkor & Ocram themes
-[*][b]Jteoh[/b] - Otherworldly boss themes
+[*][b]Jteoh[/b] - Otherworldly Lepus & Turkor themes
+[*][b]Delicious Saturn[/b] – Otherworldly Ocram theme
 [*][b]Fyerow & Croul[/b] - legacy Ocram theme
 [*][b]EduaRRdo[/b] - Thorium cross-mod content sprites and ideas
 [*][b]StrikerRKT[/b] - extracting files from Japanese versions of the game
@@ -45,9 +48,11 @@ Contributors:
 [*][b]CKnight[/b] - Master mode Relic sprites
 [*][b]Heretic[/b] - sprites, animations and early wiki edits
 [*][b]Bripe, Obesedog, Nokilos, MeuRan[/b] - numerous sprites
+[*][b]shekel[/b] - Ocram's true form sprite
 [*][b]OrcaRequiem[/b] - Orca animation rework
 [*][b]minichibis[/b] - Dragon Hornet sprite
-[*][b]cleo.[/b] - Mythical Wyvern kite sprite
+[*][b]cleo.[/b] - Mythical and Arch Wyvern kite sprites
+[*][b]ma3allim[/b] - Warmth in the Cold achievement idea and sprite
 [*][b]Lion8cake[/b] - Zenith projectile & recipe patch for Tizona
 [*][b]Gaerzi[/b] - calendar code optimization
 [*][b]kittenchilly[/b] - multiplayer boss scaling improvement

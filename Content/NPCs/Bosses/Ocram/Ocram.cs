@@ -11,6 +11,7 @@ using Consolaria.Content.Items.Weapons.Magic;
 using Consolaria.Content.Items.Weapons.Melee;
 using Consolaria.Content.Items.Weapons.Ranged;
 using Consolaria.Content.Items.Weapons.Summon;
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Consolaria.Content.Projectiles.Enemies;
 
 using Microsoft.Xna.Framework;
@@ -96,6 +97,26 @@ namespace Consolaria.Content.NPCs.Bosses.Ocram {
             BestiaryText = this.GetLocalization("Bestiary");
         }
 
+        public override void Load() {
+            On_NPC.IsNPCValidForBestiaryKillCredit += On_NPC_IsNPCValidForBestiaryKillCredit;
+        }
+
+        private bool On_NPC_IsNPCValidForBestiaryKillCredit(On_NPC.orig_IsNPCValidForBestiaryKillCredit orig, NPC self) {
+            bool result = orig(self);
+
+            if (self.type == ModContent.NPCType<Ocram>() && EternalHorror.EternalHorror.CanEternalHorrorExistInAWorld) {
+                return false;
+            }
+
+            return result;
+        }
+
+        public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position) {
+            scale = 1.5f;
+
+            return base.DrawHealthBar(hbPosition, ref scale, ref position);
+        }
+
         public override void SetDefaults() {
             int width = 190; int height = 180;
             NPC.Size = new Vector2(width, height);
@@ -127,8 +148,8 @@ namespace Consolaria.Content.NPCs.Bosses.Ocram {
         }
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment) {
-            NPC.lifeMax = (int)((double)NPC.lifeMax * 0.5f * (double)balance * (double)bossAdjustment);
-            NPC.damage = (int)((double)NPC.damage * 0.7f);
+            NPC.lifeMax = (int)((double)NPC.lifeMax * 0.7 * (double)balance * (double)bossAdjustment);
+            NPC.damage = (int)((double)NPC.damage * 1.15);
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry) {
@@ -150,10 +171,10 @@ namespace Consolaria.Content.NPCs.Bosses.Ocram {
         public override void AI() {
             if (!Main.dedServ) {
                 bool drank = !Main.swapMusic == Main.drunkWorld && !Main.remixWorld;
-                Music = ModContent.GetInstance<ConsolariaConfig>().vanillaBossMusicEnabled ?
-                    (drank ? MusicID.OtherworldlyBoss2 : MusicID.Boss5)
-                    : bloodMoonMode ? MusicLoader.GetMusicSlot(Mod, "Assets/Music/EerieOcram") :
-                    (drank ? MusicLoader.GetMusicSlot(Mod, "Assets/Music/OtherwordlyOcram") : MusicLoader.GetMusicSlot(Mod, "Assets/Music/Ocram"));
+                Music = bloodMoonMode ? MusicLoader.GetMusicSlot(Mod, "Assets/Music/EerieOcram") 
+                    : ModContent.GetInstance<ConsolariaConfig>().vanillaBossMusicEnabled ?
+                    (drank ? MusicID.OtherworldlyBoss2 : MusicID.Boss5) :  
+                    (drank ? MusicLoader.GetMusicSlot(Mod, "Assets/Music/EmperorOfDarkness") : MusicLoader.GetMusicSlot(Mod, "Assets/Music/Ocram"));
             }
 
             if (NPC.target < 0 || NPC.target == 255 || Main.player[NPC.target].dead || !Main.player[NPC.target].active) {
@@ -833,13 +854,13 @@ namespace Consolaria.Content.NPCs.Bosses.Ocram {
                                 if (Main.netMode != NetmodeID.Server) {
                                     int num23 = 36;
                                     if (isExpert) for (int index1 = 0; index1 < num23; ++index1) {
-                                            Vector2 vector2_3 = (Vector2.Normalize(NPC.velocity) * new Vector2(NPC.width / 2f, NPC.height) * 0.75f * 0.5f).RotatedBy((index1 - (num23 / 2 - 1)) * 6.25 / num23, new Vector2()) + NPC.Center;
-                                            Vector2 vector2_4 = vector2_3 - NPC.Center;
-                                            int index2 = Dust.NewDust(vector2_3 + vector2_4, 0, 0, DustID.Shadowflame, vector2_4.X * 2f, vector2_4.Y * 2f, 100, new Color(), 1.4f);
-                                            Main.dust[index2].noGravity = true;
-                                            Main.dust[index2].noLight = true;
-                                            Main.dust[index2].velocity = Vector2.Normalize(vector2_4) * 3f;
-                                        }
+                                        Vector2 vector2_3 = (Vector2.Normalize(NPC.velocity) * new Vector2(NPC.width / 2f, NPC.height) * 0.75f * 0.5f).RotatedBy((index1 - (num23 / 2 - 1)) * 6.25 / num23, new Vector2()) + NPC.Center;
+                                        Vector2 vector2_4 = vector2_3 - NPC.Center;
+                                        int index2 = Dust.NewDust(vector2_3 + vector2_4, 0, 0, DustID.Shadowflame, vector2_4.X * 2f, vector2_4.Y * 2f, 100, new Color(), 1.4f);
+                                        Main.dust[index2].noGravity = true;
+                                        Main.dust[index2].noLight = true;
+                                        Main.dust[index2].velocity = Vector2.Normalize(vector2_4) * 3f;
+                                    }
                                 }
                             }
                             if (isExpert && NPC.ai[2] > 600f && NPC.ai[2] <= 660 && NPC.ai[2] % 5 == 0) {
@@ -1129,10 +1150,10 @@ namespace Consolaria.Content.NPCs.Bosses.Ocram {
                 AddThoriumLoot(notExpertRule);
             }
             else {
-                notExpertRule.OnSuccess(new OneFromOptionsDropRule(1, 1, 
+                notExpertRule.OnSuccess(new OneFromOptionsDropRule(1, 1,
                     ModContent.ItemType<EternityStaff>(),
                     ModContent.ItemType<DragonBreath>(),
-                    ModContent.ItemType<OcramsEye>(), 
+                    ModContent.ItemType<OcramsEye>(),
                     ModContent.ItemType<Tizona>()));
             }
 

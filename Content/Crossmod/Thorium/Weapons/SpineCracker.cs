@@ -1,9 +1,8 @@
-﻿using Consolaria.Content.Projectiles.Enemies;
+﻿using Consolaria.Content.NPCs.Bosses.EternalHorror;
+using Consolaria.Content.Projectiles.Enemies;
 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-
-using RoA.Core.Utility.Vanilla;
 
 using System;
 
@@ -15,16 +14,36 @@ using Terraria.ModLoader;
 namespace Consolaria.Content.Crossmod.Thorium.Weapons;
 
 public sealed class SpineCracker : ThoriumItem_ThrowerBase {
+    public override Color? GetAlpha(Color lightColor) {
+        return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(Item.GetDefaultAlpha(lightColor), new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+    }
+
     public override void SetStaticDefaults() => Item.ResearchUnlockCount = 1;
 
     public override void SetThrowerDefaults() {
         Item.SetSizeValues(40, 36);
 
-        Item.SetShopValues(Terraria.Enums.ItemRarityColor.Lime7, Item.sellPrice(5));
+        Item.SetShopValues(Terraria.Enums.ItemRarityColor.Lime7, Item.sellPrice(gold: 5));
         Item.SetShootableValues<SpineCracker_Throw>(14f);
 
         Item.SetWeaponValues(98, 6f, 10);
         Item.SetDefaultsToUsable(ItemUseStyleID.Swing, 36, showItemOnUse: false, autoReuse: true, useSound: SoundID.Item19);
+
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            Item.rare = ItemRarityID.Red;
+
+            Item.damage = 294;
+
+            Item.crit = 20;
+
+            Item.useAnimation = Item.useTime = 30;
+
+            Item.value = Item.sellPrice(gold: 15);
+        }
+    }
+
+    public override void UpdateInventory(Player player) {
+        Helper.ReplaceWithLegendaryOcramVariant<SpineCracker>(Item);
     }
 
     public override void SetThrowerValues(ref bool isThrowerNon, ref bool IsThrowerNeedle, ref bool IsThrowerTomahawk, ref bool IsThrowerCaltrop) {
@@ -32,6 +51,10 @@ public sealed class SpineCracker : ThoriumItem_ThrowerBase {
     }
 
     public sealed class SpineCracker_Throw : ThoriumProjectile_TomahawkBase {
+        public override Color? GetAlpha(Color lightColor) {
+            return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(lightColor, new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+        }
+
         public override string Texture => Helper.GetItemTexturePath<SpineCracker>();
 
         public override float VelocityMultiplier => 0.975f;
@@ -48,6 +71,17 @@ public sealed class SpineCracker : ThoriumItem_ThrowerBase {
 
         public override void SafeSetDefaults() {
             Projectile.SetSizeValues(36, 36);
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Projectile.extraUpdates = 1;
+
+                Projectile.usesLocalNPCImmunity = true;
+                Projectile.localNPCHitCooldown = 5;
+            }
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Projectile.tileCollide = false;
+            }
         }
 
         public override void SafeAI() {
@@ -98,8 +132,8 @@ public sealed class SpineCracker : ThoriumItem_ThrowerBase {
         }
 
         public override bool PreDraw(ref Color lightColor) {
-            Projectile.QuickDrawShadowTrails(lightColor * Projectile.Opacity, 0.5f, 1, 0f);
-            Projectile.QuickDraw(lightColor * Projectile.Opacity);
+            Projectile.QuickDrawShadowTrails(Projectile.GetAlpha(lightColor) * Projectile.Opacity, 0.5f, 1, 0f);
+            Projectile.QuickDraw(Projectile.GetAlpha(lightColor) * Projectile.Opacity);
 
             return false;
         }
@@ -110,6 +144,10 @@ public sealed class SpineCracker : ThoriumItem_ThrowerBase {
     }
 
     public sealed class SpineCracker_Scythe : ThoriumProjectile_ThrowerBase {
+        public override Color? GetAlpha(Color lightColor) {
+            return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(new Color(255, 255, 255, 200) * Projectile.Opacity, new Color(255, 255, 255, 200), 0.5f) : (new Color(255, 255, 255, 200) * Projectile.Opacity);
+        }
+
         private float rotationTimer = (float)Math.PI;
 
         public override string Texture => Helper.GetProjectileTexturePath<OcramScythe>();
@@ -131,11 +169,15 @@ public sealed class SpineCracker : ThoriumItem_ThrowerBase {
             Projectile.scale = 0.6f;
 
             Projectile.usesLocalNPCImmunity = true;
-            Projectile.localNPCHitCooldown = 10;
+            Projectile.localNPCHitCooldown = EternalHorror.CanEternalHorrorExistInAWorld ? 5 : 10;
 
             Projectile.Opacity = 0.6f;
 
             Projectile.manualDirectionChange = true;
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Projectile.tileCollide = false;
+            }
         }
 
         public override void ModifyDamageHitbox(ref Rectangle hitbox) {
@@ -198,10 +240,10 @@ public sealed class SpineCracker : ThoriumItem_ThrowerBase {
             return false;
         }
 
-        public override void OnHitPlayer(Player target, Player.HurtInfo info)
-            => target.AddBuff(BuffID.ShadowFlame, 180);
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) 
+            => target.AddBuff(BuffID.ShadowFlame, EternalHorror.CanEternalHorrorExistInAWorld ? 360 : 180);
 
-        public override Color? GetAlpha(Color lightColor)
-            => new Color(255, 255, 255, 200) * Projectile.Opacity;
+        public override void OnHitPlayer(Player target, Player.HurtInfo info)
+            => target.AddBuff(BuffID.ShadowFlame, EternalHorror.CanEternalHorrorExistInAWorld ? 360 : 180);
     }
 }

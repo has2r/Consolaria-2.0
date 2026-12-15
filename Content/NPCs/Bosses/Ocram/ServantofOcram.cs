@@ -8,6 +8,7 @@ using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using ThoriumMod.Empowerments;
 
 namespace Consolaria.Content.NPCs.Bosses.Ocram {
     public class ServantofOcram : ModNPC {
@@ -23,11 +24,33 @@ namespace Consolaria.Content.NPCs.Bosses.Ocram {
             NPCID.Sets.BossBestiaryPriority.Add(Type);
 
             NPCID.Sets.NPCBestiaryDrawModifiers value = new NPCID.Sets.NPCBestiaryDrawModifiers() {
-                Velocity = 1f
+                Position = new Vector2(0f, 2f),
+                PortraitPositionXOverride = 0f,
+                PortraitPositionYOverride = -17f
             };
             NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, value);
 
             BestiaryText = this.GetLocalization("Bestiary");
+        }
+
+        public override void Load() {
+            On_NPC.IsNPCValidForBestiaryKillCredit += On_NPC_IsNPCValidForBestiaryKillCredit;
+        }
+
+        private bool On_NPC_IsNPCValidForBestiaryKillCredit(On_NPC.orig_IsNPCValidForBestiaryKillCredit orig, NPC self) {
+            bool result = orig(self);
+
+            if (self.type == ModContent.NPCType<ServantofOcram>() && EternalHorror.EternalHorror.CanEternalHorrorExistInAWorld) {
+                return false;
+            }
+
+            return result;
+        }
+
+        public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position) {
+            //scale = 1.25f;
+
+            return base.DrawHealthBar(hbPosition, ref scale, ref position);
         }
 
         public override void SetDefaults() {
@@ -48,8 +71,8 @@ namespace Consolaria.Content.NPCs.Bosses.Ocram {
         }
 
         public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment) {
-            NPC.lifeMax = 650 + (int)(numPlayers > 1 ? NPC.lifeMax * 0.35f * numPlayers : 0);
-            NPC.damage = 115;
+            NPC.lifeMax = (int)((float)NPC.lifeMax * balance * bossAdjustment);
+            NPC.damage = (int)((double)NPC.damage * 1.15);
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry) {

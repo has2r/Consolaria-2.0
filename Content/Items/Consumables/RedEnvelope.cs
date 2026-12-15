@@ -90,9 +90,16 @@ public class RedEnvelope : ModItem {
                 return;
             }
 
-            if (!ModContent.GetInstance<ConsolariaConfig>().mythicalWyvernKiteVanillaDropruleEnabled) {
-                player.QuickSpawnItem(player.GetSource_OpenItem(Type), ModContent.ItemType<MythicalWyvernKite>());
-            }
+            //if (Main.rand.NextBool()) {
+            //    if (!ModContent.GetInstance<ConsolariaConfig>().mythicalWyvernKiteVanillaDropruleEnabled) {
+            //        player.QuickSpawnItem(player.GetSource_OpenItem(Type), ModContent.ItemType<MythicalWyvernKite>());
+            //    }
+            //}
+            //else {
+            //    if (!ModContent.GetInstance<ConsolariaConfig>().archWyvernKiteVanillaDropruleEnabled) {
+            //        player.QuickSpawnItem(player.GetSource_OpenItem(Type), ModContent.ItemType<ArchWyvernKite>());
+            //    }
+            //}
         }
     }
 }

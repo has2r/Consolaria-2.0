@@ -1,5 +1,6 @@
+using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
-
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -7,6 +8,10 @@ using Terraria.ModLoader;
 namespace Consolaria.Content.Items.Armor.Magic {
     [AutoloadEquip(EquipType.Body)]
     public class PhantasmalRobe : ModItem {
+        public override Color? GetAlpha(Color lightColor) {
+            return EternalHorror.CanEternalHorrorExistInAWorld ? Color.Lerp(Item.GetDefaultAlpha(lightColor), new Color(255, 255, 255, 200), 0.5f) : base.GetAlpha(lightColor);
+        }
+
         public override void SetStaticDefaults() {
 
             Item.ResearchUnlockCount = 1;
@@ -21,12 +26,43 @@ namespace Consolaria.Content.Items.Armor.Magic {
             Item.rare = ItemRarityID.Lime;
 
             Item.defense = 16;
+
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                Item.rare = ItemRarityID.Red;
+
+                Item.defense = 24;
+
+                Item.value = Item.sellPrice(gold: 15);
+            }
+        }
+
+        public override void ModifyTooltips(List<TooltipLine> tooltips) {
+            Helper.ReplaceWithLegendaryOcramTooltip<PhantasmalRobe>(tooltips);
         }
 
         public override void UpdateEquip(Player player) {
-            player.statManaMax2 += 70;
+            if (EternalHorror.CanEternalHorrorExistInAWorld) {
+                player.statManaMax2 += 70;
 
-            player.GetDamage(DamageClass.Magic) += 0.15f;
+                player.manaCost -= 0.23f;
+
+                player.GetDamage(DamageClass.Magic) += 0.23f;
+            }
+            else {
+                player.statManaMax2 += 70;
+
+                player.GetDamage(DamageClass.Magic) += 0.15f;
+            }
+
+            Helper.ReplaceWithLegendaryOcramVariant<PhantasmalRobe>(Item);
+        }
+
+        public override void UpdateVanity(Player player) {
+            Helper.ReplaceWithLegendaryOcramVariant<PhantasmalRobe>(Item);
+        }
+
+        public override void UpdateInventory(Player player) {
+            Helper.ReplaceWithLegendaryOcramVariant<PhantasmalRobe>(Item);
         }
     }
 }

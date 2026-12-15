@@ -14,12 +14,9 @@ using Consolaria.Content.Items.Vanity;
 using Consolaria.Content.Items.Weapons.Melee;
 using Consolaria.Content.Items.Weapons.Ranged;
 using Consolaria.Content.Items.Weapons.Throwing;
-
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-
-using ThoriumMod;
 
 namespace Consolaria.Common;
 
@@ -324,6 +321,20 @@ sealed class ConsolariaRecipes : ModSystem {
         item.AddIngredient(ItemID.SoulofSight, 5);
         item.AddTile(TileID.DemonAltar);
         item.SortAfterFirstRecipesOf(ItemID.MechanicalSkull);
+        //item.AddCondition(SuspiciousLookingSkull.ThisItemCondition);
+        item.Register();
+        
+        // eternal horror summon
+        item = Recipe.Create(ModContent.ItemType<SuspiciousLookingSkull_EternalHorror>(), 1);
+        item.AddIngredient(ItemID.Bone, 15);
+        item.AddIngredient(ItemID.Ectoplasm, 5);
+        item.AddIngredient(ItemID.LunarBar, 15);
+        //item.AddIngredient(ItemID.SoulofFright, 5);
+        //item.AddIngredient(ItemID.SoulofMight, 5);
+        //item.AddIngredient(ItemID.SoulofSight, 5);
+        item.AddTile(TileID.DemonAltar);
+        item.SortAfterFirstRecipesOf(ItemID.CelestialSigil);
+        //item.AddCondition(SuspiciousLookingSkull_EternalHorror.ThisItemCondition);
         item.Register();
 
         // threads

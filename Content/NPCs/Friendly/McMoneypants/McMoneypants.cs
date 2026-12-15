@@ -1,4 +1,5 @@
-﻿using Consolaria.Content.Buffs;
+﻿using Consolaria.Content.Achievements;
+using Consolaria.Content.Buffs;
 using Consolaria.Content.Dusts;
 using Consolaria.Content.EmoteBubbles;
 using Consolaria.Content.Items.Vanity;
@@ -395,6 +396,16 @@ public class McMoneypants : ModNPC {
             modPlayer.PlayerInvested = true;
             modPlayer.PlayerInvestPrice += modPlayer.PlayerInvestPrice / 3;
             modPlayer.PlayerInvestPrice += Item.buyPrice(gold: 5);
+
+            if (McMoneypantsWorldData.isGildedInvitationUsed) {
+                if (modPlayer.InvestCount < 255) {
+                    modPlayer.InvestCount++;
+
+                    if (modPlayer.InvestCount == 3 && !Main.dedServ) {
+                        ModContent.GetInstance<McMoneypantsAchievement>().Condition.Complete();
+                    }
+                }
+            }
         }
 
         void SpawnDusts() {
@@ -452,18 +463,24 @@ public class McMoneypantsPlayerData : ModPlayer {
 
     public long PlayerInvestPrice { get; internal set; } = startPrice;
 
+    public byte InvestCount { get; internal set; } = 0;
+
     public bool PlayerInvested { get; internal set; } = false;
 
     public override void SaveData(TagCompound tag) {
         tag.Add("investPrice", PlayerInvestPrice);
 
         tag.Add("invested", PlayerInvested);
+
+        tag.Add("investCount", InvestCount);
     }
 
     public override void LoadData(TagCompound tag) {
         PlayerInvestPrice = tag.GetLong("investPrice");
 
         PlayerInvested = tag.GetBool("invested");
+
+        InvestCount = tag.GetByte("investCount");
     }
 }
 

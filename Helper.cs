@@ -1,6 +1,8 @@
-﻿using Microsoft.Xna.Framework;
+﻿using Consolaria.Content.NPCs.Bosses.EternalHorror;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-
+using ReLogic.Content;
+using ReLogic.Utilities;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -15,11 +17,279 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.Utilities;
 
+using System.Linq;
+
 using static Consolaria.Helper;
 
 namespace Consolaria;
 
 public static class Helper {
+    public static void ExcludeFrom(Item[] array, out short position, params short[] remove) {
+        int length = remove.Length;
+        position = 0;
+        while (length > 0) {
+            int i2 = 0;
+            for (int i = 0; i < array.Length; i++) {
+                Item elem = array[i];
+                if (elem != null && remove.Contains((short)elem.type)) {
+                    i2 = i;
+                    position = (short)i2;
+                    break;
+                }
+            }
+            RemoveAtAndShiftOther(array, (short)i2);
+            length--;
+        }
+    }
+
+    public static void RemoveAtAndShiftOther(Item[] array, short from) {
+        if (from <= 0) {
+            return;
+        }
+        for (int i = from; i < array.Length; i++) {
+            if (i + 1 < array.Length - 1) {
+                array[i] = array[i + 1];
+            }
+        }
+    }
+
+    public static bool HasEquipped<T>(this Player player, EquipType equipType) where T : ModItem {
+        int check = -1;
+        switch (equipType) {
+            case EquipType.Head:
+                check = player.head;
+                break;
+            case EquipType.Body:
+                check = player.body;
+                break;
+            case EquipType.Legs:
+                check = player.legs;
+                break;
+            case EquipType.Face:
+                check = player.face;
+                break;
+            case EquipType.Front:
+                check = player.front;
+                break;
+            case EquipType.Back:
+                check = player.back;
+                break;
+            case EquipType.Wings:
+                check = player.wings;
+                break;
+            case EquipType.Neck:
+                check = player.neck;
+                break;
+        }
+        return check == EquipLoader.GetEquipSlot(Consolaria.Instance, typeof(T).Name, equipType);
+    }
+
+    public static void ReplaceWithLegendaryOcramVariant<T>(Item Item) where T : ModItem {
+        if (Item.rare == ItemRarityID.Red || !EternalHorror.CanEternalHorrorExistInAWorld) {
+            return;
+        }
+        int type = Item.type;
+        Helper.ChangeItemType(Item, ModContent.ItemType<T>());
+        //Helper.AfterItemSwap(type, Item.type);
+    }
+
+    public static void ReplaceWithLegendaryOcramTooltip<T>(List<TooltipLine> tooltips) {
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            int firstTooltipIndex = tooltips.FindIndex(x => x.Name == "Tooltip0");
+            List<TooltipLine> linesToHide = tooltips.FindAll(x => x.Name.Contains("Tooltip"));
+            foreach (TooltipLine lineToHide in linesToHide) {
+                lineToHide.Hide();
+            }
+            if (firstTooltipIndex == -1) {
+                return;
+            }
+            tooltips.Insert(firstTooltipIndex + 1, new TooltipLine(Consolaria.Instance, "Tooltip_Legendary", Language.GetTextValue($"Mods.Consolaria.Items.{typeof(T).Name}.Tooltip_Legendary")));
+        }
+    }
+
+    public static void ReplaceWithLegendaryOcramName<T>(List<TooltipLine> tooltips) {
+        if (EternalHorror.CanEternalHorrorExistInAWorld) {
+            int firstTooltipIndex = tooltips.FindIndex(x => x.Name == "ItemName");
+            //List<TooltipLine> linesToHide = tooltips.FindAll(x => x.Name.Contains("ItemName"));
+            //foreach (TooltipLine lineToHide in linesToHide) {
+            //    lineToHide.Hide();
+            //}
+            if (firstTooltipIndex == -1) {
+                return;
+            }
+            tooltips[firstTooltipIndex].Text = Language.GetTextValue($"Mods.Consolaria.Items.{typeof(T).Name}.DisplayName_Legendary");
+        }
+    }
+
+    public static Color GetDefaultAlpha(this Item item, Color lightColor) {
+        float num = (float)(255 - item.alpha) / 255f;
+        int r = (int)((float)(int)lightColor.R * num);
+        int g = (int)((float)(int)lightColor.G * num);
+        int b = (int)((float)(int)lightColor.B * num);
+        int num2 = lightColor.A - item.alpha;
+        if (num2 < 0)
+            num2 = 0;
+
+        if (num2 > 255)
+            num2 = 255;
+
+        return new Color(r, g, b, num2);
+    }
+
+    //public static void DrawPrettyStarSparkle(float opacity, SpriteEffects dir, Vector2 drawpos, Microsoft.Xna.Framework.Color drawColor, Microsoft.Xna.Framework.Color shineColor, float flareCounter, float fadeInStart, float fadeInEnd, float fadeOutStart, float fadeOutEnd, float rotation, Vector2 scale, Vector2 fatness) {
+    //    Texture2D value = TextureAssets.Extra[98].Value;
+    //    Microsoft.Xna.Framework.Color color = shineColor * opacity * 0.5f;
+    //    color.A = 0;
+    //    Vector2 origin = value.Size() / 2f;
+    //    Microsoft.Xna.Framework.Color color2 = drawColor * 0.5f;
+    //    float num = Utils.GetLerpValue(fadeInStart, fadeInEnd, flareCounter, clamped: true) * Utils.GetLerpValue(fadeOutEnd, fadeOutStart, flareCounter, clamped: true);
+    //    Vector2 vector = new Vector2(fatness.X * 0.5f, scale.X) * num;
+    //    Vector2 vector2 = new Vector2(fatness.Y * 0.5f, scale.Y) * num;
+    //    color *= num;
+    //    color2 *= num;
+    //    Main.EntitySpriteDraw(value, drawpos, null, color, (float)Math.PI / 2f + rotation, origin, vector, dir);
+    //    Main.EntitySpriteDraw(value, drawpos, null, color, 0f + rotation, origin, vector2, dir);
+    //    Main.EntitySpriteDraw(value, drawpos, null, color2, (float)Math.PI / 2f + rotation, origin, vector * 0.6f, dir);
+    //    Main.EntitySpriteDraw(value, drawpos, null, color2, 0f + rotation, origin, vector2 * 0.6f, dir);
+    //}
+
+    public static void ApplyTrailingMode2(this Projectile Projectile) {
+        for (int num24 = Projectile.oldPos.Length - 1; num24 > 0; num24--) {
+            Projectile.oldPos[num24] = Projectile.oldPos[num24 - 1];
+            Projectile.oldRot[num24] = Projectile.oldRot[num24 - 1];
+            Projectile.oldSpriteDirection[num24] = Projectile.oldSpriteDirection[num24 - 1];
+        }
+        Projectile.oldPos[0] = Projectile.position;
+        Projectile.oldRot[0] = Projectile.velocity.ToRotation();
+        Projectile.oldSpriteDirection[0] = Projectile.spriteDirection;
+    }
+
+    public static void ChangeItemType(Item item, int to) {
+        bool flag = item.favorited;
+        int prefixWeWant = item.prefix;
+        int num = item.stack;
+        item.SetDefaults(to);
+        item.Prefix(prefixWeWant);
+        item.favorited = flag;
+        item.stack = num;
+    }
+
+    public static void AfterItemSwap(int oldType, int newType) {
+        if (newType == 5324 || newType == 5329 || newType == 5330 || newType == 4346 || newType == 5391 || newType == 5358 || newType == 5361 || newType == 5360 || newType == 5359 || newType == 2611 || newType == 5526 || newType == 6168 || newType == 6169 || newType == 6193 || newType == 6194) {
+            SoundEngine.PlaySound(SoundID.Unlock);
+        }
+        else {
+            SoundEngine.PlaySound(SoundID.Grab);
+        }
+        Main.stackSplit = 30;
+        Main.mouseRightRelease = false;
+    }
+
+    public static Rectangle CenteredSquare(Vector2 position, int size) => new() { X = (int)position.X - size / 2, Y = (int)position.Y - size / 2, Width = size, Height = size };
+    public static Rectangle CenteredSquare(Vector2 position, int sizeX, int sizeY) => new() { X = (int)position.X - sizeX / 2, Y = (int)position.Y - sizeY / 2, Width = sizeX, Height = sizeY };
+    public static Rectangle CenteredSquare(Vector2 position, Vector2 size) => CenteredSquare(position, (int)size.X, (int)size.Y);
+    public static Rectangle Square(Vector2 position, int size) => new() { X = (int)position.X, Y = (int)position.Y, Width = size, Height = size };
+
+    public static void GetSoundAndAdjust(float soundSlot_Float, Action<ActiveSound> adjust) {
+        if (SoundEngine.TryGetActiveSound(SlotId.FromFloat(soundSlot_Float), out ActiveSound result) && result.IsPlaying) {
+            adjust(result);
+        }
+    }
+
+    public static Vector2 MovementOffset(this Player player) {
+        Vector2[] positions = [
+            new Vector2(0f, 0f),
+            new Vector2(0f, 0f),
+            new Vector2(0f, 0f),
+            new Vector2(0f, 0f),
+            new Vector2(0f, 0f),
+            new Vector2(0f, 0f),
+            new Vector2(0f, 0f),
+            new Vector2(0f, -2f),
+            new Vector2(0f, -2f),
+            new Vector2(0f, -2f),
+            new Vector2(0f, 0f),
+            new Vector2(0f, 0f),
+            new Vector2(0f, 0f),
+            new Vector2(0f, 0f),
+            new Vector2(0f, -2f),
+            new Vector2(0f, -2f),
+            new Vector2(0f, -2f),
+            new Vector2(0f, 0f),
+            new Vector2(0f, 0f),
+            new Vector2(0f, 0f),
+        ];
+
+        return new Vector2(positions[player.bodyFrame.Y / 56].X * player.direction, positions[player.bodyFrame.Y / 56].Y * player.gravDir);
+    }
+
+    public static bool IsEmpty(this Item item) => item == null || item.stack <= 0 || item.type <= ItemID.None || item.IsAir;
+
+    public static bool IsGrounded(this Player player) => player.velocity.Y == 0f || player.sliding || (player.autoJump && player.justJumped);
+
+    public static void BeginWorld(this SpriteBatch spriteBatch, bool shader = false, Matrix? overrideMatrix = null, BlendState state = null) {
+        var matrix = overrideMatrix ?? Main.Transform;
+        if (!shader) {
+            spriteBatch.Begin(SpriteSortMode.Deferred, state ?? BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, matrix);
+        }
+        else {
+            spriteBatch.Begin(SpriteSortMode.Immediate, state ?? BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.Default, Main.Rasterizer, null, matrix);
+        }
+    }
+
+    public static float YoYo(float value) {
+        if (value <= 0.5f) {
+            return value * 2f;
+        }
+        return 1f - (value - 0.5f) * 2f;
+    }
+
+    public static Vector2 AngleToVector(float angleRadians, float length) {
+        return new Vector2((float)Math.Cos((double)angleRadians) * length, (float)Math.Sin((double)angleRadians) * length);
+    }
+
+    public static bool IsServer() => Main.netMode == NetmodeID.Server;
+    public static bool IsClient() => Main.netMode == NetmodeID.MultiplayerClient;
+
+    public static void DrawPrettyStarSparkle(float opacity,
+                                             SpriteEffects dir,
+                                             Vector2 drawpos,
+                                             Microsoft.Xna.Framework.Color drawColor,
+                                             Microsoft.Xna.Framework.Color shineColor,
+                                             float flareCounter,
+                                             float fadeInStart,
+                                             float fadeInEnd,
+                                             float fadeOutStart,
+                                             float fadeOutEnd,
+                                             float rotation,
+                                             Vector2 scale,
+                                             Vector2 fatness) {
+        Texture2D value = TextureAssets.Extra[98].Value;
+        Microsoft.Xna.Framework.Color color = shineColor * opacity * 0.5f;
+        color.A = 0;
+        Vector2 origin = value.Size() / 2f;
+        Microsoft.Xna.Framework.Color color2 = drawColor * 0.5f;
+        float num = Utils.GetLerpValue(fadeInStart, fadeInEnd, flareCounter, clamped: true) * Utils.GetLerpValue(fadeOutEnd, fadeOutStart, flareCounter, clamped: true);
+        Vector2 vector = new Vector2(fatness.X * 0.5f, scale.X) * num;
+        Vector2 vector2 = new Vector2(fatness.Y * 0.5f, scale.Y) * num;
+        color *= num;
+        color2 *= num;
+        Main.EntitySpriteDraw(value, drawpos, null, color, (float)Math.PI / 2f + rotation, origin, vector, dir);
+        Main.EntitySpriteDraw(value, drawpos, null, color, 0f + rotation, origin, vector2, dir);
+        Main.EntitySpriteDraw(value, drawpos, null, color2, (float)Math.PI / 2f + rotation, origin, vector * 0.6f, dir);
+        Main.EntitySpriteDraw(value, drawpos, null, color2, 0f + rotation, origin, vector2 * 0.6f, dir);
+    }
+
+    public static void SpawnDebugDusts(Vector2 position) {
+        Dust.NewDustPerfect(position, DustID.Torch, Vector2.Zero).noGravity = true;
+    }
+
+    public static void SpawnDebugDusts(Vector2 position, int type) {
+        Dust.NewDustPerfect(position, type, Vector2.Zero).noGravity = true;
+    }
+
+    public static Asset<Texture2D> RequestTexture(string path) => ModContent.Request<Texture2D>(path);
+
     public static void NewMessage(object text, Color? color = null) {
         if (Main.netMode == NetmodeID.SinglePlayer) {
             Main.NewText(text, color);
@@ -114,9 +384,13 @@ public static class Helper {
         public DrawInfo WithScaleX(float scale) => this with { Scale = new Vector2(Scale.X * scale, Scale.Y) };
         public DrawInfo WithScaleY(float scale) => this with { Scale = new Vector2(Scale.X, Scale.Y * scale) };
 
+        public DrawInfo WithScaleOverride(Vector2 scale) => this with { Scale = scale };
+
         public DrawInfo WithColor(Color color) => this with { Color = Color.MultiplyRGB(color) };
         public DrawInfo WithColorModifier(float colorModifier) => this with { Color = Color * colorModifier };
         public DrawInfo WithColorRGBModifier(float colorModifier) => this with { Color = Color.ModifyRGB(colorModifier) };
+
+        public DrawInfo WithColorOverride(Color color) => this with { Color = color };
 
         public DrawInfo WithRotation(float rotation) => this with { Rotation = Rotation + rotation };
     }

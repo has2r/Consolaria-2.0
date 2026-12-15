@@ -1,11 +1,7 @@
 displayName = Consolaria
 author = RoA Gang (has2r, peege.on, Serork)
 
-<<<<<<< Updated upstream
-version = 2.2.3
-=======
 version = 2.3.2
->>>>>>> Stashed changes
 homepage = https://forums.terraria.org/index.php?threads/consolaria.62570/
 
 hideCode = false

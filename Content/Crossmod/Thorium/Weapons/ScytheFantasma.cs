@@ -1,7 +1,7 @@
 using Consolaria.Content.Crossmod.Thorium.Armor;
 using Consolaria.Content.NPCs.Bosses.EternalHorror;
 using Microsoft.Xna.Framework;
-
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -64,6 +64,20 @@ public sealed class ScytheFantasma : ThoriumItem_ScytheBase {
             float scale = Projectile.scale;
             Projectile.scale = scale * 2f;
 
+            if (hasTrail) {
+                Texture2D value = ModContent.Request<Texture2D>(Texture + "_Trail").Value;
+                Vector2 vector = new Vector2((float)value.Width * 0.5f, (float)base.Projectile.height * 0.5f);
+                int num = ProjectileID.Sets.TrailCacheLength[base.Projectile.type];
+                for (int i = 0; i < base.Projectile.oldPos.Length; i++) {
+                    float num2 = 0.2f / (float)num * (float)(num - i);
+                    _ = base.Projectile.oldPos[i] - Main.screenPosition + vector + new Vector2(0f, base.Projectile.gfxOffY);
+                    SpriteEffects effects = ((base.Projectile.spriteDirection < 0) ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
+                    if (base.Projectile.oldRot[i] != 0f) {
+                        Main.EntitySpriteDraw(value, base.Projectile.Center - Main.screenPosition, null, Projectile.GetAlpha(lightColor) * num2 * 0.4f * base.Projectile.Opacity, base.Projectile.oldRot[i], vector, Projectile.scale, effects);
+                    }
+
+                }
+            }
             Projectile.QuickDraw(Projectile.GetAlpha(lightColor) * Projectile.Opacity);
 
             Projectile.scale = scale;

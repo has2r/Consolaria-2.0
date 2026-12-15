@@ -546,85 +546,68 @@ public static class ThoriumUtils {
             return false;
         }
         //_ = ThoriumMod.mod;
-<<<<<<< Updated upstream
-        Player val = Main.player[projectile.owner];
-        ThoriumPlayer thoriumPlayer = val.GetThoriumPlayer();
-        ThoriumPlayer thoriumPlayer2 = target.GetThoriumPlayer();
-=======
         Player player = Main.player[projectile.owner];
         ThoriumPlayer thoriumPlayer = player.GetThoriumPlayer();
         ThoriumPlayer thoriumTarget = target.GetThoriumPlayer();
->>>>>>> Stashed changes
         int heals = healAmount;
         int selfHeals = 0;
-        bool flag = val == target;
-        customHealing?.Invoke(val, target, ref heals, ref selfHeals);
+        bool self = player == target;
+        customHealing?.Invoke(player, target, ref heals, ref selfHeals);
         if (bonusHealing) {
             heals += thoriumPlayer.healBonus;
         }
         if (onHealEffects) {
-<<<<<<< Updated upstream
-            if (thoriumPlayer.accForgottenCrossNecklace) {
-                target.AddBuff(ModContent.BuffType<ForgottenCrossNecklaceBuff>(), 60 * ForgottenCrossNecklace.DurationSeconds, false, false);
-=======
             if (thoriumPlayer.accTheLostCross) {
                 target.AddBuff(ModContent.BuffType<TheLostCrossBuff>(), 60 * TheLostCross.DurationSeconds, quiet: false);
->>>>>>> Stashed changes
             }
             if (thoriumPlayer.setBlooming) {
-                target.AddBuff(ModContent.BuffType<BloomingSetBuff>(), 600, false, false);
+                target.AddBuff(ModContent.BuffType<BloomingSetBuff>(), 600, quiet: false);
             }
             if (thoriumPlayer.setLifeBinder) {
-                target.AddBuff(ModContent.BuffType<LifeBinderSetBuff>(), 600, false, false);
+                target.AddBuff(ModContent.BuffType<LifeBinderSetBuff>(), 600, quiet: false);
             }
             if (thoriumPlayer.accVerdantOrnament) {
-                target.AddBuff(ModContent.BuffType<VerdantOrnamentBuff>(), 300, false, false);
+                target.AddBuff(ModContent.BuffType<VerdantOrnamentBuff>(), 300, quiet: false);
             }
             if (thoriumPlayer.buffDreamWeaversHoodDream) {
-                target.AddBuff(ModContent.BuffType<DreamWeaversHoodDreamAllyBuff>(), 60, false, false);
+                target.AddBuff(ModContent.BuffType<DreamWeaversHoodDreamAllyBuff>(), 60, quiet: false);
             }
-            if (!flag && thoriumPlayer.honeyHeart && target.statLife <= val.statLife) {
+            if (!self && thoriumPlayer.honeyHeart && target.statLife <= player.statLife) {
                 target.AddPVPBuff(48, 300);
             }
-            ref int setCoralShieldCounter = ref thoriumPlayer.setCoralShieldCounter;
-            if (!flag && target != val && thoriumPlayer.setCoral && setCoralShieldCounter > 0) {
-                thoriumPlayer.HandleCoralSetTransfer(thoriumPlayer2, setCoralShieldCounter, request: true);
-                setCoralShieldCounter = 0;
+            ref int coralShieldCounter = ref thoriumPlayer.setCoralShieldCounter;
+            if (!self && target != player && thoriumPlayer.setCoral && coralShieldCounter > 0) {
+                thoriumPlayer.HandleCoralSetTransfer(thoriumTarget, coralShieldCounter, request: true);
+                coralShieldCounter = 0;
             }
-            if (!flag && thoriumPlayer.accPrydwen) {
+            if (!self && thoriumPlayer.accPrydwen) {
                 selfHeals += Prydwen.Heal;
             }
-            if (!flag && thoriumPlayer.innerFlame.Active && thoriumPlayer.LowestPlayer != ((Entity)val).whoAmI) {
-                Projectile.NewProjectile(val.GetSource_Accessory(thoriumPlayer.innerFlame.Item, (string)null), ((Entity)val).Center.X, ((Entity)val).Center.Y - 50f, 0f, 0f, ModContent.ProjectileType<InnerFlamePro>(), 0, 0f, ((Entity)val).whoAmI, 0f, 0f, 0f);
+            if (!self && thoriumPlayer.innerFlame.Active && thoriumPlayer.LowestPlayer != player.whoAmI) {
+                Projectile.NewProjectile(player.GetSource_Accessory(thoriumPlayer.innerFlame.Item), player.Center.X, player.Center.Y - 50f, 0f, 0f, ModContent.ProjectileType<InnerFlamePro>(), 0, 0f, player.whoAmI);
             }
-            if (!flag && thoriumPlayer.accAloeLeaf) {
-                thoriumPlayer2.SetLifeRecoveryEffect(LifeRecoveryEffectType.AloeLeaf, (short)(60 * AloeLeaf.DurationSeconds), request: true);
+            if (!self && thoriumPlayer.accAloeLeaf) {
+                thoriumTarget.SetLifeRecoveryEffect(LifeRecoveryEffectType.AloeLeaf, (short)(60 * AloeLeaf.DurationSeconds), request: true);
             }
-            if (!flag && thoriumPlayer.accMedicalBag && !thoriumPlayer2.OutOfCombat) {
-                thoriumPlayer2.SetLifeRecoveryEffect(LifeRecoveryEffectType.MedicalBag, (short)(60 * MedicalBag.DurationSeconds), request: true);
+            if (!self && thoriumPlayer.accMedicalBag && !thoriumTarget.OutOfCombat) {
+                thoriumTarget.SetLifeRecoveryEffect(LifeRecoveryEffectType.MedicalBag, (short)(60 * MedicalBag.DurationSeconds), request: true);
             }
-            if (!flag && thoriumPlayer.accEqualizer) {
-                thoriumPlayer2.SetLifeRecoveryEffect(LifeRecoveryEffectType.EqualizerBase, 600, request: true);
-                ((val.statLife > target.statLife) ? thoriumPlayer2 : thoriumPlayer).SetLifeRecoveryEffect(LifeRecoveryEffectType.Equalizer, 300, request: true);
+            if (!self && thoriumPlayer.accEqualizer) {
+                thoriumTarget.SetLifeRecoveryEffect(LifeRecoveryEffectType.EqualizerBase, 600, request: true);
+                ((player.statLife > target.statLife) ? thoriumTarget : thoriumPlayer).SetLifeRecoveryEffect(LifeRecoveryEffectType.Equalizer, 300, request: true);
             }
         }
         if (heals > 0) {
-<<<<<<< Updated upstream
-            target.HealLife(heals, val, healOverMax: true, statistics);
-            thoriumPlayer2.mostRecentHeal = heals;
-            thoriumPlayer2.mostRecentHealer = ((Entity)val).whoAmI;
-=======
             target.HealLife(heals, player, healOverMax: true, statistics);
             thoriumTarget.mostRecentHeal += heals;
             thoriumTarget.mostRecentHealer = player.whoAmI;
->>>>>>> Stashed changes
             if (!ignoreSetTarget) {
-                thoriumPlayer.healedTarget = ((Entity)target).whoAmI;
+                thoriumPlayer.healedTarget = target.whoAmI;
             }
-            val.ApplyInteractionNearbyNPCs();
+            player.ApplyInteractionNearbyNPCs();
         }
         if (selfHeals > 0) {
-            val.HealLife(selfHeals);
+            player.HealLife(selfHeals);
         }
         if (projectile.penetrate > 0) {
             projectile.penetrate--;
@@ -637,11 +620,11 @@ public static class ThoriumUtils {
     }
 
     public static bool CanBeHealed(this Projectile projectile, Player healer, Player target, float radius = 0f, Func<Player, bool> canHealPlayer = null, int specificPlayer = -1, bool ignoreHealer = true) {
-        bool flag = specificPlayer > -1 && specificPlayer < 255;
-        if (!((Entity)target).active || target.dead || target.statLife >= target.statLifeMax2 || (!flag && ignoreHealer && ((Entity)healer).whoAmI == ((Entity)target).whoAmI) || (flag && specificPlayer != ((Entity)target).whoAmI) || (canHealPlayer != null && !canHealPlayer(target)) || (healer.team != target.team && healer.team != 0)) {
+        bool isSpecificPlayer = specificPlayer > -1 && specificPlayer < 255;
+        if (!target.active || target.dead || target.statLife >= target.statLifeMax2 || (!isSpecificPlayer && ignoreHealer && healer.whoAmI == target.whoAmI) || (isSpecificPlayer && specificPlayer != target.whoAmI) || (canHealPlayer != null && !canHealPlayer(target)) || (healer.team != target.team && healer.team != 0)) {
             return false;
         }
-        if (radius != 0f && ((Entity)target).DistanceSQ(((Entity)projectile).Center) > radius * radius) {
+        if (radius != 0f && projectile != null && target.DistanceSQ(projectile.Center) > radius * radius) {
             return false;
         }
         return true;
@@ -651,17 +634,18 @@ public static class ThoriumUtils {
         if (projectile.owner != Main.myPlayer) {
             return;
         }
-        Player val = Main.player[projectile.owner];
+        //_ = ThoriumMod.mod;
+        Player healer = Main.player[projectile.owner];
         if (specificPlayer > -1 && specificPlayer < 255) {
             Player target = Main.player[specificPlayer];
-            if (projectile.CanBeHealed(val, target, radius, canHealPlayer, specificPlayer, ignoreHealer)) {
+            if (projectile.CanBeHealed(healer, target, radius, canHealPlayer, specificPlayer, ignoreHealer)) {
                 projectile.ThoriumHealTarget(target, healAmount, onHealEffects, bonusHealing, ignoreSetTarget, statistics, customHealing);
             }
         }
         else {
             for (int i = 0; i < 255; i++) {
                 Player target = Main.player[i];
-                if (projectile.CanBeHealed(val, target, radius, canHealPlayer, specificPlayer, ignoreHealer) && projectile.ThoriumHealTarget(target, healAmount, onHealEffects, bonusHealing, ignoreSetTarget, statistics, customHealing)) {
+                if (projectile.CanBeHealed(healer, target, radius, canHealPlayer, specificPlayer, ignoreHealer) && projectile.ThoriumHealTarget(target, healAmount, onHealEffects, bonusHealing, ignoreSetTarget, statistics, customHealing)) {
                     break;
                 }
             }
@@ -669,20 +653,20 @@ public static class ThoriumUtils {
         if (projectile.penetrate == 0) {
             return;
         }
-        ThoriumPlayer thoriumPlayer = val.GetThoriumPlayer();
-        int num = ModContent.NPCType<HealingDummy>();
-        for (int j = 0; j < Main.maxNPCs; j++) {
-            NPC val2 = Main.npc[j];
-            if (((Entity)val2).active && val2.type == num && !(((Entity)val2).DistanceSQ(((Entity)projectile).Center) > radius * radius)) {
-                int num2 = healAmount;
+        ThoriumPlayer thoriumPlayer = healer.GetThoriumPlayer();
+        int dummyType = ModContent.NPCType<HealingDummy>();
+        for (int u = 0; u < Main.maxNPCs; u++) {
+            NPC dummy = Main.npc[u];
+            if (dummy.active && dummy.type == dummyType && !(dummy.DistanceSQ(projectile.Center) > radius * radius)) {
+                int heals = healAmount;
                 if (bonusHealing) {
-                    num2 += thoriumPlayer.healBonus;
+                    heals += thoriumPlayer.healBonus;
                 }
-                thoriumPlayer.AddHPS(num2);
-                val2.life += num2;
-                val2.HealEffect(num2, true);
-                if (val2.localAI[0] <= 0f) {
-                    val2.localAI[0] = 300f;
+                thoriumPlayer.AddHPS(heals);
+                dummy.life += heals;
+                dummy.HealEffect(heals);
+                if (dummy.localAI[0] <= 0f) {
+                    dummy.localAI[0] = 300f;
                 }
                 if (projectile.penetrate > 0) {
                     projectile.penetrate--;

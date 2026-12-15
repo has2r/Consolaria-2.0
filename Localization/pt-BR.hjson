@@ -1881,7 +1881,7 @@ Mods: {
 
 			EyeOfTheEnd: {
 				// Bestiary: Mods.Consolaria.NPCs.EyeOfTheEnd.Bestiary
-				// DisplayName: Eye Of The End
+				// DisplayName: Eye of the End
 			}
 		}
 
@@ -2150,8 +2150,8 @@ Mods: {
 			}
 
 			AltOcram: {
-				Author: por Jteoh
-				DisplayName: Doações Ingratas (Otherworldly Peruno o Ingrato)
+				Author: por Delicious Saturn
+				// DisplayName: Otherworldly Ocram
 			}
 
 			AltTurkor: {

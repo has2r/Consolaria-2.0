@@ -5,3 +5,4 @@
 - Fixed the Eerie Ocram theme not playing correctly in the beginning of the Emperor of Darkness fight
 - Emperor of Darkness clone now appears slightly darker
 - Emperor of Darkness gores now appear slightly brighter
+- Updated Spanish localization

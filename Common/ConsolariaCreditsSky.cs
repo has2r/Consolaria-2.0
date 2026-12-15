@@ -918,8 +918,6 @@ sealed class ConsolariaCreditsSky : CustomSky, ILoadable {
     }
 
     public override void Update(GameTime gameTime) {
-        DownedBossSystem.downedEternalHorror = false;
-
         Star.starfallBoost = 5f;
 
         if (Main.gamePaused || !Main.hasFocus)

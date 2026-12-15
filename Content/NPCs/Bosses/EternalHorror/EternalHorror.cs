@@ -2,6 +2,7 @@
 using Consolaria.Common.ModSystems;
 using Consolaria.Content.NPCs.Bosses.Ocram;
 using Microsoft.Xna.Framework;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -134,7 +135,78 @@ sealed partial class EternalHorror : ModNPC {
 
         On_NPC.IsDamageDodgeable += On_NPC_IsDamageDodgeable;
         On_Projectile.IsDamageDodgable += On_Projectile_IsDamageDodgable;
+
+        On_UIBestiaryTest.FilterEntries += On_UIBestiaryTest_FilterEntries;
+        On_BestiaryDatabase.GetBestiaryEntriesByMod += On_BestiaryDatabase_GetBestiaryEntriesByMod;
     }
+
+    private void On_UIBestiaryTest_FilterEntries(On_UIBestiaryTest.orig_FilterEntries orig, UIBestiaryTest self) {
+        orig(self);
+
+        var field = typeof(UIBestiaryTest).GetField("_workingSetEntries", BindingFlags.NonPublic | BindingFlags.Instance);
+
+        Func<BestiaryEntry, bool> flag = (e) => true;
+
+        if (!EternalHorror.CanEternalHorrorExistInAWorld) {
+            flag = (e) => !e.Info.Contains(EternalHorror.FlavorTextElement) && !e.Info.Contains(EternalServant.FlavorTextElement);
+        }
+        else {
+            flag = (e) => !e.Info.Contains(Ocram.Ocram.FlavorTextElement) && !e.Info.Contains(Ocram.ServantofOcram.FlavorTextElement);
+        }
+
+        (field.GetValue(self) as List<BestiaryEntry>).RemoveAll(e => !flag(e));
+    }
+
+    private void On_UIBestiaryTest_ctor(On_UIBestiaryTest.orig_ctor orig, UIBestiaryTest self, BestiaryDatabase database) {
+        orig(self, database);
+    }
+
+    private List<BestiaryEntry> On_BestiaryDatabase_GetBestiaryEntriesByMod(On_BestiaryDatabase.orig_GetBestiaryEntriesByMod orig, BestiaryDatabase self, Mod mod) {
+        if (mod == Consolaria.Instance) {
+            //var field = typeof(BestiaryDatabase).GetField("_byMod", BindingFlags.NonPublic | BindingFlags.Instance);
+
+            //(field.GetValue(self) as Dictionary<Mod, List<BestiaryEntry>>).TryGetValue(mod, out var value);
+
+            var result = orig(self, mod);
+
+            Func<BestiaryEntry, bool> flag = (e) => true;
+
+            if (!EternalHorror.CanEternalHorrorExistInAWorld) {
+                flag = (e) => !e.Info.Contains(EternalHorror.FlavorTextElement) && !e.Info.Contains(EternalServant.FlavorTextElement);
+            }
+            else {
+                flag = (e) => !e.Info.Contains(Ocram.Ocram.FlavorTextElement) && !e.Info.Contains(Ocram.ServantofOcram.FlavorTextElement);
+            }
+
+            return [.. result.Where(e => flag(e))];
+        }
+
+        return orig(self, mod);
+    }
+
+    //private float On_BestiaryDatabase_GetCompletedPercentByMod(On_BestiaryDatabase.orig_GetCompletedPercentByMod orig, BestiaryDatabase self, Mod mod) {
+    //    if (mod == Consolaria.Instance) {
+    //        var field = typeof(BestiaryDatabase).GetField("\r\n", BindingFlags.NonPublic | BindingFlags.Instance);
+
+    //        if ((field.GetValue(self) as Dictionary<Mod, List<BestiaryEntry>>).TryGetValue(mod, out var value)) {
+    //            Func<BestiaryEntry, bool> flag = (e) => true;
+
+    //            if (!EternalHorror.CanEternalHorrorExistInAWorld) {
+    //                flag = (e) => !e.Info.Contains(EternalHorror.FlavorTextElement) && !e.Info.Contains(EternalServant.FlavorTextElement);
+    //            }
+    //            else {
+    //                flag = (e) => !e.Info.Contains(Ocram.Ocram.FlavorTextElement) && !e.Info.Contains(Ocram.ServantofOcram.FlavorTextElement);
+    //            }
+
+    //            flag = (e) => false;
+
+    //            return (float)value.Count((BestiaryEntry e) => flag(e) && e.UIInfoProvider.GetEntryUICollectionInfo().UnlockState > BestiaryEntryUnlockState.NotKnownAtAll_0) / (float)value.Count;
+    //        }
+    //    }
+
+    //    float result = orig(self, mod);
+    //    return result;
+    //}
 
     private bool On_Projectile_IsDamageDodgable(On_Projectile.orig_IsDamageDodgable orig, Projectile self) {
         bool result = orig(self);
@@ -290,15 +362,15 @@ sealed partial class EternalHorror : ModNPC {
         }
         NPC.SetEventFlagCleared(ref DownedBossSystem.downedEternalHorror, -1);
 
-        if (Main.netMode != 1) {
-            NPC npcToRegister = NPC;
-            Main.BestiaryTracker.Kills.RegisterKill(npcToRegister);
+        //if (Main.netMode != 1) {
+        //    NPC npcToRegister = NPC;
+        //    Main.BestiaryTracker.Kills.RegisterKill(npcToRegister);
 
-            int npc = NPC.NewNPC(NPC.GetSource_FromThis(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<Ocram.Ocram>());
-            npcToRegister = Main.npc[npc];
-            Main.BestiaryTracker.Kills.RegisterKill(npcToRegister);
-            npcToRegister.KillNPC();
-        }
+        //    int npc = NPC.NewNPC(NPC.GetSource_FromThis(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<Ocram.Ocram>());
+        //    npcToRegister = Main.npc[npc];
+        //    Main.BestiaryTracker.Kills.RegisterKill(npcToRegister);
+        //    npcToRegister.KillNPC();
+        //}
 
         //if (!credits) {
         //    LanternNight.NextNightIsLanternNight = true;

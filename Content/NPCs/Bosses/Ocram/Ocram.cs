@@ -36,6 +36,8 @@ namespace Consolaria.Content.NPCs.Bosses.Ocram {
             get; private set;
         }
 
+        public static FlavorTextBestiaryInfoElement FlavorTextElement { get; private set; }
+
         private int t = 0;
         private int rage;
         private float h = 0.2f;
@@ -153,9 +155,11 @@ namespace Consolaria.Content.NPCs.Bosses.Ocram {
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry) {
+            FlavorTextElement = new FlavorTextBestiaryInfoElement(BestiaryText.ToString());
+
             bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement> {
                 BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.NightTime,
-                new FlavorTextBestiaryInfoElement(BestiaryText.ToString())
+                FlavorTextElement
             });
         }
 
@@ -1132,15 +1136,15 @@ namespace Consolaria.Content.NPCs.Bosses.Ocram {
                     Item.NewItem(NPC.GetSource_Loot(), NPC.Center, ModContent.ItemType<Items.Weapons.Throwing.HolyHandgrenade2>(), Main.rand.Next(5, 11), false, 0, false, false);
             }
 
-            if (Main.netMode != 1) {
-                NPC npcToRegister = NPC;
-                Main.BestiaryTracker.Kills.RegisterKill(npcToRegister);
+            //if (Main.netMode != 1) {
+            //    NPC npcToRegister = NPC;
+            //    Main.BestiaryTracker.Kills.RegisterKill(npcToRegister);
 
-                int npc = NPC.NewNPC(NPC.GetSource_FromThis(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<EternalHorror.EternalHorror>());
-                npcToRegister = Main.npc[npc];
-                Main.BestiaryTracker.Kills.RegisterKill(npcToRegister);
-                npcToRegister.KillNPC();
-            }
+            //    int npc = NPC.NewNPC(NPC.GetSource_FromThis(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<EternalHorror.EternalHorror>());
+            //    npcToRegister = Main.npc[npc];
+            //    Main.BestiaryTracker.Kills.RegisterKill(npcToRegister);
+            //    npcToRegister.KillNPC();
+            //}
         }
 
         public override void BossLoot(ref string name, ref int potionType)

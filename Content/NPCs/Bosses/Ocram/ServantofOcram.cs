@@ -16,6 +16,8 @@ namespace Consolaria.Content.NPCs.Bosses.Ocram {
             get; private set;
         }
 
+        public static FlavorTextBestiaryInfoElement FlavorTextElement { get; private set; }
+
         public override void SetStaticDefaults() {
             Main.npcFrameCount[NPC.type] = 2;
 
@@ -79,9 +81,11 @@ namespace Consolaria.Content.NPCs.Bosses.Ocram {
             int associatedNPCType = ModContent.NPCType<Ocram>();
             bestiaryEntry.UIInfoProvider = new CommonEnemyUICollectionInfoProvider(ContentSamples.NpcBestiaryCreditIdsByNpcNetIds[associatedNPCType], quickUnlock: true);
 
+            FlavorTextElement = new FlavorTextBestiaryInfoElement(BestiaryText.ToString());
+
             bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement> {
                 BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.NightTime,
-                new FlavorTextBestiaryInfoElement(BestiaryText.ToString())
+                FlavorTextElement
             });
         }
 

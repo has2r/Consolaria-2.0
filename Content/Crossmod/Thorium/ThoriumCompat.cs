@@ -2,7 +2,7 @@
 using Consolaria.Content.Crossmod.Thorium.Buffs;
 using Consolaria.Content.Crossmod.Thorium.Dusts;
 using Consolaria.Content.Crossmod.Thorium.Projectiles;
-using Consolaria.Content.NPCs.Bosses.EternalHorror;
+
 using Microsoft.Xna.Framework;
 
 using System;
@@ -18,6 +18,7 @@ using Terraria.ModLoader;
 using ThoriumMod;
 using ThoriumMod.Buffs.Healer;
 using ThoriumMod.Items;
+using ThoriumMod.Items.BossLich;
 using ThoriumMod.Items.HealerItems;
 using ThoriumMod.NPCs;
 using ThoriumMod.Projectiles;
@@ -90,13 +91,13 @@ public sealed class ThoriumNPC_Consolaria : GlobalNPC {
 [ExtendsFromMod(ThoriumCompat.THORIUMMODNAME)]
 [JITWhenModsEnabled(ThoriumCompat.THORIUMMODNAME)]
 public sealed class ThoriumPlayer_Consolaria : ModPlayer {
-    private static ushort SIRENSPAWNSEACREATURECOOLDOWN => Helper.SecondsToFrames(EternalHorror.CanEternalHorrorExistInAWorld ? 2 : 5);
-    private static ushort SERAPHIMEFFECTTIME => Helper.SecondsToFrames(EternalHorror.CanEternalHorrorExistInAWorld ? 12 : 4);
-    private static ushort SERAPHIMEFFECTCOOLDOWN => Helper.SecondsToFrames(EternalHorror.CanEternalHorrorExistInAWorld ? 10 : 30);
-    private static float SERAPHIMMOVESPEEDBOOSTMODIFIER => EternalHorror.CanEternalHorrorExistInAWorld ? 4f : 2f;
+    private static ushort SIRENSPAWNSEACREATURECOOLDOWN => Helper.SecondsToFrames(5);
+    private static ushort SERAPHIMEFFECTTIME => Helper.SecondsToFrames(4);
+    private static ushort SERAPHIMEFFECTCOOLDOWN => Helper.SecondsToFrames(30);
+    private static float SERAPHIMMOVESPEEDBOOSTMODIFIER => 2f;
 
     private static ushort VIPEREFFECTDISTANCE => (ushort)(Helper.TILESIZE * 20);
-    public static float VIPEREFFECTDAMAGEINCREASE => EternalHorror.CanEternalHorrorExistInAWorld ? 4.5f : 1.5f;
+    public static float VIPEREFFECTDAMAGEINCREASE => 1.5f;
 
     public static Color SERAPHIMGLOWCOLOR => Color.Gold with { A = 100 };
 
@@ -164,11 +165,11 @@ public sealed class ThoriumPlayer_Consolaria : ModPlayer {
             return;
         }
 
-        if (Main.rand.NextBool(EternalHorror.CanEternalHorrorExistInAWorld ? 3 : 10)) {
-            target.AddBuff(BuffID.Venom, Helper.SecondsToFrames(Main.rand.Next(2, 5)) * (EternalHorror.CanEternalHorrorExistInAWorld ? 2 : 1));
+        if (Main.rand.NextBool(10)) {
+            target.AddBuff(BuffID.Venom, Helper.SecondsToFrames(Main.rand.Next(2, 5)));
         }
-        if (Main.rand.NextBool(EternalHorror.CanEternalHorrorExistInAWorld ? 3 : 10)) {
-            target.AddBuff(BuffID.Poisoned, Helper.SecondsToFrames(Main.rand.Next(2, 5)) * (EternalHorror.CanEternalHorrorExistInAWorld ? 2 : 1));
+        if (Main.rand.NextBool(10)) {
+            target.AddBuff(BuffID.Poisoned, Helper.SecondsToFrames(Main.rand.Next(2, 5)));
         }
     }
 
@@ -202,11 +203,11 @@ public sealed class ThoriumPlayer_Consolaria : ModPlayer {
             return;
         }
 
-        if (Main.rand.NextBool(EternalHorror.CanEternalHorrorExistInAWorld ? 3 : 10)) {
-            target.AddBuff(BuffID.Venom, Helper.SecondsToFrames(Main.rand.Next(2, 5)) * (EternalHorror.CanEternalHorrorExistInAWorld ? 2 : 1));
+        if (Main.rand.NextBool(10)) {
+            target.AddBuff(BuffID.Venom, Helper.SecondsToFrames(Main.rand.Next(2, 5)));
         }
-        if (Main.rand.NextBool(EternalHorror.CanEternalHorrorExistInAWorld ? 3 : 10)) {
-            target.AddBuff(BuffID.Poisoned, Helper.SecondsToFrames(Main.rand.Next(2, 5)) * (EternalHorror.CanEternalHorrorExistInAWorld ? 2 : 1));
+        if (Main.rand.NextBool(10)) {
+            target.AddBuff(BuffID.Poisoned, Helper.SecondsToFrames(Main.rand.Next(2, 5)));
         }
     }
 
@@ -446,17 +447,57 @@ public abstract class ThoriumProjectile_BardBase : BardProjectile {
 [ExtendsFromMod(ThoriumCompat.THORIUMMODNAME)]
 [JITWhenModsEnabled(ThoriumCompat.THORIUMMODNAME)]
 public abstract class ThoriumProjectile_ScytheBase : ScythePro {
+    protected int dustType_New, dustCount_New;
+
     public override bool IsLoadingEnabled(Mod mod) => ThoriumCompat.IsThoriumEnabled;
 
     public sealed override void SafeSetDefaults() {
-        SetScytheValues(ref dustCount, ref dustType, ref dustOffset);
+        SetScytheValues(ref dustCount_New, ref dustType_New, ref dustOffset);
 
         SetScytheDefaults();
+
+        dustType = -1;
     }
+
+    public sealed override void SafeAI() {
+        if (dustType_New > -1) {
+            SpawnDust();
+        }
+    }
+
+    private void SpawnDust() {
+        int num = 20;
+        float num2 = base.Projectile.Size.X * 0.9f;
+        float num3 = 10f;
+        for (int i = 0; i < dustCount_New; i++) {
+            Vector2 vector = Main.rand.NextVector2Unit();
+            float fromValue = (float)i / (float)(num - 1);
+            fromValue = Utils.Remap(fromValue, 0f, 1f, 0.6f, 1f);
+            float num4 = fromValue * num2;
+            Vector2 vector2 = vector * num4;
+            Vector2 position = base.Projectile.Center + vector2;
+            Vector2 vector3 = vector.RotatedBy(MathF.PI / 2f + 0.3f * (float)base.Projectile.direction) * base.Projectile.direction;
+            float num5 = num3 * Main.rand.NextFloat(0.7f, 1.1f) * fromValue;
+            Vector2 value = vector3 * num5;
+            if (dustType2 != -1 && Main.rand.NextBool()) {
+                Dust dust = Dust.NewDustPerfect(position, dustType2, value, dustAlpha2, new Color(255, 255, 255), dustScale2);
+                dust.noGravity = dustNoGravity2;
+                dust.noLightEmittence = dustNoLight2;
+            }
+
+            Dust dust2 = Dust.NewDustPerfect(position, dustType_New, value, dustAlpha, new Color(255, 255, 255), dustScale);
+            dust2.noGravity = dustNoGravity;
+            dust2.noLightEmittence = dustNoLight;
+
+            ModifyDust(dust2, position, i);
+        }
+    }
+
+    protected virtual void ModifyDust(Dust dust, Vector2 position, int scytheIndex) { }
 
     public virtual void SetScytheDefaults() { }
 
-    public virtual void SetScytheValues(ref int dustCount, ref int dustType, ref Vector2 dustOffset) { }
+    public virtual void SetScytheValues(ref int dustType_New, ref int dustType, ref Vector2 dustOffset) { }
 }
 
 [ExtendsFromMod(ThoriumCompat.THORIUMMODNAME)]
@@ -504,6 +545,7 @@ public static class ThoriumUtils {
         if (projectile.owner != Main.myPlayer) {
             return false;
         }
+        //_ = ThoriumMod.mod;
         Player player = Main.player[projectile.owner];
         ThoriumPlayer thoriumPlayer = player.GetThoriumPlayer();
         ThoriumPlayer thoriumTarget = target.GetThoriumPlayer();
@@ -515,8 +557,8 @@ public static class ThoriumUtils {
             heals += thoriumPlayer.healBonus;
         }
         if (onHealEffects) {
-            if (thoriumPlayer.accForgottenCrossNecklace) {
-                target.AddBuff(ModContent.BuffType<ForgottenCrossNecklaceBuff>(), 60 * ForgottenCrossNecklace.DurationSeconds, quiet: false);
+            if (thoriumPlayer.accTheLostCross) {
+                target.AddBuff(ModContent.BuffType<TheLostCrossBuff>(), 60 * TheLostCross.DurationSeconds, quiet: false);
             }
             if (thoriumPlayer.setBlooming) {
                 target.AddBuff(ModContent.BuffType<BloomingSetBuff>(), 600, quiet: false);
@@ -557,7 +599,7 @@ public static class ThoriumUtils {
         }
         if (heals > 0) {
             target.HealLife(heals, player, healOverMax: true, statistics);
-            thoriumTarget.mostRecentHeal = heals;
+            thoriumTarget.mostRecentHeal += heals;
             thoriumTarget.mostRecentHealer = player.whoAmI;
             if (!ignoreSetTarget) {
                 thoriumPlayer.healedTarget = target.whoAmI;
@@ -588,11 +630,11 @@ public static class ThoriumUtils {
         return true;
     }
 
-    internal static void ThoriumHeal(this Projectile projectile, int healAmount, float radius = 30f, bool onHealEffects = true, bool bonusHealing = true, CustomHealing customHealing = null, Func<Player, bool> canHealPlayer = null, int specificPlayer = -1, bool ignoreHealer = true, bool ignoreSetTarget = false, bool statistics = true) {
-        //IL_00e6: Unknown result type (might be due to invalid IL or missing references)
+    public static void ThoriumHeal(this Projectile projectile, int healAmount, float radius = 30f, bool onHealEffects = true, bool bonusHealing = true, CustomHealing customHealing = null, Func<Player, bool> canHealPlayer = null, int specificPlayer = -1, bool ignoreHealer = true, bool ignoreSetTarget = false, bool statistics = true) {
         if (projectile.owner != Main.myPlayer) {
             return;
         }
+        //_ = ThoriumMod.mod;
         Player healer = Main.player[projectile.owner];
         if (specificPlayer > -1 && specificPlayer < 255) {
             Player target = Main.player[specificPlayer];
@@ -638,79 +680,41 @@ public static class ThoriumUtils {
     }
 
     public static bool CanHitLine(this Entity start, Entity end) {
-        //IL_0001: Unknown result type (might be due to invalid IL or missing references)
-        //IL_0006: Unknown result type (might be due to invalid IL or missing references)
-        //IL_000c: Unknown result type (might be due to invalid IL or missing references)
-        //IL_0011: Unknown result type (might be due to invalid IL or missing references)
-        return CanHitLine(start.Center.ToTileCoordinates(), end.Center.ToTileCoordinates());
+        return CanHitLine(Utils.ToTileCoordinates(start.Center), Utils.ToTileCoordinates(end.Center));
     }
 
-    /// <summary>
-    /// Checks if there is line of sight (no solid tiles) between the start and end vector coordinates.
-    /// Made because vanilla Collision.CanHit seems unreliable.
-    /// </summary>
-    /// <param name="start">The starting vector.</param>
-    /// <param name="end">The end vector.</param>
     public static bool CanHitLine(Vector2 start, Vector2 end) {
-        //IL_0000: Unknown result type (might be due to invalid IL or missing references)
-        //IL_0001: Unknown result type (might be due to invalid IL or missing references)
-        //IL_0006: Unknown result type (might be due to invalid IL or missing references)
-        //IL_0007: Unknown result type (might be due to invalid IL or missing references)
-        return CanHitLine(start.ToTileCoordinates(), end.ToTileCoordinates());
+        return CanHitLine(Utils.ToTileCoordinates(start), Utils.ToTileCoordinates(end));
     }
 
-    /// <summary>
-    /// Checks if there is line of sight (no solid tiles) between the start and end point coordinates.
-    /// Made because vanilla Collision.CanHit seems unreliable.
-    /// </summary>
-    /// <param name="start">The starting point.</param>
-    /// <param name="end">The end point.</param>
     public static bool CanHitLine(Point start, Point end) {
-        //IL_0000: Unknown result type (might be due to invalid IL or missing references)
-        //IL_0006: Unknown result type (might be due to invalid IL or missing references)
-        //IL_0014: Unknown result type (might be due to invalid IL or missing references)
-        //IL_001a: Unknown result type (might be due to invalid IL or missing references)
-        //IL_0028: Unknown result type (might be due to invalid IL or missing references)
-        //IL_0037: Unknown result type (might be due to invalid IL or missing references)
-        //IL_003d: Unknown result type (might be due to invalid IL or missing references)
-        //IL_004a: Unknown result type (might be due to invalid IL or missing references)
-        //IL_0050: Unknown result type (might be due to invalid IL or missing references)
-        //IL_005d: Unknown result type (might be due to invalid IL or missing references)
-        //IL_0063: Unknown result type (might be due to invalid IL or missing references)
-        //IL_0072: Unknown result type (might be due to invalid IL or missing references)
-        //IL_0078: Unknown result type (might be due to invalid IL or missing references)
-        //IL_00b1: Unknown result type (might be due to invalid IL or missing references)
-        //IL_00b9: Unknown result type (might be due to invalid IL or missing references)
-        //IL_00cb: Unknown result type (might be due to invalid IL or missing references)
-        //IL_00d1: Unknown result type (might be due to invalid IL or missing references)
-        //IL_0138: Unknown result type (might be due to invalid IL or missing references)
-        if (!WorldGen.InWorld(start.X, start.Y) || !WorldGen.InWorld(end.X, end.Y) || WorldGen.SolidTile3(Framing.GetTileSafely(start))) {
+        if (!WorldGen.InWorld(start.X, start.Y, 0) || !WorldGen.InWorld(end.X, end.Y, 0) || WorldGen.SolidTile3(Framing.GetTileSafely(start))) {
             return false;
         }
-        int distX = Math.Abs(end.X - start.X);
-        int distY = Math.Abs(end.Y - start.Y);
-        int sign_x = ((end.X - start.X > 0) ? 1 : (-1));
-        int sign_y = ((end.Y - start.Y > 0) ? 1 : (-1));
-        int ix = 0;
-        int iy = 0;
-        while (ix < distX || iy < distY) {
-            int xyDiff = ((1 + 2 * ix) * distY).CompareTo((1 + 2 * iy) * distX);
-            if (xyDiff == 0) {
-                if (WorldGen.SolidTile3(Framing.GetTileSafely(start.X + sign_x, start.Y)) || WorldGen.SolidTile3(Framing.GetTileSafely(start.X, start.Y + sign_y))) {
+        int num = Math.Abs(end.X - start.X);
+        int num2 = Math.Abs(end.Y - start.Y);
+        int num3 = ((end.X - start.X > 0) ? 1 : (-1));
+        int num4 = ((end.Y - start.Y > 0) ? 1 : (-1));
+        int num5 = 0;
+        int num6 = 0;
+        while (num5 < num || num6 < num2) {
+            int num7 = ((1 + 2 * num5) * num2).CompareTo((1 + 2 * num6) * num);
+            if (num7 == 0) {
+                if (WorldGen.SolidTile3(Framing.GetTileSafely(start.X + num3, start.Y)) || WorldGen.SolidTile3(Framing.GetTileSafely(start.X, start.Y + num4))) {
                     return false;
                 }
-                start.X += sign_x;
-                start.Y += sign_y;
-                ix++;
-                iy++;
+                start.X += num3;
+                start.Y += num4;
+                num5++;
+                num6++;
             }
-            else if (xyDiff < 0) {
-                start.X += sign_x;
-                ix++;
+            else if (num7 < 0) {
+                start.X += num3;
+                num5++;
             }
             else {
-                start.Y += sign_y;
-                iy++;
+                start.Y += num4;
+                num6++;
             }
             if (WorldGen.SolidTile3(Framing.GetTileSafely(start))) {
                 return false;
@@ -719,26 +723,21 @@ public static class ThoriumUtils {
         return true;
     }
 
-    public static NPC FindNearestNPC(this Projectile projectile, float maxRange, bool absoluteDistance = true, bool ignoreDontTakeDamage = false, Func<NPC, bool> isValidTarget = null) {
-        //IL_0071: Unknown result type (might be due to invalid IL or missing references)
-        //IL_0035: Unknown result type (might be due to invalid IL or missing references)
-        //IL_0040: Unknown result type (might be due to invalid IL or missing references)
-        //IL_0051: Unknown result type (might be due to invalid IL or missing references)
-        //IL_005c: Unknown result type (might be due to invalid IL or missing references)
-        NPC nearest = null;
+    public static NPC FindNearestNPC(this Projectile projectile, float maxRange, bool absoluteDistance = true, bool ignoreDontTakeDamage = false, Func<NPC, bool> isValidTarget = null, bool checkCollision = true) {
+        NPC result = null;
         if (!absoluteDistance) {
             maxRange *= maxRange;
         }
         for (int i = 0; i < Main.maxNPCs; i++) {
-            NPC npc = Main.npc[i];
-            if (npc.CanBeChasedBy(projectile, ignoreDontTakeDamage) && (isValidTarget == null || isValidTarget(npc))) {
-                float currentDistance = ((!absoluteDistance) ? projectile.DistanceSQ(npc.Center) : (Math.Abs(projectile.Center.X - npc.Center.X) + Math.Abs(projectile.Center.Y - npc.Center.Y)));
-                if (currentDistance < maxRange && ((Entity)projectile).CanHitLine((Entity)npc)) {
-                    maxRange = currentDistance;
-                    nearest = npc;
+            NPC val = Main.npc[i];
+            if (val.CanBeChasedBy((object)projectile, ignoreDontTakeDamage) && (isValidTarget == null || isValidTarget(val))) {
+                float num = ((!absoluteDistance) ? ((Entity)projectile).DistanceSQ(((Entity)val).Center) : (Math.Abs(((Entity)projectile).Center.X - ((Entity)val).Center.X) + Math.Abs(((Entity)projectile).Center.Y - ((Entity)val).Center.Y)));
+                if (num < maxRange && ((Entity)(object)projectile).CanHitLine((Entity)(object)val)) {
+                    maxRange = num;
+                    result = val;
                 }
             }
         }
-        return nearest;
+        return result;
     }
 }

@@ -97,19 +97,19 @@ namespace Consolaria.Content.NPCs.Bosses.Ocram {
             BestiaryText = this.GetLocalization("Bestiary");
         }
 
-        public override void Load() {
-            On_NPC.IsNPCValidForBestiaryKillCredit += On_NPC_IsNPCValidForBestiaryKillCredit;
-        }
+        //public override void Load() {
+        //    On_NPC.IsNPCValidForBestiaryKillCredit += On_NPC_IsNPCValidForBestiaryKillCredit;
+        //}
 
-        private bool On_NPC_IsNPCValidForBestiaryKillCredit(On_NPC.orig_IsNPCValidForBestiaryKillCredit orig, NPC self) {
-            bool result = orig(self);
+        //private bool On_NPC_IsNPCValidForBestiaryKillCredit(On_NPC.orig_IsNPCValidForBestiaryKillCredit orig, NPC self) {
+        //    bool result = orig(self);
 
-            if (self.type == ModContent.NPCType<Ocram>() && EternalHorror.EternalHorror.CanEternalHorrorExistInAWorld) {
-                return false;
-            }
+        //    if (self.type == ModContent.NPCType<Ocram>() && EternalHorror.EternalHorror.CanEternalHorrorExistInAWorld) {
+        //        return false;
+        //    }
 
-            return result;
-        }
+        //    return result;
+        //}
 
         public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position) {
             scale = 1.5f;
@@ -1130,6 +1130,16 @@ namespace Consolaria.Content.NPCs.Bosses.Ocram {
             if (Main.netMode != NetmodeID.MultiplayerClient) {
                 if (bloodMoonMode && Main.rand.NextBool(10))
                     Item.NewItem(NPC.GetSource_Loot(), NPC.Center, ModContent.ItemType<Items.Weapons.Throwing.HolyHandgrenade2>(), Main.rand.Next(5, 11), false, 0, false, false);
+            }
+
+            if (Main.netMode != 1) {
+                NPC npcToRegister = NPC;
+                Main.BestiaryTracker.Kills.RegisterKill(npcToRegister);
+
+                int npc = NPC.NewNPC(NPC.GetSource_FromThis(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<EternalHorror.EternalHorror>());
+                npcToRegister = Main.npc[npc];
+                Main.BestiaryTracker.Kills.RegisterKill(npcToRegister);
+                npcToRegister.KillNPC();
             }
         }
 

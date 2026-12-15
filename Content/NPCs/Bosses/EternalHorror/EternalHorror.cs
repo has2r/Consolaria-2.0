@@ -1,12 +1,19 @@
 ﻿using Consolaria.Common;
 using Consolaria.Common.ModSystems;
+using Consolaria.Content.NPCs.Bosses.Ocram;
 using Microsoft.Xna.Framework;
+using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.Events;
+using Terraria.GameContent.UI.Elements;
+using Terraria.GameContent.UI.States;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.UI;
 
 namespace Consolaria.Content.NPCs.Bosses.EternalHorror;
 
@@ -123,7 +130,7 @@ sealed partial class EternalHorror : ModNPC {
 
         On_NPC.OnGameEventClearedForTheFirstTime += On_NPC_OnGameEventClearedForTheFirstTime;
 
-        On_NPC.IsNPCValidForBestiaryKillCredit += On_NPC_IsNPCValidForBestiaryKillCredit;
+        //On_NPC.IsNPCValidForBestiaryKillCredit += On_NPC_IsNPCValidForBestiaryKillCredit;
 
         On_NPC.IsDamageDodgeable += On_NPC_IsDamageDodgeable;
         On_Projectile.IsDamageDodgable += On_Projectile_IsDamageDodgable;
@@ -158,15 +165,15 @@ sealed partial class EternalHorror : ModNPC {
         return result;
     }
 
-    private bool On_NPC_IsNPCValidForBestiaryKillCredit(On_NPC.orig_IsNPCValidForBestiaryKillCredit orig, NPC self) {
-        bool result = orig(self);
+    //private bool On_NPC_IsNPCValidForBestiaryKillCredit(On_NPC.orig_IsNPCValidForBestiaryKillCredit orig, NPC self) {
+    //    bool result = orig(self);
 
-        if (self.type == SelfType && !EternalHorror.CanEternalHorrorExistInAWorld) {
-            return false;
-        }
+    //    if (self.type == SelfType && !EternalHorror.CanEternalHorrorExistInAWorld) {
+    //        return false;
+    //    }
 
-        return result;
-    }
+    //    return result;
+    //}
 
     private void On_NPC_OnGameEventClearedForTheFirstTime(On_NPC.orig_OnGameEventClearedForTheFirstTime orig, int gameEventId) {
         if (gameEventId == 10 && EternalHorror.CanEternalHorrorExistInAWorld) {
@@ -282,6 +289,16 @@ sealed partial class EternalHorror : ModNPC {
             //CreditsRollEvent.TryStartingCreditsRoll();
         }
         NPC.SetEventFlagCleared(ref DownedBossSystem.downedEternalHorror, -1);
+
+        //if (Main.netMode != 1) {
+        //    NPC npcToRegister = NPC;
+        //    Main.BestiaryTracker.Kills.RegisterKill(npcToRegister);
+
+        //    int npc = NPC.NewNPC(NPC.GetSource_FromThis(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<Ocram.Ocram>());
+        //    npcToRegister = Main.npc[npc];
+        //    Main.BestiaryTracker.Kills.RegisterKill(npcToRegister);
+        //    npcToRegister.KillNPC();
+        //}
 
         //if (!credits) {
         //    LanternNight.NextNightIsLanternNight = true;

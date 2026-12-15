@@ -459,19 +459,19 @@ sealed class EternalServant : ModNPC {
         }
     }
 
-    public override void Load() {
-        On_NPC.IsNPCValidForBestiaryKillCredit += On_NPC_IsNPCValidForBestiaryKillCredit;
-    }
+    //public override void Load() {
+    //    On_NPC.IsNPCValidForBestiaryKillCredit += On_NPC_IsNPCValidForBestiaryKillCredit;
+    //}
 
-    private bool On_NPC_IsNPCValidForBestiaryKillCredit(On_NPC.orig_IsNPCValidForBestiaryKillCredit orig, NPC self) {
-        bool result = orig(self);
+    //private bool On_NPC_IsNPCValidForBestiaryKillCredit(On_NPC.orig_IsNPCValidForBestiaryKillCredit orig, NPC self) {
+    //    bool result = orig(self);
 
-        if (self.type == ModContent.NPCType<EternalServant>() && !EternalHorror.CanEternalHorrorExistInAWorld) {
-            return false;
-        }
+    //    if (self.type == ModContent.NPCType<EternalServant>() && !EternalHorror.CanEternalHorrorExistInAWorld) {
+    //        return false;
+    //    }
 
-        return result;
-    }
+    //    return result;
+    //}
 
     public override bool CanHitNPC(NPC target) {
         if (NPC.dontTakeDamage) {

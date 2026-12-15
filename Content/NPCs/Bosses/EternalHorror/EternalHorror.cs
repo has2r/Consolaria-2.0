@@ -290,15 +290,15 @@ sealed partial class EternalHorror : ModNPC {
         }
         NPC.SetEventFlagCleared(ref DownedBossSystem.downedEternalHorror, -1);
 
-        //if (Main.netMode != 1) {
-        //    NPC npcToRegister = NPC;
-        //    Main.BestiaryTracker.Kills.RegisterKill(npcToRegister);
+        if (Main.netMode != 1) {
+            NPC npcToRegister = NPC;
+            Main.BestiaryTracker.Kills.RegisterKill(npcToRegister);
 
-        //    int npc = NPC.NewNPC(NPC.GetSource_FromThis(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<Ocram.Ocram>());
-        //    npcToRegister = Main.npc[npc];
-        //    Main.BestiaryTracker.Kills.RegisterKill(npcToRegister);
-        //    npcToRegister.KillNPC();
-        //}
+            int npc = NPC.NewNPC(NPC.GetSource_FromThis(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<Ocram.Ocram>());
+            npcToRegister = Main.npc[npc];
+            Main.BestiaryTracker.Kills.RegisterKill(npcToRegister);
+            npcToRegister.KillNPC();
+        }
 
         //if (!credits) {
         //    LanternNight.NextNightIsLanternNight = true;

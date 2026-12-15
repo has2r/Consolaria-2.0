@@ -12,6 +12,8 @@ sealed partial class EternalHorror : ModNPC {
         get; private set;
     }
 
+    public static FlavorTextBestiaryInfoElement FlavorTextElement { get; private set; }
+
     private partial void SetBestiaryInfo() {
         float scale = 1f;
         float xOffset = 20f;
@@ -27,9 +29,11 @@ sealed partial class EternalHorror : ModNPC {
     }
 
     public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry) {
+        FlavorTextElement = new FlavorTextBestiaryInfoElement(BestiaryText.ToString());
+
         bestiaryEntry.Info.AddRange([
                 BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.NightTime,
-                new FlavorTextBestiaryInfoElement(BestiaryText.ToString())
+                FlavorTextElement
             ]);
     }
 }

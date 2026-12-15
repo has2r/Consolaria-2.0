@@ -1840,7 +1840,7 @@ Mods: {
 
 			EyeOfTheEnd: {
 				Bestiary: Mods.Consolaria.NPCs.EyeOfTheEnd.Bestiary
-				DisplayName: Eye Of The End
+				DisplayName: Eye of the End
 			}
 		}
 
@@ -2109,8 +2109,8 @@ Mods: {
 			}
 
 			AltOcram: {
-				Author: by Jteoh
-				DisplayName: Mirror Image (Otherworldly Ocram)
+				Author: by Delicious Saturn
+				DisplayName: Otherworldly Ocram
 			}
 
 			AltTurkor: {

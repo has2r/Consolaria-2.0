@@ -12,7 +12,7 @@ sealed class EternalHorrorSceneEffect : ModSceneEffect {
         get {
             if (!Main.dedServ) {
                 bool drank = !Main.swapMusic == Main.drunkWorld && !Main.remixWorld;
-                int result = EternalHorror.bloodMoon ? MusicLoader.GetMusicSlot(Mod, "Assets/Music/EerieOcram") :
+                int result = EternalHorror.bloodMoon || Main.bloodMoon ? MusicLoader.GetMusicSlot(Mod, "Assets/Music/EerieOcram") :
                     ModContent.GetInstance<ConsolariaConfig>().vanillaBossMusicEnabled ? 
                     (drank ? MusicID.OtherworldlyBoss2 : MusicID.Boss5)
                     : 

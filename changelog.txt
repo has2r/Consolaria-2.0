@@ -1,1 +1,8 @@
 - Fixed cross-mod issues with Thorium Mod
+- Fixed the new world icon frame not appearing when it should
+- Emperor of Darkness/Ocram are no longer included in the bestiary when the other version of the boss is active
+- Fixed the outdated Music Display caption for the Otherworldly Ocram theme
+- Fixed the Eerie Ocram theme not playing correctly in the beginning of the Emperor of Darkness fight
+- Emperor of Darkness clone now appears slightly darker
+- Emperor of Darkness gores now appear slightly brighter
+- Updated Spanish localization

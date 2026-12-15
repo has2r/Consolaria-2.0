@@ -16,6 +16,8 @@ namespace Consolaria.Content.NPCs.Bosses.Ocram {
             get; private set;
         }
 
+        public static FlavorTextBestiaryInfoElement FlavorTextElement { get; private set; }
+
         public override void SetStaticDefaults() {
             Main.npcFrameCount[NPC.type] = 2;
 
@@ -33,19 +35,19 @@ namespace Consolaria.Content.NPCs.Bosses.Ocram {
             BestiaryText = this.GetLocalization("Bestiary");
         }
 
-        public override void Load() {
-            On_NPC.IsNPCValidForBestiaryKillCredit += On_NPC_IsNPCValidForBestiaryKillCredit;
-        }
+        //public override void Load() {
+        //    On_NPC.IsNPCValidForBestiaryKillCredit += On_NPC_IsNPCValidForBestiaryKillCredit;
+        //}
 
-        private bool On_NPC_IsNPCValidForBestiaryKillCredit(On_NPC.orig_IsNPCValidForBestiaryKillCredit orig, NPC self) {
-            bool result = orig(self);
+        //private bool On_NPC_IsNPCValidForBestiaryKillCredit(On_NPC.orig_IsNPCValidForBestiaryKillCredit orig, NPC self) {
+        //    bool result = orig(self);
 
-            if (self.type == ModContent.NPCType<ServantofOcram>() && EternalHorror.EternalHorror.CanEternalHorrorExistInAWorld) {
-                return false;
-            }
+        //    if (self.type == ModContent.NPCType<ServantofOcram>() && EternalHorror.EternalHorror.CanEternalHorrorExistInAWorld) {
+        //        return false;
+        //    }
 
-            return result;
-        }
+        //    return result;
+        //}
 
         public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position) {
             //scale = 1.25f;
@@ -79,9 +81,11 @@ namespace Consolaria.Content.NPCs.Bosses.Ocram {
             int associatedNPCType = ModContent.NPCType<Ocram>();
             bestiaryEntry.UIInfoProvider = new CommonEnemyUICollectionInfoProvider(ContentSamples.NpcBestiaryCreditIdsByNpcNetIds[associatedNPCType], quickUnlock: true);
 
+            FlavorTextElement = new FlavorTextBestiaryInfoElement(BestiaryText.ToString());
+
             bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement> {
                 BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.NightTime,
-                new FlavorTextBestiaryInfoElement(BestiaryText.ToString())
+                FlavorTextElement
             });
         }
 

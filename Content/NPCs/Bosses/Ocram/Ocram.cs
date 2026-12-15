@@ -36,6 +36,8 @@ namespace Consolaria.Content.NPCs.Bosses.Ocram {
             get; private set;
         }
 
+        public static FlavorTextBestiaryInfoElement FlavorTextElement { get; private set; }
+
         private int t = 0;
         private int rage;
         private float h = 0.2f;
@@ -97,19 +99,19 @@ namespace Consolaria.Content.NPCs.Bosses.Ocram {
             BestiaryText = this.GetLocalization("Bestiary");
         }
 
-        public override void Load() {
-            On_NPC.IsNPCValidForBestiaryKillCredit += On_NPC_IsNPCValidForBestiaryKillCredit;
-        }
+        //public override void Load() {
+        //    On_NPC.IsNPCValidForBestiaryKillCredit += On_NPC_IsNPCValidForBestiaryKillCredit;
+        //}
 
-        private bool On_NPC_IsNPCValidForBestiaryKillCredit(On_NPC.orig_IsNPCValidForBestiaryKillCredit orig, NPC self) {
-            bool result = orig(self);
+        //private bool On_NPC_IsNPCValidForBestiaryKillCredit(On_NPC.orig_IsNPCValidForBestiaryKillCredit orig, NPC self) {
+        //    bool result = orig(self);
 
-            if (self.type == ModContent.NPCType<Ocram>() && EternalHorror.EternalHorror.CanEternalHorrorExistInAWorld) {
-                return false;
-            }
+        //    if (self.type == ModContent.NPCType<Ocram>() && EternalHorror.EternalHorror.CanEternalHorrorExistInAWorld) {
+        //        return false;
+        //    }
 
-            return result;
-        }
+        //    return result;
+        //}
 
         public override bool? DrawHealthBar(byte hbPosition, ref float scale, ref Vector2 position) {
             scale = 1.5f;
@@ -153,9 +155,11 @@ namespace Consolaria.Content.NPCs.Bosses.Ocram {
         }
 
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry) {
+            FlavorTextElement = new FlavorTextBestiaryInfoElement(BestiaryText.ToString());
+
             bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement> {
                 BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.NightTime,
-                new FlavorTextBestiaryInfoElement(BestiaryText.ToString())
+                FlavorTextElement
             });
         }
 
@@ -1131,6 +1135,16 @@ namespace Consolaria.Content.NPCs.Bosses.Ocram {
                 if (bloodMoonMode && Main.rand.NextBool(10))
                     Item.NewItem(NPC.GetSource_Loot(), NPC.Center, ModContent.ItemType<Items.Weapons.Throwing.HolyHandgrenade2>(), Main.rand.Next(5, 11), false, 0, false, false);
             }
+
+            //if (Main.netMode != 1) {
+            //    NPC npcToRegister = NPC;
+            //    Main.BestiaryTracker.Kills.RegisterKill(npcToRegister);
+
+            //    int npc = NPC.NewNPC(NPC.GetSource_FromThis(), (int)NPC.Center.X, (int)NPC.Center.Y, ModContent.NPCType<EternalHorror.EternalHorror>());
+            //    npcToRegister = Main.npc[npc];
+            //    Main.BestiaryTracker.Kills.RegisterKill(npcToRegister);
+            //    npcToRegister.KillNPC();
+            //}
         }
 
         public override void BossLoot(ref string name, ref int potionType)

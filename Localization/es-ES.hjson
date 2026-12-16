@@ -1885,7 +1885,7 @@ Mods: {
 				BossChecklistIntegration: {
 					EntryName: Emperador de la Oscuridad
 					SpawnInfo: Usa una [i:Consolaria/SuspiciousLookingSkull_EternalHorror] en cualquier momento
-					DespawnMessage: "¡{0} desaparece de vuelta en el abismo!"
+					DespawnMessage: ¡{0} desaparece de vuelta en el abismo!
 				}
 			}
 

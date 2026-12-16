@@ -29,7 +29,7 @@ namespace Consolaria.Common {
     public class ChineseNewYearDropCondition : IItemDropRuleCondition {
         public bool CanDrop(DropAttemptInfo info) {
             if (!info.IsInSimulation)
-                return SeasonalEvents.IsChineseNewYear();
+                return SeasonalEvents.IsChineseNewYear() && Conditions.SoulOfWhateverConditionCanDrop(info);
             return false;
         }
 
@@ -41,7 +41,7 @@ namespace Consolaria.Common {
     public class LanternNightDropCondition : IItemDropRuleCondition {
         public bool CanDrop(DropAttemptInfo info) {
             if (!info.IsInSimulation)
-                return LanternNight.LanternsUp;
+                return LanternNight.LanternsUp && Conditions.SoulOfWhateverConditionCanDrop(info);
             return false;
         }
 

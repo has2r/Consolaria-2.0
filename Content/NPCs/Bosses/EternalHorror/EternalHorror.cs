@@ -308,6 +308,8 @@ sealed partial class EternalHorror : ModNPC {
     }
 
     public override void SetDefaults() {
+        NPC.ShowNameOnHover = false;
+
         NPC.SetHitboxSizeValues(width: (int)(314 * 0.75f), height: (int)(314 * 0.75f));
 
         NPC.SetDefaultsToEnemy(lifeMax: HP,

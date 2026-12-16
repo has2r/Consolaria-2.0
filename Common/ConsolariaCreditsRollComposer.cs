@@ -118,6 +118,8 @@ sealed class ConsolariaCreditsRollComposer {
         //_endTime -= 450;
         _endTime -= 155;
 
+        _endTime -= 155;
+
         endTime = _endTime;
 
         ConsolariaCreditsSky._allTime = _endTime;

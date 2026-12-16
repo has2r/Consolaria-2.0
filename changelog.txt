@@ -1,0 +1,6 @@
+- Fixed a bestiary issue with Calamity Community Remix enabled
+- Worm pet now functions correctly in the pet slot
+- Changed damage scaling for Arch Demon, Dragon Snatcher and Arch Wyvern
+- Added kkraken to the credits
+- Red Envelope drop conditions are now the same as the vanilla souls (it cannot be obtained from statue enemies, for example)
+- Removed Suspicious Looking Skull (Emperor of Darkness) tooltip in normal worlds

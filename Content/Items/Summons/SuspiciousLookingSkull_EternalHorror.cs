@@ -124,6 +124,10 @@ namespace Consolaria.Content.Items.Summons {
                     if (index != -1) {
                         tooltips[index].Hide();
                     }
+                    index = tooltips.FindIndex(x => x.Name == "Tooltip1");
+                    if (index != -1) {
+                        tooltips[index].Hide();
+                    }
                 }
             }
         }

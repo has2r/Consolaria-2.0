@@ -1,7 +1,7 @@
 displayName = Consolaria
 author = SAP Team (has2r, peege.on, Serork and friends)
 
-version = 2.3.3
+version = 2.3.4
 homepage = https://forums.terraria.org/index.php?threads/consolaria.62570/
 
 hideCode = false

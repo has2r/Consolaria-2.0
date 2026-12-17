@@ -54,7 +54,10 @@ namespace Consolaria.Content.NPCs {
             }
             if (NPC.position.X > Main.npc[(int)NPC.ai[1]].position.X) NPC.spriteDirection = 1;
             if (NPC.position.X < Main.npc[(int)NPC.ai[1]].position.X) NPC.spriteDirection = -1;
-            Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center.X, NPC.Center.Y, 0, 0, ModContent.ProjectileType<FireTrail>(), NPC.damage / 4, 4f, NPC.whoAmI, 0, 0);
+
+            int damage = 18;
+
+            Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center.X, NPC.Center.Y, 0, 0, ModContent.ProjectileType<FireTrail>(), damage, 4f, NPC.whoAmI, 0, 0);
         }
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor) {

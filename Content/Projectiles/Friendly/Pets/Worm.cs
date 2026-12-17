@@ -259,7 +259,7 @@ namespace Consolaria.Content.Projectiles.Friendly.Pets {
             }
 
             SoundStyle style = new($"{nameof(Consolaria)}/Assets/Sounds/Worm/{soundType}");
-            SoundEngine.PlaySound(style, _itself.Center);
+            SoundEngine.PlaySound(style, Itself.Center);
 
             whenPlayed?.Invoke();
 
@@ -267,7 +267,7 @@ namespace Consolaria.Content.Projectiles.Friendly.Pets {
         }
 
         public Player Player
-            => Main.player[_itself.owner];
+            => Main.player[Itself.owner];
 
         public int GetBoredd {
             get => _idleTimer;
@@ -316,7 +316,7 @@ namespace Consolaria.Content.Projectiles.Friendly.Pets {
         public const WormSoundType JUMP = WormSoundType.Jump;
         public const WormSoundType VICTORY = WormSoundType.Victory;
 
-        private readonly Projectile _itself;
+        private Projectile Itself => Projectile;
 
         private int _idleTimer, _cdBetweenQuotesTimer;
         private bool _eventStarted, _incomingSoundPlayed;

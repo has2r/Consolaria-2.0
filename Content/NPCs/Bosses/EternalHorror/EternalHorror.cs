@@ -168,17 +168,20 @@ sealed partial class EternalHorror : ModNPC {
             //(field.GetValue(self) as Dictionary<Mod, List<BestiaryEntry>>).TryGetValue(mod, out var value);
 
             var result = orig(self, mod);
+            if (result != null) {
+                Func<BestiaryEntry, bool> flag = (e) => true;
 
-            Func<BestiaryEntry, bool> flag = (e) => true;
+                if (!EternalHorror.CanEternalHorrorExistInAWorld) {
+                    flag = (e) => !e.Info.Contains(EternalHorror.FlavorTextElement) && !e.Info.Contains(EternalServant.FlavorTextElement);
+                }
+                else {
+                    flag = (e) => !e.Info.Contains(Ocram.Ocram.FlavorTextElement) && !e.Info.Contains(Ocram.ServantofOcram.FlavorTextElement);
+                }
 
-            if (!EternalHorror.CanEternalHorrorExistInAWorld) {
-                flag = (e) => !e.Info.Contains(EternalHorror.FlavorTextElement) && !e.Info.Contains(EternalServant.FlavorTextElement);
+                List<BestiaryEntry> result2 = [.. result.Where(e => flag(e))];
+
+                return result2;
             }
-            else {
-                flag = (e) => !e.Info.Contains(Ocram.Ocram.FlavorTextElement) && !e.Info.Contains(Ocram.ServantofOcram.FlavorTextElement);
-            }
-
-            return [.. result.Where(e => flag(e))];
         }
 
         return orig(self, mod);
@@ -305,6 +308,8 @@ sealed partial class EternalHorror : ModNPC {
     }
 
     public override void SetDefaults() {
+        NPC.ShowNameOnHover = false;
+
         NPC.SetHitboxSizeValues(width: (int)(314 * 0.75f), height: (int)(314 * 0.75f));
 
         NPC.SetDefaultsToEnemy(lifeMax: HP,

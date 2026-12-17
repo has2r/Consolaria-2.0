@@ -396,7 +396,7 @@ sealed partial class EternalHorror : ModNPC {
         if (Init || NPC.IsABestiaryIconDummy) {
             drawColor = NPC.GetNPCColorTintedByBuffs(npcColor: drawColor);
             Color drawColor2 = drawColor;
-            drawColor = Color.Lerp(drawColor, Color.White, 1f);
+            drawColor = Color.Lerp(drawColor, Color.White, MathHelper.Lerp(0.875f, 1f, 0.5f));
             drawColor2 = Color.Lerp(drawColor2, Color.White, MathHelper.Lerp(0.5f, 0.625f, 0.75f));
 
             drawColor = Color.Lerp(drawColor, CloneStateEffectColor, СloneStateEffectOpacity);
@@ -1276,7 +1276,7 @@ sealed partial class EternalHorror : ModNPC {
 
                 Color drawColor = Lighting.GetColor(boss.Center.ToTileCoordinates());
                 drawColor = boss.GetNPCColorTintedByBuffs(npcColor: drawColor);
-                drawColor = Color.Lerp(drawColor, Color.White, 1f);
+                drawColor = Color.Lerp(drawColor, Color.White, MathHelper.Lerp(0.875f, 1f, 0.5f));
 
                 drawColor *= boss_modNPC.SecondPhaseOpacity;
 

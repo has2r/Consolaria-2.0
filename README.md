@@ -52,7 +52,7 @@ Contributors:
 - **Gaerzi** - calendar code optimization
 - **kittenchilly** - multiplayer boss scaling improvement
 - **Efromomr** - some Mc MoneyPants interaction quotes
-- **HenryChe, htoya23, alinahvoshch** - Russian localization
+- **HenryChe, htoya23, alinahvoshch, kkraken** - Russian localization
 - **Auraz, Ningunomas** - Spanish localization
 - **KaffaZ** - Brazilian Portuguese localization
 

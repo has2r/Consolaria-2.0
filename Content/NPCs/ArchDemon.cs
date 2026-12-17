@@ -103,7 +103,11 @@ namespace Consolaria.Content.NPCs {
                     vel2_ = vel_ / vel2_;
                     velX *= vel2_;
                     velY *= vel2_;
-                    ushort pro = (ushort)Projectile.NewProjectile(NPC.GetSource_FromAI(), shootVector.X, shootVector.Y, velX, velY, ModContent.ProjectileType<ArchScythe>(), (int)(NPC.damage * 0.75f), 0f, player.whoAmI);
+
+                    int damage = 32;
+
+                    ushort pro = (ushort)Projectile.NewProjectile(NPC.GetSource_FromAI(), shootVector.X, shootVector.Y, velX, velY, ModContent.ProjectileType<ArchScythe>(),
+                        damage, 0f, player.whoAmI);
                     Main.projectile[pro].timeLeft = 300;
                     SoundEngine.PlaySound(SoundID.Item8, NPC.position);
                 }

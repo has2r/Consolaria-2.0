@@ -1,67 +1,67 @@
 Mods: {
 	Consolaria: {
-		// OcramSummonCondition: ""
-		// EternalHorrorSummonCondition: in a Legendary world
-		// CantUseSusSkull: "'It has no effect in this world'"
-		// Credits: Consolaria Credits
-		// Credits_Terraria: Terraria Credits
-		// Ty: "[w/0:Thank you for playing!]"
+		OcramSummonCondition: ""
+		EternalHorrorSummonCondition: em um mundo Lendário
+		CantUseSusSkull: "'não há efeito neste mundo'"
+		Credits: Créditos Consolaria
+		Credits_Terraria: Créditos Terraria
+		Ty: "[w/0:Obrigado por jogar!]"
 
 		ConsolariaCreditsRollCategory_Creators: {
-			// 1: Developers
-			// 2: has2r
-			// 3: peege.on
-			// 4: Serork
+			1: Desenvolvedores
+			2: has2r
+			3: peege.on
+			4: Serork
 		}
 
 		ConsolariaCreditsRollCategory_Contributors1: {
-			// 1: Contributors
-			// 2: KondiU
-			// 3: DrunkenCat
-			// 4: Synoxsis
-			// 5: Jteoh
-			// 6: DeliciousSaturn
-			// 7: Fyerow
-			// 8: Croul
-			// 9: EduaRRdo
-			// 10: StrikerRKT
-			// 11: Sparcdoctor
-			// 12: CrezyDud
+			1: Colaboradores
+			2: KondiU
+			3: DrunkenCat
+			4: Synoxsis
+			5: Jteoh
+			6: DeliciousSaturn
+			7: Fyerow
+			8: Croul
+			9: EduaRRdo
+			10: StrikerRKT
+			11: Sparcdoctor
+			12: CrezyDud
 		}
 
 		ConsolariaCreditsRollCategory_Contributors2: {
 		}
 
 		ConsolariaCreditsRollCategory_Contributors3: {
-			// 1: OnesAndZer0s
-			// 2: CKnight
-			// 3: Heretic
-			// 4: Bripe
-			// 5: Obesedog
-			// 6: Nokilos
-			// 7: MeuRan
-			// 8: shekel
-			// 9: OrcaRequiem
-			// 10: minichibis
-			// 11: cleo.
-			// 12: ma3allim
+			1: OnesAndZer0s
+			2: CKnight
+			3: Heretic
+			4: Bripe
+			5: Obesedog
+			6: Nokilos
+			7: MeuRan
+			8: shekel
+			9: OrcaRequiem
+			10: minichibis
+			11: cleo.
+			12: ma3allim
 		}
 
 		ConsolariaCreditsRollCategory_Contributors4: {
 		}
 
 		ConsolariaCreditsRollCategory_Contributors5: {
-			// 1: Lion8cake
-			// 2: Gaerzi
-			// 3: kittenchilly
-			// 4: Efromomr
-			// 5: HenryChe
-			// 6: htoya23
-			// 7: alinahvoshch
-			// 8: Kraken00011
-			// 9: Auraz
-			// 10: Ningunomas
-			// 11: KaffaZ
+			1: Lion8cake
+			2: Gaerzi
+			3: kittenchilly
+			4: Efromomr
+			5: HenryChe
+			6: htoya23
+			7: alinahvoshch
+			8: Kraken00011
+			9: Auraz
+			10: Ningunomas
+			11: KaffaZ
 		}
 
 		DownloadRoA: Confira Rise of Ages, da equipe por trás de Consolaria!
@@ -144,8 +144,8 @@ Mods: {
 				Description:
 					'''
 					Não posso mais comer cenouras douradas
-					A defesa diminuiu ligeiramente
-					'EU FALEI QUE A CENOURA ERA DE OURO, EU FALEI!!!'
+					Defesa diminuiu ligeiramente
+					'EU TE FALEI QUE A CENOURA ERA DE OURO, EU TE FALEI!!!'
 					'''
 			}
 
@@ -211,7 +211,7 @@ Mods: {
 
 			Zombie: {
 				DisplayName: Zumbi
-				Description: Devora cérebros
+				Description: Come cérebros
 			}
 
 			Fortuned: {
@@ -236,12 +236,12 @@ Mods: {
 
 			UtensilPokerDebuff: {
 				DisplayName: Debuff Perfurador de Utensílios
-				// Description: Mods.Consolaria.Buffs.UtensilPokerDebuff.Description
+				Description: Mods.Consolaria.Buffs.UtensilPokerDebuff.Description
 			}
 
 			SingerTurkeyBuff: {
 				DisplayName: Buff Cantor Turquia
-				// Description: Mods.Consolaria.Buffs.SingerTurkeyBuff.Description
+				Description: Mods.Consolaria.Buffs.SingerTurkeyBuff.Description
 			}
 
 			SeraphimCooldown: {
@@ -251,7 +251,7 @@ Mods: {
 
 			SeraphimBuff: {
 				DisplayName: Abranger Angélico
-				Description: Voem livremente, curando aliados ao toque
+				Description: Voam livremente, curando aliados ao toque
 			}
 
 			AlbinoRuntBuff: {
@@ -278,7 +278,7 @@ Mods: {
 					Aumenta a mana máxima em 50
 					Dano mágico e chance de acerto crítico mágico aumentado em 10%
 					'''
-				// Tooltip_Legendary: "{$Items.PhantasmalHeadgear.Tooltip_Legendary}"
+				Tooltip_Legendary: "{$Items.PhantasmalHeadgear.Tooltip_Legendary}"
 			}
 
 			AncientPhantasmalRobe: {
@@ -288,7 +288,7 @@ Mods: {
 					Aumenta a mana máxima em 70
 					Dano mágico aumentado em 15% 
 					'''
-				// Tooltip_Legendary: "{$Items.PhantasmalRobe.Tooltip_Legendary}"
+				Tooltip_Legendary: "{$Items.PhantasmalRobe.Tooltip_Legendary}"
 			}
 
 			AncientPhantasmalSubligar: {
@@ -299,7 +299,7 @@ Mods: {
 					Dano mágico aumentado em 5%
 					Velocidade de movimento aumentada em 12%
 					'''
-				// Tooltip_Legendary: "{$Items.PhantasmalSubligar.Tooltip_Legendary}"
+				Tooltip_Legendary: "{$Items.PhantasmalSubligar.Tooltip_Legendary}"
 			}
 
 			PhantasmalHeadgear: {
@@ -309,12 +309,12 @@ Mods: {
 					Aumenta a mana máxima em 50
 					Dano mágico e chance de acerto crítico mágico aumentado em 10%
 					'''
-				/* Tooltip_Legendary:
+				Tooltip_Legendary:
 					'''
-					Increases maximum mana by 50
-					15% increased magic damage
-					15% increased magic critical strike chance
-					''' */
+					Aumenta a mana máxima em 50
+					Aumento em 15% no dano por magia
+					Aumento em 15% de chance de acerto crítico por magia
+					'''
 				SetBonus: Drena mana de inimigos próximos
 			}
 
@@ -325,11 +325,11 @@ Mods: {
 					Aumenta a mana máxima em 70
 					Dano mágico aumentado em 15%
 					'''
-				/* Tooltip_Legendary:
+				Tooltip_Legendary:
 					'''
-					Increases maximum mana by 70 and 23% reduced mana cost
-					23% increased magic damage
-					''' */
+					Aumenta a mana máxima em 70 e diminui em 23% o custo de mana
+					Dano mágico aumentado em 23%
+					'''
 			}
 
 			PhantasmalSubligar: {
@@ -340,12 +340,12 @@ Mods: {
 					Dano mágico aumentado em 5%
 					Velocidade de movimento aumentada em 12%
 					'''
-				/* Tooltip_Legendary:
+				Tooltip_Legendary:
 					'''
-					Increases maximum mana by 30
-					8% increased magic damage
-					18% increased movement speed
-					''' */
+					Aumenta a mana máxima em 30
+					Dano mágico aumentado em 8%
+					Velocidade de movimento aumentada em 18%
+					'''
 			}
 
 			AncientDragonBreastplate: {
@@ -355,7 +355,7 @@ Mods: {
 					Dano físico chance de acerto crítico físico aumentado em 10%
 					Velocidade de ataque físico aumentada em 15%
 					'''
-				// Tooltip_Legendary: "{$Items.DragonBreastplate.Tooltip_Legendary}"
+				Tooltip_Legendary: "{$Items.DragonBreastplate.Tooltip_Legendary}"
 			}
 
 			AncientDragonGreaves: {
@@ -365,13 +365,13 @@ Mods: {
 					Dano físico e chance de acerto crítico físico aumentado em 5%
 					Velocidade de movimento aumentada em 20%
 					'''
-				// Tooltip_Legendary: "{$Items.DragonGreaves.Tooltip_Legendary}"
+				Tooltip_Legendary: "{$Items.DragonGreaves.Tooltip_Legendary}"
 			}
 
 			AncientDragonMask: {
 				DisplayName: Máscara de Dragão Antigo
 				Tooltip: Dano físico e velocidade de ataque físico aumentado em 15%
-				// Tooltip_Legendary: "{$Items.DragonMask.Tooltip_Legendary}"
+				Tooltip_Legendary: "{$Items.DragonMask.Tooltip_Legendary}"
 			}
 
 			DragonBreastplate: {
@@ -381,14 +381,13 @@ Mods: {
 					Dano físico e chance de acerto crítico físico aumentado em 10%
 					Velocidade de ataque físico aumentada em 15%
 					'''
-				/* Tooltip_Legendary:
+				Tooltip_Legendary:
 					'''
-					15% increased melee damage
-					15% increased melee critical strike chance
-					15% increased melee speed
-					Grants minor life regeneration
-					Enemies are more likely to target you
-					''' */
+					Dano físico e chance de acerto crítico físico aumentado em 15%
+					Velocidade de ataque físico aumentada em 15%
+					Concede uma pequena regeneração de vida
+					Inimigos são mais prováveis de focar em você
+					'''
 			}
 
 			DragonGreaves: {
@@ -398,26 +397,25 @@ Mods: {
 					Dano físico e chance de acerto crítico físico aumentado em 5%
 					Velocidade de movimento aumentada em 20%
 					'''
-				/* Tooltip_Legendary:
+				Tooltip_Legendary:
 					'''
-					8% increased melee damage
-					8% increased melee critical strike chance
-					30% increased movement speed
-					Grants minor life regeneration
-					Enemies are more likely to target you
-					''' */
+					Dano físico e chance de acerto crítico físico aumentado em 8%
+					Velocidade de movimento aumentada em 30%
+					Concede uma pequena regeneração de vida
+					Inimigos são mais prováveis de focar em você
+					'''
 			}
 
 			DragonMask: {
 				DisplayName: Máscara de Dragão
 				Tooltip: Dano físico e velocidade de ataque físico aumentada em 15%
-				/* Tooltip_Legendary:
+				Tooltip_Legendary:
 					'''
-					23% increased melee damage
-					15% increased melee speed
-					Grants minor life regeneration
-					Enemies are more likely to target you
-					''' */
+					Aumento de 23% no dano físico
+					Velocidade de ataque físico aumentada em 15%
+					Concede uma pequena regeneração de vida
+					Inimigos são mais prováveis de focar em você
+					'''
 				SetBonus: Cria uma explosão de chamas após sofrer dano
 			}
 
@@ -444,7 +442,7 @@ Mods: {
 					Dano e chance de acerto crítico à distância aumentada em 10%
 					Chance de 25% de não consumir munição
 					'''
-				// Tooltip_Legendary: "{$Items.TitanHelmet.Tooltip_Legendary}"
+				Tooltip_Legendary: "{$Items.TitanHelmet.Tooltip_Legendary}"
 			}
 
 			AncientTitanLeggings: {
@@ -455,7 +453,7 @@ Mods: {
 					Velocidade de movimento aumentada em 18%
 					Chance de 15% de não consumir munição
 					'''
-				// Tooltip_Legendary: "{$Items.TitanLeggings.Tooltip_Legendary}"
+				Tooltip_Legendary: "{$Items.TitanLeggings.Tooltip_Legendary}"
 			}
 
 			AncientTitanMail: {
@@ -466,7 +464,7 @@ Mods: {
 					Chance de acerto crítico à distância aumentada em 10%
 					Chance de 20% de não consumir munição
 					'''
-				// Tooltip_Legendary: "{$Items.TitanMail.Tooltip_Legendary}"
+				Tooltip_Legendary: "{$Items.TitanMail.Tooltip_Legendary}"
 			}
 
 			TitanHelmet: {
@@ -477,12 +475,12 @@ Mods: {
 					Chance de acerto crítico à distância aumentada em 10%
 					Chance de 25% de não consumir munição
 					'''
-				/* Tooltip_Legendary:
+				Tooltip_Legendary:
 					'''
-					15% increased ranged damage
-					15% increased ranged critical strike chance
-					25% chance to not consume ammo
-					''' */
+					Dano à distância aumentado em 15%
+					Chance de acerto crítico à distância aumentada em 15%
+					Chance de 25% de não consumir munição
+					'''
 				SetBonus:
 					'''
 					Usar armas de longo alcance desencadeia um recuo explosivo
@@ -498,12 +496,12 @@ Mods: {
 					Velocidade de movimento aumentada em 18%
 					Chance de 15% de não consumir munição
 					'''
-				/* Tooltip_Legendary:
+				Tooltip_Legendary:
 					'''
-					15% increased ranged damage
-					27% increased movement speed
-					15% chance to not consume ammo
-					''' */
+					Dano à distância aumentado em 15%
+					Velocidade de movimento aumentada em 27%
+					Chance de 15% de não consumir munição
+					'''
 			}
 
 			TitanMail: {
@@ -514,12 +512,12 @@ Mods: {
 					Chance de acerto crítico à distância aumentada em 10%
 					Chance de 20% de não consumir munição
 					'''
-				/* Tooltip_Legendary:
+				Tooltip_Legendary:
 					'''
-					23% increased ranged damage
-					25% increased ranged critical strike chance
-					20% chance to not consume ammo
-					''' */
+					Dano à distância aumentado em 23%
+					Chance de acerto crítico à distância aumentada em 25%
+					Chance de 20% de não consumir munição
+					'''
 			}
 
 			AncientWarlockHood: {
@@ -529,7 +527,7 @@ Mods: {
 					Aumenta seu número máximo de lacaios em 1
 					Aumenta o dano de invocação em 20%
 					'''
-				// Tooltip_Legendary: "{$Items.WarlockHood.Tooltip_Legendary}"
+				Tooltip_Legendary: "{$Items.WarlockHood.Tooltip_Legendary}"
 			}
 
 			AncientWarlockLeggings: {
@@ -540,7 +538,7 @@ Mods: {
 					Aumenta o dano de invocação em 20%
 					15% da velocidade de movimento aumentada
 					'''
-				// Tooltip_Legendary: "{$Items.WarlockLeggings.Tooltip_Legendary}"
+				Tooltip_Legendary: "{$Items.WarlockLeggings.Tooltip_Legendary}"
 			}
 
 			AncientWarlockRobe: {
@@ -550,7 +548,7 @@ Mods: {
 					Aumenta seu número máximo de lacaios em 1
 					Aumenta o dano de invocação em 20%
 					'''
-				// Tooltip_Legendary: "{$Items.WarlockRobe.Tooltip_Legendary}"
+				Tooltip_Legendary: "{$Items.WarlockRobe.Tooltip_Legendary}"
 			}
 
 			WarlockHood: {
@@ -560,12 +558,12 @@ Mods: {
 					Aumenta seu número máximo de lacaios em 1
 					Aumenta o dano de invocação em 20%
 					'''
-				/* Tooltip_Legendary:
+				Tooltip_Legendary:
 					'''
-					Increases your max number of minions by 1
-					Increases summon damage by 27%
-					Increases whip range by 23%
-					''' */
+					Aumenta seu número máximo de lacaios em 1
+					Aumenta o dano de invocação em 27%
+					Aumenta o alcance do chicote em 23%
+					'''
 				SetBonus: Inimigos mortos por lacaios curam o jogador
 			}
 
@@ -577,13 +575,13 @@ Mods: {
 					Aumenta o dano de invocação em 20%
 					Velocidade de movimento aumentada em 15%
 					'''
-				/* Tooltip_Legendary:
+				Tooltip_Legendary:
 					'''
-					Increases your max number of minions by 2
-					Increases your max number of sentries by 1
-					Increases summon damage by 27%
-					23% increased movement speed
-					''' */
+					Aumenta seu número máximo de lacaios em 1
+					Aumenta seu número máximo de sentinelas em 1
+					Aumenta o dano de invocações em 27%
+					Velocidade de movimento aumentada em 23%
+					'''
 			}
 
 			WarlockRobe: {
@@ -593,12 +591,12 @@ Mods: {
 					Aumenta seu número máximo de lacaios em 1
 					Aumenta o dano de invocação em 20%
 					'''
-				/* Tooltip_Legendary:
+				Tooltip_Legendary:
 					'''
-					Increases your max number of minions by 2
-					Increases your max number of sentries by 1
-					Increases summon damage by 27%
-					''' */
+					Aumenta seu número máximo de lacaios em 2
+					Aumenta seu número máximo de sentinelas em 1
+					Aumenta o dano de invocação em 27%
+					'''
 			}
 
 			AlbinoAntlionBanner: {
@@ -760,7 +758,7 @@ Mods: {
 
 			OcramBag: {
 				DisplayName: Bolsa de Tesouro (Ocram)
-				// DisplayName_Legendary: Treasure Bag (Emperor of Darkness)
+				DisplayName_Legendary: Bolsa de Tesouro (Imperador das Trevas)
 				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 			}
 
@@ -809,22 +807,22 @@ Mods: {
 			}
 
 			TurkorMask: {
-				DisplayName: Máscara de Peruno o Ingrato
+				DisplayName: Máscara de Peruno, o Ingrato
 				Tooltip: ""
 			}
 
 			TurkorMusicBox: {
-				DisplayName: Caixinha de Música (Peruno o Ingrato)
+				DisplayName: Caixinha de Música (Peruno, o Ingrato)
 				Tooltip: ""
 			}
 
 			TurkorRelic: {
-				DisplayName: Relíquia de Peruno o Ingrato
+				DisplayName: Relíquia de Peruno, o Ingrato
 				Tooltip: ""
 			}
 
 			TurkorTrophy: {
-				DisplayName: Troféu de Peruno o Ingrato
+				DisplayName: Troféu de Peruno, o Ingrato
 				Tooltip: ""
 			}
 
@@ -892,7 +890,7 @@ Mods: {
 					'''
 					Melhorias médias em todas as estatísticas
 					Aumenta o tempo de todos os buffs em 15 segundos
-					'CENOURA DOURADA?! O QUE?!'
+					'UMA CENOURA DOURADA?! COMO É?!'
 					'''
 			}
 
@@ -937,7 +935,7 @@ Mods: {
 			}
 
 			PetriDish: {
-				DisplayName: Petri Dish
+				DisplayName: Placa de Petri
 				Tooltip: Invoca uma Geleia de estimação
 			}
 
@@ -968,7 +966,7 @@ Mods: {
 
 			CursedStuffing: {
 				DisplayName: Recheio Amaldiçoado
-				Tooltip: Invoca Peruno o Ingrato
+				Tooltip: Invoca Peruno, o Ingrato
 			}
 
 			SuspiciousLookingEgg: {
@@ -1211,7 +1209,7 @@ Mods: {
 					'''
 					Cobre os inimigos em óleo
 					Coloque fogo em inimigos em óleo para causar dano extra
-					'Gosto de batata frita, mas não de peru frito'
+					'Tem gosto de batata frita, mas não de peru frito'
 					'''
 			}
 
@@ -1232,7 +1230,7 @@ Mods: {
 
 			EggCannon: {
 				DisplayName: Canhão de Ovos
-				Tooltip: "'Para matar um goblin, vai precisar quebrar alguns ovos'"
+				Tooltip: "'Para matar goblins, vai precisar quebrar alguns ovins'"
 			}
 
 			Sharanga: {
@@ -1321,17 +1319,17 @@ Mods: {
 
 			OtherworldlyMusicBox1: {
 				DisplayName: Caixinha de Música Otherworldly (Lepus)
-				// Tooltip: ""
+				Tooltip: ""
 			}
 
 			OtherworldlyMusicBox2: {
-				DisplayName: Caixinha de Música Otherworldly (Peruno o Ingrato)
-				// Tooltip: ""
+				DisplayName: Caixinha de Música Otherworldly (Peruno, o Ingrato)
+				Tooltip: ""
 			}
 
 			OtherworldlyMusicBox3: {
 				DisplayName: Caixinha de Música Otherworldly (Ocram)
-				// Tooltip: ""
+				Tooltip: ""
 			}
 
 			EasterBunnyStaff: {
@@ -1347,55 +1345,55 @@ Mods: {
 			OldSeraphimChestplate: {
 				DisplayName: Vestimento Serafim Antigo
 				Tooltip: "{$Items.SeraphimChestplate.Tooltip}"
-				// Tooltip_Legendary: "{$Items.SeraphimChestplate.Tooltip_Legendary}"
+				Tooltip_Legendary: "{$Items.SeraphimChestplate.Tooltip_Legendary}"
 			}
 
 			OldSeraphimHelmet: {
 				DisplayName: Rosto de Serafim Antigo
 				Tooltip: "{$Items.SeraphimHelmet.Tooltip}"
-				// Tooltip_Legendary: "{$Items.SeraphimHelmet.Tooltip_Legendary}"
+				Tooltip_Legendary: "{$Items.SeraphimHelmet.Tooltip_Legendary}"
 			}
 
 			OldSeraphimLegs: {
 				DisplayName: Pernas Serafins Antigos
 				Tooltip: "{$Items.SeraphimLegs.Tooltip}"
-				// Tooltip_Legendary: "{$Items.SeraphimLegs.Tooltip_Legendary}"
+				Tooltip_Legendary: "{$Items.SeraphimLegs.Tooltip_Legendary}"
 			}
 
 			OldSirenChestplate: {
 				DisplayName: Peitoral de Sereia Antigo
 				Tooltip: "{$Items.SirenChestplate.Tooltip}"
-				// Tooltip_Legendary: "{$Items.SirenChestplate.Tooltip_Legendary}"
+				Tooltip_Legendary: "{$Items.SirenChestplate.Tooltip_Legendary}"
 			}
 
 			OldSirenHelmet: {
 				DisplayName: Capacete de Sereia Antigo
 				Tooltip: "{$Items.SirenHelmet.Tooltip}"
-				// Tooltip_Legendary: "{$Items.SirenHelmet.Tooltip_Legendary}"
+				Tooltip_Legendary: "{$Items.SirenHelmet.Tooltip_Legendary}"
 			}
 
 			OldSirenLegs: {
 				DisplayName: Cauda de Sereia Antigo
 				Tooltip: "{$Items.SirenLegs.Tooltip}"
-				// Tooltip_Legendary: "{$Items.SirenLegs.Tooltip_Legendary}"
+				Tooltip_Legendary: "{$Items.SirenLegs.Tooltip_Legendary}"
 			}
 
 			OldViperChestplate: {
 				DisplayName: Jaqueta de Víbora Antiga
 				Tooltip: "{$Items.ViperChestplate.Tooltip}"
-				// Tooltip_Legendary: "{$Items.ViperChestplate.Tooltip_Legendary}"
+				Tooltip_Legendary: "{$Items.ViperChestplate.Tooltip_Legendary}"
 			}
 
 			OldViperHelmet: {
 				DisplayName: Elmo de Víbora Antiga
 				Tooltip: "{$Items.ViperHelmet.Tooltip}"
-				// Tooltip_Legendary: "{$Items.ViperHelmet.Tooltip_Legendary}"
+				Tooltip_Legendary: "{$Items.ViperHelmet.Tooltip_Legendary}"
 			}
 
 			OldViperLegs: {
 				DisplayName: Calças de Víbora Antiga
 				Tooltip: "{$Items.ViperLegs.Tooltip}"
-				// Tooltip_Legendary: "{$Items.ViperLegs.Tooltip_Legendary}"
+				Tooltip_Legendary: "{$Items.ViperLegs.Tooltip_Legendary}"
 			}
 
 			SeraphimChestplate: {
@@ -1405,15 +1403,15 @@ Mods: {
 					Redução de 30% nos danos não radiantes
 					Aumento de 50% nos danos radiantes
 					Redução de 20% no custo de mana
-					Feitiços de cura curarão 3 pontos de vida adicionais.
+					Feitiços de cura curarão 3 pontos de vida adicionais
 					'''
-				/* Tooltip_Legendary:
+				Tooltip_Legendary:
 					'''
-					45% decreased non-radiant damage
-					75% increased radiant damage
-					30% decreased mana cost
-					Healing spells will heal an additional 5 life
-					''' */
+					Redução de 45% nos danos não radiantes
+					Aumento de 75% nos danos radiantes
+					Redução de 30% no custo de mana
+					Feitiços de cura curarão 5 pontos de vida adicionais
+					'''
 			}
 
 			SeraphimHelmet: {
@@ -1424,16 +1422,16 @@ Mods: {
 					Aumento de 35% nos danos radiantes
 					Redução de 20% no custo de mana
 					Mana máxima aumentada em 60
-					Feitiços de cura curarão 2 pontos de vida adicionais.
+					Feitiços de cura curarão 2 pontos de vida adicionais
 					'''
-				/* Tooltip_Legendary:
+				Tooltip_Legendary:
 					'''
-					30% decreased non-radiant damage
-					53% increased radiant damage
-					30% decreased mana cost
-					Maximum mana increased by 90
-					Healing spells will heal an additional 4 life
-					''' */
+					Redução de 30% nos danos não radiantes
+					Aumento de 53% nos danos radiantes
+					Redução de 30% no custo de mana
+					Mana máxima aumentada em 90
+					Feitiços de cura curarão 4 pontos de vida adicionais
+					'''
 				SetBonus: Ao pressionar a tecla de habilidade da armadura, você ativará o Abranger Angélico, que concede voo infinito e cura aliados ao toque por {0} segundos
 			}
 
@@ -1444,17 +1442,17 @@ Mods: {
 					Redução de 20% nos danos não radiantes
 					Aumento de 35% nos danos radiantes
 					Redução de 15% no custo de mana
-					Feitiços de cura curarão 2 pontos de vida adicionais.
+					Feitiços de cura curarão 2 pontos de vida adicionais
 					Aumento de 15% na velocidade de movimento
 					'''
-				/* Tooltip_Legendary:
+				Tooltip_Legendary:
 					'''
-					30% decreased non-radiant damage
-					53% increased radiant damage
-					23% decreased mana cost
-					Healing spells will heal an additional 4 life
-					23% increased movement speed
-					''' */
+					Redução de 30% nos danos não radiantes
+					Aumento de 53% nos danos radiantes
+					Redução de 23% no custo de mana
+					Feitiços de cura curarão 4 pontos de vida adicionais
+					Aumento de 23% na velocidade de movimento
+					'''
 			}
 
 			SirenChestplate: {
@@ -1465,12 +1463,12 @@ Mods: {
 					Aumenta em 10% a probabilidade de surgirem notas de inspiração
 					Aumenta a duração dos seus empoderamentos sinfônicos em 6 segundos
 					'''
-				/* Tooltip_Legendary:
+				Tooltip_Legendary:
 					'''
-					15% increased symphonic damage
-					Increases the chance for inspiration notes to drop by 15%
-					Increases the duration of your symphonic empowerments by 9 seconds
-					''' */
+					Aumento de 15% nos danos sinfônicos
+					Aumenta em 15% a probabilidade de surgirem notas de inspiração
+					Aumenta a duração dos seus empoderamentos sinfônicos em 9 segundos
+					'''
 			}
 
 			SirenHelmet: {
@@ -1479,14 +1477,14 @@ Mods: {
 					'''
 					Aumento de 8% na velocidade de execução sinfônica
 					4% de aumento na chance de acerto crítico sinfônico
-					Aumenta a taxa de regeneração da inspiração em 20%.
+					Aumenta a taxa de regeneração da inspiração em 20%
 					'''
-				/* Tooltip_Legendary:
+				Tooltip_Legendary:
 					'''
-					12% increased symphonic playing speed
-					6% increased symphonic critical strike chance
-					Increases inspiration regeneration rate by 30%
-					''' */
+					Aumento de 12% na velocidade de execução sinfônica
+					6% de aumento na chance de acerto crítico sinfônico
+					Aumenta a taxa de regeneração da inspiração em 30%
+					'''
 				SetBonus: Ao atingir um inimigo com dano sinfônico, ocasionalmente uma criatura marinha é invocada para conceder um fortalecimento aos aliados próximos
 			}
 
@@ -1498,28 +1496,28 @@ Mods: {
 					6% de aumento na chance de acerto crítico sinfônico
 					Aumento de 15% na velocidade de movimento
 					'''
-				/* Tooltip_Legendary:
+				Tooltip_Legendary:
 					'''
-					15% increased symphonic damage
-					9% increased symphonic critical strike chance
-					23% increased movement speed
-					''' */
+					Aumento de 15% nos danos sinfônicos
+					9% de aumento na chance de acerto crítico sinfônico
+					Aumento de 23% na velocidade de movimento
+					'''
 			}
 
 			ViperChestplate: {
 				DisplayName: Jaqueta de Víbora
 				Tooltip:
 					'''
-					10% de aumento no dano de arremesso
+					Aumento de 10% no dano de arremesso
 					Aumento de 20% na velocidade de arremesso
-					Aumento de 15% na velocidade de arremesso
+					Aumento de 15% na agilidade de arremesso
 					'''
-				/* Tooltip_Legendary:
+				Tooltip_Legendary:
 					'''
-					15% increased throwing damage
-					30% increased throwing velocity
-					23% increased throwing speed
-					''' */
+					Aumento de 15% no dano de arremesso
+					Aumento de 30% na velocidade de arremesso
+					Aumento de 15% na agilidade de arremesso
+					'''
 			}
 
 			ViperHelmet: {
@@ -1530,12 +1528,12 @@ Mods: {
 					33% de chance de não consumir itens arremessados
 					Aumenta sua pontuação máxima de técnica em 2
 					'''
-				/* Tooltip_Legendary:
+				Tooltip_Legendary:
 					'''
-					30% increased throwing damage
-					50% chance not to consume thrown items
-					Increases your maximum technique points by 4
-					''' */
+					30% de aumento no dano de arremesso
+					50% de chance de não consumir itens arremessados
+					Aumenta sua pontuação máxima de técnica em 4
+					'''
 				SetBonus:
 					'''
 					O dano de arremesso tem {0}% de chance de envenenar os inimigos
@@ -1551,12 +1549,12 @@ Mods: {
 					25% de aumento na chance de acerto crítico ao arremessar
 					Aumento de 15% na velocidade de movimento
 					'''
-				/* Tooltip_Legendary:
+				Tooltip_Legendary:
 					'''
-					30% increased throwing damage
-					38% increased throwing critical strike chance
-					23% increased movement speed
-					''' */
+					30% de aumento no dano de arremesso
+					38% de aumento na chance de acerto crítico ao arremessar
+					Aumento de 23% na velocidade de movimento
+					'''
 			}
 
 			ScytheFantasma: {
@@ -1638,12 +1636,12 @@ Mods: {
 			}
 
 			SuspiciousLookingSkull_EternalHorror: {
-				// DisplayName: Suspicious Looking Skull
-				/* Tooltip:
+				DisplayName: Caveira suspeita
+				Tooltip:
 					'''
-					Summons ???
-					'You really shouldn't'
-					''' */
+					Invoca ???
+					'Você realmente não deveria'
+					'''
 			}
 
 			ConfettiGun_UI: {
@@ -1652,8 +1650,8 @@ Mods: {
 			}
 
 			ArchWyvernKite: {
-				// DisplayName: Arch Wyvern Kite
-				// Tooltip: ""
+				DisplayName: Pipa de Arqui-Serpe
+				Tooltip: ""
 			}
 		}
 
@@ -1705,7 +1703,7 @@ Mods: {
 
 			Ocram: {
 				DisplayName: Ocram
-				Bestiary: Este esquecido demônio corroído, que já foi o poderoso Imperador das Trevas, agora busca vingança contra todos os habitantes da superfície.
+				Bestiary: Este esquecido demônio corroído, que já foi um poderoso Imperador das Trevas, agora busca vingança contra todos os habitantes da superfície.
 
 				BossChecklistIntegration: {
 					SpawnInfo: Use uma [i:Consolaria/SuspiciousLookingSkull] à noite
@@ -1721,17 +1719,17 @@ Mods: {
 			TurkorNeck.DisplayName: Pescoço de Peruno
 
 			TurkortheUngrateful: {
-				DisplayName: Peruno o Ingrato
+				DisplayName: Peruno, o Ingrato
 				Bestiary: Existindo por puro despeito, esta monstruosidade realiza uma vingança anual contra aqueles que se atrevem a dar uma mordida no peru do Dia de Ação de Graças.
 
 				BossChecklistIntegration: {
-					EntryName: Peruno o Ingrato
+					EntryName: Peruno, o Ingrato
 					SpawnInfo: Use um [i:Consolaria/CursedStuffing] após invocar um peru de estimação
 					DespawnMessage: "{0} não ficou para o jantar!"
 				}
 			}
 
-			TurkortheUngratefulHead.DisplayName: Cabeça de Peruno o Ingrato
+			TurkortheUngratefulHead.DisplayName: Cabeça de Peruno, o Ingrato
 
 			DragonHornet: {
 				DisplayName: Vespa Dragão
@@ -1844,8 +1842,8 @@ Mods: {
 				WhenInvested8: Bombeie! Não, jogue fora! Ah, é você de novo.
 				Quote1: Pra ser sincero, um centavo pelos meus pensamentos não é muito.
 				Quote2: Se eu ganhasse um centavo por cada monstro que vi ontem à noite, ficaria ainda mais rico e um pouco menos assustado.
-				Quote3: Aquelas malditas geleias continuam tentando engolir minhas moedas!
-				Quote4: Se o dinheiro faz o mundo girar, este lugar então é muito pobre. Vamos mudar isso!
+				Quote3: Aquelas malditas geleias continuam tentando digerir minhas moedas!
+				Quote4: Se o dinheiro faz o mundo girar, este lugar então está parado no tempo. Vamos mudar isso!
 				Quote5: Sinto-me tão limpo, como uma máquina de fazer dinheiro!
 				Quote6: Você sabe o que eu mais gosto no ouro? O fato de que tenho muito dele!
 				Quote7: Ei, uma coisa que posso prometer é que nunca peço aos meus clientes que me julguem pelos meus vencedores. Peço-lhes que me julguem pelos meus perdedores, porque tenho tão poucos.
@@ -1865,24 +1863,24 @@ Mods: {
 			}
 
 			EternalHorror: {
-				// DisplayName: Emperor of Darkness
-				// Bestiary: Drawing power from a million souls, Ocram has finally reclaimed his spot as the greatest threat Terraria must face.
+				DisplayName: Imperador das Trevas
+				Bestiary: Extraindo poder de milhões de almas, Ocram finalmente retomou seu lugar como a maior ameaça que Terraria precisa enfrentar.
 
 				BossChecklistIntegration: {
-					// EntryName: Emperor of Darkness
-					// SpawnInfo: Use a [i:Consolaria/SuspiciousLookingSkull_EternalHorror] at any time
-					// DespawnMessage: "{0} disappears back into the abyss!"
+					EntryName: Imperador das Trevas
+					SpawnInfo: Use um [i:Consolaria/SuspiciousLookingSkull_EternalHorror] a qualquer hora
+					DespawnMessage: "{0} desaparece de volta às trevas!"
 				}
 			}
 
 			EternalServant: {
-				// DisplayName: Dark Servant
-				// Bestiary: Evil creatures manifested from Emperor of Darkness, brought forth to protect their master by any means necessary.
+				DisplayName: Servo das Trevas
+				Bestiary: Criaturas malignas manifestadas pelo Imperador das Trevas, trazidas à existência para proteger seu mestre por quaisquer meios necessários.
 			}
 
 			EyeOfTheEnd: {
-				// Bestiary: Mods.Consolaria.NPCs.EyeOfTheEnd.Bestiary
-				// DisplayName: Eye of the End
+				Bestiary: Mods.Consolaria.NPCs.EyeOfTheEnd.Bestiary
+				DisplayName: Olho do Fim
 			}
 		}
 
@@ -1893,7 +1891,7 @@ Mods: {
 			FireTrail.DisplayName: Trilha de Fogo
 			OcramLaser1.DisplayName: Laser de Ocram
 			OcramLaser2.DisplayName: Laser de Ocram
-			OcramScythe.DisplayName: Foice Demoníaca Suprema
+			OcramScythe.DisplayName: Suprema Foice Demoníaca
 			OcramSkull.DisplayName: Caveira Pavorosa
 			SpectralBomb.DisplayName: Bomba Espectral
 			SpectrallBall.DisplayName: Bola de luz Espectral
@@ -1972,20 +1970,20 @@ Mods: {
 			FiveStarBuffet_Food.DisplayName: Refeição Cinco Estrelas
 			Chocoplotion_Droplet.DisplayName: Gota de Chocolate
 			SeraphimHeal.DisplayName: Cura Serafim
-			SirenSeaCreature.DisplayName: Criatura marinha sereia
+			SirenSeaCreature.DisplayName: Criatura sereia marinha
 			AlbinoRunt.DisplayName: Albino nanico
 			.DisplayName: ""
-			// EternalHorrorLaser.DisplayName: Death Laser
-			// EternalHorrorCloneExplosion.DisplayName: Demonic Explosion
-			// EternalHorrorCloneExplosionSkull.DisplayName: Dread Skull
-			// EternalHorrorScythe.DisplayName: Supreme Demon Scythe
-			// EternalHorrorLaser_Big.DisplayName: Lethal Laser
-			// EternalHorrorLaser_Holdout.DisplayName: ""
-			// ConfettiGun_UI_Shot.DisplayName: ""
-			// EternalLaser_Remade.DisplayName: Eternal Laser
-			// FlamethrowerShotCopy.DisplayName: Flamethrower Shot Copy
-			// EternalScythe_Remade.DisplayName: Eternal Scythe
-			// ArchWyvernKiteProjectile.DisplayName: Arch Wyvern Kite
+			EternalHorrorLaser.DisplayName: Raio da Morte
+			EternalHorrorCloneExplosion.DisplayName: Explosão Demoníaca
+			EternalHorrorCloneExplosionSkull.DisplayName: Crânio Terrível
+			EternalHorrorScythe.DisplayName: Suprema Foice Demoníaca
+			EternalHorrorLaser_Big.DisplayName: Raio Letal
+			EternalHorrorLaser_Holdout.DisplayName: ""
+			ConfettiGun_UI_Shot.DisplayName: ""
+			EternalLaser_Remade.DisplayName: Raio Eterno
+			FlamethrowerShotCopy.DisplayName: Cópia de Disparo de Lança-chamas
+			EternalScythe_Remade.DisplayName: Foice Eterna
+			ArchWyvernKiteProjectile.DisplayName: Pipa Arqui-Serpe
 		}
 
 		Tiles: {
@@ -1994,14 +1992,14 @@ Mods: {
 		}
 
 		Conditions: {
-			// SellingDuringThanksgiving: During Thanksgiving
-			// SellingDuringOktoberfest: During Oktoberfest
-			// SellingDuringValentineDay: During Valentine's Day
-			// SellingIfMale: If the character is male
-			// SellingWhenWoman: If the character is female
-			// SellingDuringWishboneCooldown: When Wishbone is on cooldown
-			// TurkorDowned: If Turkor has been defeated
-			// OcramDowned: If Ocram has been defeated
+			SellingDuringThanksgiving: Durante o Dia de Ação de Graças
+			SellingDuringOktoberfest: Durante a Oktoberfest
+			SellingDuringValentineDay: Durante o Dia dos Namorados
+			SellingIfMale: Se o personagem for do sexo masculino
+			SellingWhenWoman: Se a personagem for do sexo feminino
+			SellingDuringWishboneCooldown: Quando Fúrcula está em tempo de recarga
+			TurkorDowned: Se Peruno tiver sido derrotado
+			OcramDowned: Se Ocram tiver sido derrotado
 		}
 
 		Configs: {
@@ -2012,7 +2010,7 @@ Mods: {
 					SeasonalEvents: Eventos Sazonais
 					Miscellaneous: Outros
 					WorldGeneration: Geração de Mundo
-					// Special: Special
+					Special: Special
 				}
 
 				easterEnabled: {
@@ -2074,8 +2072,8 @@ Mods: {
 				}
 
 				Ocram: {
-					// Label: Ocram's True Form
-					// Tooltip: Ocram's true form will be active in all worlds
+					Label: A Forma Verdadeira de Ocram
+					Tooltip: A forma verdadeira de Ocram estará ativa em todos os mundos
 				}
 			}
 		}
@@ -2093,27 +2091,27 @@ Mods: {
 
 			TurkorKillAchievement: {
 				FriendlyName: Fome por Matança... e Peru!
-				Description: Derrote Peruno o Ingrato, a monstruosidade em chamas do Dia de Ação de Graças.
+				Description: Derrote Peruno, o Ingrato, a monstruosidade em chamas do Dia de Ação de Graças.
 			}
 
 			EmperorOfDarknessKillAchievement: {
-				// FriendlyName: Dark Night of the Soul
-				// Description: Defeat the Emperor of Darkness, Ocram's true incarnation.
+				FriendlyName: O Ponto Zero
+				Description: Derrote o Imperador das Trevas, a verdadeira encarnação de Ocram.
 			}
 
 			WiensbrauAchievement: {
-				// FriendlyName: Bräu and Brawn
-				// Description: Survive a deadly attack with the power of Wiesnbräu.
+				FriendlyName: Cerveja e Dureza
+				Description: Sobreviva a um ataque mortal com o poder do Wiesnbräu.
 			}
 
 			McMoneypantsAchievement: {
-				// FriendlyName: Luckrative Deal
-				// Description: Invite Mc MoneyPants to your world and invest for three consecutive days.
+				FriendlyName: Negócio Sortucrativo
+				Description: Convide o Mc MoneyPants para o seu mundo e invista por três dias consecutivos..
 			}
 
 			HeartShrineAchievement: {
-				// FriendlyName: Warmth in the Cold
-				// Description: Discover a heart shrine in the icy depths.
+				FriendlyName: Resfriado Aconchegante
+				Description: Descubra um santuário do coração nas profundezas geladas.
 			}
 		}
 
@@ -2142,7 +2140,7 @@ Mods: {
 
 			Turkor: {
 				Author: por Synoxsis
-				DisplayName: Peruno o Ingrato
+				DisplayName: Peruno, o Ingrato
 			}
 
 			AltLepus: {
@@ -2151,13 +2149,13 @@ Mods: {
 			}
 
 			AltOcram: {
-				Author: por Delicious Saturn
-				// DisplayName: Otherworldly Ocram
+				Author: por Jteoh
+				DisplayName: Imagem espelhada (Otherworldly Ocram)
 			}
 
 			AltTurkor: {
 				Author: por Jteoh
-				DisplayName: Imagem espelhada (Otherworldly Ocram)
+				DisplayName: Doações Ingratas (Otherworldly Peruno, o Ingrato)
 			}
 		}
 	}

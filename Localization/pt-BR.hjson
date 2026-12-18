@@ -1,7 +1,7 @@
 Mods: {
 	Consolaria: {
-		// HeartShrineGenerationMessage: Adding some love
-		// JungleSanctumGenerationMessage: Hiding treasures
+		HeartShrineGenerationMessage: Adicionando um pouco de amor
+        JungleSanctumGenerationMessage: Escondendo tesouros
 		OcramSummonCondition: ""
 		EternalHorrorSummonCondition: em um mundo Lendário
 		CantUseSusSkull: "'não há efeito neste mundo'"
@@ -1994,16 +1994,16 @@ Mods: {
 		}
 
 		Conditions: {
-			// DrunkWorldCondition: Drops  only in 'drunk' worlds
-			// ForTheWorthyCondition: If you are worthy enough
-			// AnniversaryWorldCondition: Drops in Celebration worlds
-			// GetFixedBoiCondition: Drops on Legendary mode
-			// UpsideDownWorldCondition: Drops if you are upside down
-			// HardSeedsCondition: Drops in any of the hardcore seed worlds
-			// EasterDropCondition: Drops during Easter
-			// ThanksgivingDropCondition: Drops during Thanksgiving
-			// ChineseNewYearDropCondition: Drops during Chinese New Year
-			// LanternNightDropCondition: Drops during Lantern Night
+			DrunkWorldCondition: Apenas aparece em mundos 'bêbados'
+			ForTheWorthyCondition: Se você for digno o suficiente
+			AnniversaryWorldCondition: Apenas aparece em mundos de Celebração
+			GetFixedBoiCondition: Apenas aparece em mundos Lendários
+			UpsideDownWorldCondition: Apenas aparece caso esteja de Cabeça para baixo
+			HardSeedsCondition: Apenas aparece em mundos gerados no modo Hardcore
+			EasterDropCondition: Apenas aparece durante a Páscoa
+			ThanksgivingDropCondition: Apenas aparece durante a Ação de Graças
+			ChineseNewYearDropCondition: Apenas aparece durante o Ano Novo Chinês
+			LanternNightDropCondition: Apenas aparece em uma Noite de Lanternas
 			SellingDuringThanksgiving: Durante o Dia de Ação de Graças
 			SellingDuringOktoberfest: Durante a Oktoberfest
 			SellingDuringValentineDay: Durante o Dia dos Namorados

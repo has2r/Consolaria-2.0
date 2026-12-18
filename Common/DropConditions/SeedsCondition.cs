@@ -1,5 +1,6 @@
 ﻿using Terraria;
 using Terraria.GameContent.ItemDropRules;
+using Terraria.Localization;
 
 namespace Consolaria.Common {
     public class DrunkWorldCondition : IItemDropRuleCondition {
@@ -11,7 +12,7 @@ namespace Consolaria.Common {
 
         public bool CanShowItemDropInUI() => true;
 
-        public string GetConditionDescription() => "Drops  only in 'drunk' worlds";
+        public string GetConditionDescription() => Language.GetTextValue("Mods.Consolaria.Conditions.DrunkWorldCondition");
     }
 
     public class ForTheWorthyCondition : IItemDropRuleCondition {
@@ -23,7 +24,7 @@ namespace Consolaria.Common {
 
         public bool CanShowItemDropInUI() => true;
 
-        public string GetConditionDescription() => "If you are worthy enough";
+        public string GetConditionDescription() => Language.GetTextValue("Mods.Consolaria.Conditions.ForTheWorthyCondition");
     }
 
     public class AnniversaryWorldCondition : IItemDropRuleCondition {
@@ -35,7 +36,7 @@ namespace Consolaria.Common {
 
         public bool CanShowItemDropInUI() => true;
 
-        public string GetConditionDescription() => "Drops in Celebration worlds";
+        public string GetConditionDescription() => Language.GetTextValue("Mods.Consolaria.Conditions.AnniversaryWorldCondition");
     }
 
     public class GetFixedBoiCondition : IItemDropRuleCondition {
@@ -47,7 +48,7 @@ namespace Consolaria.Common {
 
         public bool CanShowItemDropInUI() => false;
 
-        public string GetConditionDescription() => "Drops on Legendary mode";
+        public string GetConditionDescription() => Language.GetTextValue("Mods.Consolaria.Conditions.GetFixedBoiCondition");
     }
 
     public class UpsideDownWorldCondition : IItemDropRuleCondition {
@@ -59,7 +60,7 @@ namespace Consolaria.Common {
 
         public bool CanShowItemDropInUI() => false;
 
-        public string GetConditionDescription() => "Drops if you are upside down";
+        public string GetConditionDescription() => Language.GetTextValue("Mods.Consolaria.Conditions.UpsideDownWorldCondition");
     }
 
     public class HardSeedsCondition : IItemDropRuleCondition {
@@ -71,6 +72,6 @@ namespace Consolaria.Common {
 
         public bool CanShowItemDropInUI() => false;
 
-        public string GetConditionDescription() => "Drops in any of the hardcore seed worlds";
+        public string GetConditionDescription() => Language.GetTextValue("Mods.Consolaria.Conditions.HardSeedsCondition");
     }
 }

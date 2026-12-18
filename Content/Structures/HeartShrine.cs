@@ -81,9 +81,9 @@ namespace Consolaria.Content.Structures {
         }
 
         public override void ModifyWorldGenTasks(List<GenPass> tasks, ref double totalWeight) {
-            int index = tasks.FindIndex(genpass => genpass.Name.Equals("Micro Biomes"));
+            int index = tasks.FindIndex(genpass => genpass.Name.Equals("Final Cleanup"));
             if (index != -1) {
-                tasks.Insert(index + 1, new HeartShrineGeneration("Heart Shrine", 10f));
+                tasks.Insert(index - 1, new HeartShrineGeneration("Heart Shrine", 10f));
             }
         }
     }
@@ -147,12 +147,22 @@ namespace Consolaria.Content.Structures {
                         switch (literallyHeartShrine[Y, X]) {
                             case 1:
                                 WorldGen.KillTile(posX, posY);
+                                Framing.GetTileSafely(posX, posY).LiquidAmount = 0;
                                 break;
                             case 2:
                                 WorldGen.KillTile(posX, posY);
                                 WorldGen.PlaceTile(posX, posY, TileID.SnowBlock);
+                                Framing.GetTileSafely(posX, posY).LiquidAmount = 0;
                                 break;
                         }
+                    }
+                }
+
+                for (int X = 0; X < height; X++) {
+                    for (int Y = 0; Y < width; Y++) {
+                        int posX = heartShrinePositionX + X;
+                        int posY = heartShrinePositionY + Y;
+                        WorldGen.PoundTile(posX, posY);
                     }
                 }
 

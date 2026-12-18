@@ -12,6 +12,7 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.IO;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.WorldBuilding;
@@ -81,7 +82,7 @@ namespace Consolaria.Content.Structures {
         }
 
         public override void ModifyWorldGenTasks(List<GenPass> tasks, ref double totalWeight) {
-            int index = tasks.FindIndex(genpass => genpass.Name.Equals("Final Cleanup"));
+            int index = tasks.FindIndex(genpass => genpass.Name.Equals("Smooth World"));
             if (index != -1) {
                 tasks.Insert(index - 1, new HeartShrineGeneration("Heart Shrine", 10f));
             }
@@ -94,7 +95,7 @@ namespace Consolaria.Content.Structures {
         protected override void ApplyPass(GenerationProgress progress, GameConfiguration configuration) {
             if (SeasonalEvents.configEnabled && !SeasonalEvents.IsValentineDay())
                 return;
-            progress.Message = "Adding some love";
+            progress.Message = Language.GetTextValue("Mods.Consolaria.HeartShrineGenerationMessage");
             GenerateHeartShrine();
         }
 
@@ -155,14 +156,6 @@ namespace Consolaria.Content.Structures {
                                 Framing.GetTileSafely(posX, posY).LiquidAmount = 0;
                                 break;
                         }
-                    }
-                }
-
-                for (int X = 0; X < height; X++) {
-                    for (int Y = 0; Y < width; Y++) {
-                        int posX = heartShrinePositionX + X;
-                        int posY = heartShrinePositionY + Y;
-                        WorldGen.PoundTile(posX, posY);
                     }
                 }
 

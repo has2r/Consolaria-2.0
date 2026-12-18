@@ -1,5 +1,7 @@
 Mods: {
 	Consolaria: {
+		// HeartShrineGenerationMessage: Adding some love
+		// JungleSanctumGenerationMessage: Hiding treasures
 		OcramSummonCondition: ""
 		EternalHorrorSummonCondition: em um mundo Lendário
 		CantUseSusSkull: "'não há efeito neste mundo'"
@@ -1992,6 +1994,16 @@ Mods: {
 		}
 
 		Conditions: {
+			// DrunkWorldCondition: Drops  only in 'drunk' worlds
+			// ForTheWorthyCondition: If you are worthy enough
+			// AnniversaryWorldCondition: Drops in Celebration worlds
+			// GetFixedBoiCondition: Drops on Legendary mode
+			// UpsideDownWorldCondition: Drops if you are upside down
+			// HardSeedsCondition: Drops in any of the hardcore seed worlds
+			// EasterDropCondition: Drops during Easter
+			// ThanksgivingDropCondition: Drops during Thanksgiving
+			// ChineseNewYearDropCondition: Drops during Chinese New Year
+			// LanternNightDropCondition: Drops during Lantern Night
 			SellingDuringThanksgiving: Durante o Dia de Ação de Graças
 			SellingDuringOktoberfest: Durante a Oktoberfest
 			SellingDuringValentineDay: Durante o Dia dos Namorados

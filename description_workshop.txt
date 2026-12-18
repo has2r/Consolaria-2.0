@@ -65,9 +65,10 @@ Contributors:
 [h1]Links[/h1]
 
 🌐 [url=https://discord.gg/DTABXbd]Discord[/url]
-📖 [url=https://terrariamods.wiki.gg/wiki/Consolaria]Consolaria Wiki[/url]
+📖 [url=https://terrariamods.wiki.gg/wiki/Consolaria]Wiki[/url]
 🌳 [url=https://forums.terraria.org/index.php?threads/consolaria.62570]Forum post[/url]
 🍂 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3456940039]Rise of Ages[/url] - our main project
 💻 [url=https://github.com/has2r/Consolaria-2.0]Mod source on GitHub[/url]
 
-💟 [url=https://www.buymeacoffee.com/roagang]Donations[/url]
+
+Thanks to Re-Logic for making this amazing game, and thanks to you for playing!

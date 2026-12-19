@@ -12,6 +12,7 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.IO;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.WorldBuilding;
@@ -81,9 +82,9 @@ namespace Consolaria.Content.Structures {
         }
 
         public override void ModifyWorldGenTasks(List<GenPass> tasks, ref double totalWeight) {
-            int index = tasks.FindIndex(genpass => genpass.Name.Equals("Micro Biomes"));
+            int index = tasks.FindIndex(genpass => genpass.Name.Equals("Smooth World"));
             if (index != -1) {
-                tasks.Insert(index + 1, new HeartShrineGeneration("Heart Shrine", 10f));
+                tasks.Insert(index - 1, new HeartShrineGeneration("Heart Shrine", 10f));
             }
         }
     }
@@ -94,7 +95,7 @@ namespace Consolaria.Content.Structures {
         protected override void ApplyPass(GenerationProgress progress, GameConfiguration configuration) {
             if (SeasonalEvents.configEnabled && !SeasonalEvents.IsValentineDay())
                 return;
-            progress.Message = "Adding some love";
+            progress.Message = Language.GetTextValue("Mods.Consolaria.HeartShrineGenerationMessage");
             GenerateHeartShrine();
         }
 
@@ -147,10 +148,12 @@ namespace Consolaria.Content.Structures {
                         switch (literallyHeartShrine[Y, X]) {
                             case 1:
                                 WorldGen.KillTile(posX, posY);
+                                Framing.GetTileSafely(posX, posY).LiquidAmount = 0;
                                 break;
                             case 2:
                                 WorldGen.KillTile(posX, posY);
                                 WorldGen.PlaceTile(posX, posY, TileID.SnowBlock);
+                                Framing.GetTileSafely(posX, posY).LiquidAmount = 0;
                                 break;
                         }
                     }

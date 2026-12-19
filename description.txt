@@ -49,9 +49,12 @@ Contributors:
 - Gaerzi - calendar code optimization
 - kittenchilly - multiplayer boss scaling improvement
 - Efromomr - some Mc MoneyPants interaction quotes
-- HenryChe, htoya23, alinahvoshch, kkraken - Russian localization
+- HenryChe, htoya23, alinahvoshch, Kraken00011 - Russian localization
 - Auraz, Ningunomas - Spanish localization
 - KaffaZ - Brazilian Portuguese localization
 
 
 Find the links to our Discord server, other projects, source code and donations on Consolaria's official forum page.
+
+
+Thanks to Re-Logic for making this amazing game, and thanks to you for playing!

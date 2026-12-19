@@ -1,1 +1,5 @@
-- Small tweaks
+- Heart Shrine structures no longer break in For The Worthy worlds
+- Fixed the player using the wrong frame when falling/jumping
+- Updated Portuguese localization
+- Updated Russian localization
+- Bestiary conditions and world generation text can now be localized

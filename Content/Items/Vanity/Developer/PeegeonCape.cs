@@ -89,6 +89,9 @@ sealed class PeegeonCapeWingsLogic : ModPlayer {
     }
 
     public override void PostUpdate() {
+        if (!IsWingsActive) {
+            return;
+        }
         bool flag3 = Player.CanVisuallyHoldItem(Player.HeldItem);
         bool flag4 = false;
         if (flag3 && Player.inventory[Player.selectedItem].holdStyle == 1 && (!Player.wet || !Player.inventory[Player.selectedItem].noWet) && (!Player.happyFunTorchTime || Player.inventory[Player.selectedItem].createTile != 4)) {

@@ -52,16 +52,17 @@ Contributors:
 - **Gaerzi** - calendar code optimization
 - **kittenchilly** - multiplayer boss scaling improvement
 - **Efromomr** - some Mc MoneyPants interaction quotes
-- **HenryChe, htoya23, alinahvoshch, kkraken** - Russian localization
+- **HenryChe, htoya23, alinahvoshch, Kraken00011** - Russian localization
 - **Auraz, Ningunomas** - Spanish localization
 - **KaffaZ** - Brazilian Portuguese localization
 
 ## Links
 
 🌐 [Discord](https://discord.gg/DTABXbd)  
-📖 [Consolaria Wiki](https://terrariamods.wiki.gg/wiki/Consolaria)  
+📖 [Wiki](https://terrariamods.wiki.gg/wiki/Consolaria)  
 🌳 [Forum post](https://forums.terraria.org/index.php?threads/consolaria.62570)  
 🍂 [Rise of Ages](https://steamcommunity.com/sharedfiles/filedetails/?id=3456940039) - our main project  
 🖥 [Mod on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=2864843929)  
 
-💟 [Donations](https://www.buymeacoffee.com/roagang)
+
+Thanks to Re-Logic for making this amazing game, and thanks to you for playing!

@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.IO;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.WorldBuilding;
 
@@ -25,7 +26,7 @@ namespace Consolaria.Content.Structures {
         public JungleSanctumGeneration(string name, float loadWeight) : base(name, loadWeight) { }
 
         protected override void ApplyPass(GenerationProgress progress, GameConfiguration configuration) {
-            progress.Message = "Hiding treasures";
+            progress.Message = Language.GetTextValue("Mods.Consolaria.JungleSanctumGenerationMessage");
             GenerateJungleSanctum();
         }
 

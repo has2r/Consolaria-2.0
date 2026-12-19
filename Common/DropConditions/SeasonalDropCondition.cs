@@ -1,5 +1,6 @@
 ﻿using Terraria.GameContent.Events;
 using Terraria.GameContent.ItemDropRules;
+using Terraria.Localization;
 
 namespace Consolaria.Common {
     public class EasterDropCondition : IItemDropRuleCondition {
@@ -11,7 +12,7 @@ namespace Consolaria.Common {
 
         public bool CanShowItemDropInUI() => true;
 
-        public string GetConditionDescription() => "Drops during Easter";
+        public string GetConditionDescription() => Language.GetTextValue("Mods.Consolaria.Conditions.EasterDropCondition");
     }
 
     public class ThanksgivingDropCondition : IItemDropRuleCondition {
@@ -23,7 +24,7 @@ namespace Consolaria.Common {
 
         public bool CanShowItemDropInUI() => true;
 
-        public string GetConditionDescription() => "Drops during Thanksgiving";
+        public string GetConditionDescription() => Language.GetTextValue("Mods.Consolaria.Conditions.ThanksgivingDropCondition");
     }
 
     public class ChineseNewYearDropCondition : IItemDropRuleCondition {
@@ -35,7 +36,7 @@ namespace Consolaria.Common {
 
         public bool CanShowItemDropInUI() => true;
 
-        public string GetConditionDescription() => "Drops during Chinese New Year";
+        public string GetConditionDescription() => Language.GetTextValue("Mods.Consolaria.Conditions.ChineseNewYearDropCondition");
     }
 
     public class LanternNightDropCondition : IItemDropRuleCondition {
@@ -47,6 +48,6 @@ namespace Consolaria.Common {
 
         public bool CanShowItemDropInUI() => false;
 
-        public string GetConditionDescription() => "Drops during Lantern Night";
+        public string GetConditionDescription() => Language.GetTextValue("Mods.Consolaria.Conditions.LanternNightDropCondition");
     }
 }

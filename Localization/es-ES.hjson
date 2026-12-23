@@ -1,7 +1,7 @@
 Mods: {
 	Consolaria: {
-		// HeartShrineGenerationMessage: Adding some love
-		// JungleSanctumGenerationMessage: Hiding treasures
+		HeartShrineGenerationMessage: Añadiendo un poco de amor
+		JungleSanctumGenerationMessage: Escondiendo tesoros
 		OcramSummonCondition: ""
 		EternalHorrorSummonCondition: en un mundo Legendario
 		CantUseSusSkull: "'No tiene efecto en este mundo'"
@@ -2011,16 +2011,16 @@ Mods: {
 		}
 
 		Conditions: {
-			// DrunkWorldCondition: Drops  only in 'drunk' worlds
-			// ForTheWorthyCondition: If you are worthy enough
-			// AnniversaryWorldCondition: Drops in Celebration worlds
-			// GetFixedBoiCondition: Drops on Legendary mode
-			// UpsideDownWorldCondition: Drops if you are upside down
-			// HardSeedsCondition: Drops in any of the hardcore seed worlds
-			// EasterDropCondition: Drops during Easter
-			// ThanksgivingDropCondition: Drops during Thanksgiving
-			// ChineseNewYearDropCondition: Drops during Chinese New Year
-			// LanternNightDropCondition: Drops during Lantern Night
+			DrunkWorldCondition: Se obtiene solo en mundos 'borrachos'
+			ForTheWorthyCondition: Si eres lo suficientemente digno
+			AnniversaryWorldCondition: Se obtiene en mundos de Celebración
+			GetFixedBoiCondition: Se obtiene en modo Legendario
+			UpsideDownWorldCondition: Se obtiene si estás boca abajo
+			HardSeedsCondition: Se obtiene en cualquiera de las semillas de mundo extremas
+			EasterDropCondition: Se obtiene durante Pascua
+			ThanksgivingDropCondition: Se obtiene durante Acción de Gracias
+			ChineseNewYearDropCondition: Se obtiene durante el Año Nuevo Chino
+			LanternNightDropCondition: Se obtiene durante la Noche de Linternas
 			SellingDuringThanksgiving: Durante el Día de Acción de Gracias
 			SellingDuringOktoberfest: Durante Oktoberfest
 			SellingDuringValentineDay: Durante el Día de San Valentín
@@ -2179,7 +2179,7 @@ Mods: {
 
 			AltOcram: {
 				Author: por Delicious Saturn
-				// DisplayName: Otherworldly Ocram
+				DisplayName: Otherworldly Ocram
 			}
 
 			AltTurkor: {

@@ -1,0 +1,2135 @@
+Mods: {
+	Consolaria: {
+		HeartShrineGenerationMessage: 增添一些爱意
+		JungleSanctumGenerationMessage: 藏匿宝藏
+		OcramSummonCondition: ""
+		EternalHorrorSummonCondition: 在传奇世界中
+		CantUseSusSkull: "'它在这个世界中毫无作用'"
+		Credits: Consolaria 制作名单
+		Credits_Terraria: Terraria 制作名单
+		Ty: "[w/0:感谢游玩！]"
+
+		ConsolariaCreditsRollCategory_Creators: {
+			1: 开发者
+			2: has2r
+			3: peege.on
+			4: Serork
+		}
+
+		ConsolariaCreditsRollCategory_Contributors1: {
+			1: 贡献者
+			2: KondiU
+			3: DrunkenCat
+			4: Synoxsis
+			5: Jteoh
+			6: DeliciousSaturn
+			7: Fyerow
+			8: Croul
+			9: EduaRRdo
+			10: StrikerRKT
+			11: Sparcdoctor
+			12: CrezyDud
+		}
+
+		ConsolariaCreditsRollCategory_Contributors2: {
+		}
+
+		ConsolariaCreditsRollCategory_Contributors3: {
+			1: OnesAndZer0s
+			2: CKnight
+			3: Heretic
+			4: Bripe
+			5: Obesedog
+			6: Nokilos
+			7: MeuRan
+			8: shekel
+			9: OrcaRequiem
+			10: minichibis
+			11: cleo.
+			12: ma3allim
+		}
+
+		ConsolariaCreditsRollCategory_Contributors4: {
+		}
+
+		ConsolariaCreditsRollCategory_Contributors5: {
+			1: Lion8cake
+			2: Gaerzi
+			3: kittenchilly
+			4: Efromomr
+			5: HenryChe
+			6: htoya23
+			7: alinahvoshch
+			8: Kraken00011
+			9: Auraz
+			10: Ningunomas
+			11: KaffaZ
+		}
+
+		DownloadRoA: 来看看 Consolaria 团队打造的 Rise of Ages 吧！
+		DownloadRoA2: （隐藏）
+		DownloadThorium: Consolaria x 瑟银模组联动内容现已推出！
+		DownloadThorium2: （隐藏）
+		LepusDropCondition: 天兔不在场时掉落
+		ValentineRingTooltip1: 把它送给那个特别的人吧！
+		ValentineRingTooltip2:
+			'''
+			缓慢恢复生命
+			提高跳跃高度
+			'''
+		ValentineRingTooltip3: 所有者：{0}
+		ValentineRingTooltip4: 赠送者：{0}
+		McMoneypantsInvitationUsage: 请柬飞向了它的收件人……
+		Munchies.McMoneypantsInvitation.HowToAcquire: 可从红包中获得
+		McMoneypantsButton1Text: 投资
+		Others.NPCTitle: "{0} {1}"
+
+		Biomes: {
+			RabbitInvasionBiome: {
+				DisplayName: 兔兔入侵
+				TownNPCDialogueName: 兔兔入侵生物群系
+			}
+		}
+
+		Buffs: {
+			Android: {
+				DisplayName: 宠物安卓机器人
+				Description: 哔——啵——
+			}
+
+			Bat: {
+				DisplayName: 宠物蝙蝠
+				Description: 外出觅食鲜血
+			}
+
+			Cupid: {
+				DisplayName: 宠物丘比特
+				Description: 热爱爱情
+			}
+
+			Drone: {
+				DisplayName: 宠物无人机
+				Description: 一架无人机正跟随着你
+			}
+
+			Drunk: {
+				DisplayName: 醉酒
+				Description:
+					'''
+					受到的伤害降低 50%
+					造成的伤害降低 50%
+					'''
+			}
+
+			EasterBunny: {
+				DisplayName: 复活节兔兔
+				Description: 复活节兔兔将为你而战
+			}
+
+			Elfa: {
+				DisplayName: 宠物 Elfa
+				Description: 一只特别的精灵
+			}
+
+			EyeOfEternity: {
+				DisplayName: 永恒之眼
+				Description: 永恒之眼将为你而战
+			}
+
+			FruitfulPlate: {
+				DisplayName: 丰盛果盘
+				Description: 你就是主菜
+			}
+
+			GoldenCarrotDebuff: {
+				DisplayName: 金胡萝卜诅咒
+				Description:
+					'''
+					无法再食用金胡萝卜
+					防御力略微降低
+					'我早就告诉过你那是金胡萝卜，我早就说过！！！'
+					'''
+			}
+
+			GoldenTurtle: {
+				DisplayName: 宠物金龟
+				Description: 稀有的乌龟
+			}
+
+			GuineaPig: {
+				DisplayName: 宠物豚鼠
+				Description: 简直可爱极了
+			}
+
+			Leprechaun: {
+				DisplayName: 宠物奥菲夫小矮妖
+				Description: 浑身都是钱币
+			}
+
+			LilMarco: {
+				DisplayName: 小马哥
+				Description: 邪恶本体正跟随着你
+			}
+
+			MythicalWyvernling: {
+				DisplayName: 神龙幼崽
+				Description: 一只神龙幼崽正跟随着你
+			}
+
+			PetTurkey: {
+				DisplayName: 宠物火鸡
+				Description: 又大又肥的火鸡
+			}
+
+			Slime: {
+				DisplayName: 宠物史莱姆
+				Description: 一团真正的史莱姆
+			}
+
+			SmallLepus: {
+				DisplayName: 天兔宝宝
+				Description: 它还不会下蛋……暂时不会！
+			}
+
+			Stunned: {
+				DisplayName: 眩晕
+				Description: 因爱而麻痹
+			}
+
+			Tiphia: {
+				DisplayName: 宠物土蜂
+				Description: 别让它蛰到你
+			}
+
+			WeirdTurkey: {
+				DisplayName: 怪火鸡
+				Description: 怪火鸡将为你而战
+			}
+
+			Werewolf: {
+				DisplayName: 宠物狼人
+				Description: 人类最好的朋友
+			}
+
+			Zombie: {
+				DisplayName: 宠物僵尸
+				Description: 以脑子为食
+			}
+
+			Fortuned: {
+				DisplayName: 幸运加身
+				Description: 你觉得自己非常幸运
+			}
+
+			Worm: {
+				DisplayName: 宠物蠕虫
+				Description: 可不是给鱼吃的
+			}
+
+			OldLady: {
+				DisplayName: 宠物老太太
+				Description: 不要以貌取人
+			}
+
+			JadeBuff: {
+				DisplayName: 翡翠祝福
+				Description: 伤害与防御力提高
+			}
+
+			UtensilPokerDebuff: {
+				DisplayName: 餐具穿刺减益
+				Description: ""
+			}
+
+			SingerTurkeyBuff: {
+				DisplayName: 歌手火鸡增益
+				Description: ""
+			}
+
+			SeraphimCooldown: {
+				DisplayName: 天国排斥
+				Description: 天使拥抱正在充能
+			}
+
+			SeraphimBuff: {
+				DisplayName: 天使拥抱
+				Description: 自由翱翔，接触友军时为其治疗
+			}
+
+			AlbinoRuntBuff: {
+				DisplayName: 宠物白化幼兽
+				Description: 无法在野外生存
+			}
+		}
+
+		Items: {
+			SparklyWings: {
+				DisplayName: 闪耀翅膀
+				Tooltip: "{$CommonItemTooltip.FlightAndSlowfall}"
+			}
+
+			ValentineRing: {
+				DisplayName: 情人节戒指
+				Tooltip: ""
+			}
+
+			AncientPhantasmalHeadgear: {
+				DisplayName: 远古灵能头饰
+				Tooltip: "{$Items.PhantasmalHeadgear.Tooltip}"
+				Tooltip_Legendary: "{$Items.PhantasmalHeadgear.Tooltip_Legendary}"
+			}
+
+			AncientPhantasmalRobe: {
+				DisplayName: 远古灵能盔甲
+				Tooltip: "{$Items.PhantasmalRobe.Tooltip}"
+				Tooltip_Legendary: "{$Items.PhantasmalRobe.Tooltip_Legendary}"
+			}
+
+			AncientPhantasmalSubligar: {
+				DisplayName: 远古灵能衬裤
+				Tooltip: "{$Items.PhantasmalSubligar.Tooltip}"
+				Tooltip_Legendary: "{$Items.PhantasmalSubligar.Tooltip_Legendary}"
+			}
+
+			PhantasmalHeadgear: {
+				DisplayName: 灵能头饰
+				Tooltip:
+					'''
+					最大魔力值增加 50
+					魔法伤害提高 10%
+					魔法暴击率提高 10%
+					'''
+				Tooltip_Legendary:
+					'''
+					最大魔力值增加 50
+					魔法伤害提高 15%
+					魔法暴击率提高 15%
+					'''
+				SetBonus: 从附近敌怪身上汲取魔力
+			}
+
+			PhantasmalRobe: {
+				DisplayName: 灵能盔甲
+				Tooltip:
+					'''
+					最大魔力值增加 70
+					魔法伤害提高 15%
+					'''
+				Tooltip_Legendary:
+					'''
+					最大魔力值增加 70，魔力消耗降低 23%
+					魔法伤害提高 23%
+					'''
+			}
+
+			PhantasmalSubligar: {
+				DisplayName: 灵能衬裤
+				Tooltip:
+					'''
+					最大魔力值增加 30
+					魔法伤害提高 5%
+					移动速度提高 12%
+					'''
+				Tooltip_Legendary:
+					'''
+					最大魔力值增加 30
+					魔法伤害提高 8%
+					移动速度提高 18%
+					'''
+			}
+
+			AncientDragonBreastplate: {
+				DisplayName: 远古龙胸甲
+				Tooltip: "{$Items.DragonBreastplate.Tooltip}"
+				Tooltip_Legendary: "{$Items.DragonBreastplate.Tooltip_Legendary}"
+			}
+
+			AncientDragonGreaves: {
+				DisplayName: 远古龙护胫
+				Tooltip: "{$Items.DragonGreaves.Tooltip}"
+				Tooltip_Legendary: "{$Items.DragonGreaves.Tooltip_Legendary}"
+			}
+
+			AncientDragonMask: {
+				DisplayName: 远古龙面具
+				Tooltip: "{$Items.DragonMask.Tooltip}"
+				Tooltip_Legendary: "{$Items.DragonMask.Tooltip_Legendary}"
+			}
+
+			DragonBreastplate: {
+				DisplayName: 龙胸甲
+				Tooltip:
+					'''
+					近战伤害提高 10%
+					近战暴击率提高 10%
+					近战速度提高 15%
+					'''
+				Tooltip_Legendary:
+					'''
+					近战伤害提高 15%
+					近战暴击率提高 15%
+					近战速度提高 15%
+					提供少量生命再生
+					敌怪更有可能以你为目标
+					'''
+			}
+
+			DragonGreaves: {
+				DisplayName: 龙护胫
+				Tooltip:
+					'''
+					近战伤害提高 5%
+					近战暴击率提高 5%
+					移动速度提高 20%
+					'''
+				Tooltip_Legendary:
+					'''
+					近战伤害提高 8%
+					近战暴击率提高 8%
+					移动速度提高 30%
+					提供少量生命再生
+					敌怪更有可能以你为目标
+					'''
+			}
+
+			DragonMask: {
+				DisplayName: 龙面具
+				Tooltip:
+					'''
+					近战伤害提高 15%
+					近战速度提高 15%
+					'''
+				Tooltip_Legendary:
+					'''
+					近战伤害提高 23%
+					近战速度提高 15%
+					提供少量生命再生
+					敌怪更有可能以你为目标
+					'''
+				SetBonus: 受到伤害后迸发出烈焰
+			}
+
+			OstaraBoots: {
+				DisplayName: 奥丝塔拉之靴
+				Tooltip: 允许穿戴者最多连续进行 5 次兔子跳
+			}
+
+			OstaraHat: {
+				DisplayName: 奥丝塔拉之帽
+				Tooltip: 移动速度提高 7%
+				SetBonus: 免疫掉落伤害
+			}
+
+			OstaraJacket: {
+				DisplayName: 奥丝塔拉夹克
+				Tooltip: 移动速度提高 7%
+			}
+
+			AncientTitanHelmet: {
+				DisplayName: 远古泰坦头盔
+				Tooltip: "{$Items.TitanHelmet.Tooltip}"
+				Tooltip_Legendary: "{$Items.TitanHelmet.Tooltip_Legendary}"
+			}
+
+			AncientTitanLeggings: {
+				DisplayName: 远古泰坦护腿
+				Tooltip: "{$Items.TitanLeggings.Tooltip}"
+				Tooltip_Legendary: "{$Items.TitanLeggings.Tooltip_Legendary}"
+			}
+
+			AncientTitanMail: {
+				DisplayName: 远古泰坦铠甲
+				Tooltip: "{$Items.TitanMail.Tooltip}"
+				Tooltip_Legendary: "{$Items.TitanMail.Tooltip_Legendary}"
+			}
+
+			TitanHelmet: {
+				DisplayName: 泰坦头盔
+				Tooltip:
+					'''
+					远程伤害提高 10%
+					远程暴击率提高 10%
+					有 25% 的几率不消耗弹药
+					'''
+				Tooltip_Legendary:
+					'''
+					远程伤害提高 15%
+					远程暴击率提高 15%
+					有 25% 的几率不消耗弹药
+					'''
+				SetBonus:
+					'''
+					使用远程武器会触发后座冲击波
+					双击 {0} 可开关此效果
+					'''
+			}
+
+			TitanLeggings: {
+				DisplayName: 泰坦护腿
+				Tooltip:
+					'''
+					远程伤害提高 10%
+					移动速度提高 18%
+					有 15% 的几率不消耗弹药
+					'''
+				Tooltip_Legendary:
+					'''
+					远程伤害提高 15%
+					移动速度提高 27%
+					有 15% 的几率不消耗弹药
+					'''
+			}
+
+			TitanMail: {
+				DisplayName: 泰坦铠甲
+				Tooltip:
+					'''
+					远程伤害提高 15%
+					远程暴击率提高 10%
+					有 20% 的几率不消耗弹药
+					'''
+				Tooltip_Legendary:
+					'''
+					远程伤害提高 23%
+					远程暴击率提高 25%
+					有 20% 的几率不消耗弹药
+					'''
+			}
+
+			AncientWarlockHood: {
+				DisplayName: 远古术士兜帽
+				Tooltip: "{$Items.WarlockHood.Tooltip}"
+				Tooltip_Legendary: "{$Items.WarlockHood.Tooltip_Legendary}"
+			}
+
+			AncientWarlockLeggings: {
+				DisplayName: 远古术士护腿
+				Tooltip: "{$Items.WarlockLeggings.Tooltip}"
+				Tooltip_Legendary: "{$Items.WarlockLeggings.Tooltip_Legendary}"
+			}
+
+			AncientWarlockRobe: {
+				DisplayName: 远古术士长袍
+				Tooltip: "{$Items.WarlockRobe.Tooltip}"
+				Tooltip_Legendary: "{$Items.WarlockRobe.Tooltip_Legendary}"
+			}
+
+			WarlockHood: {
+				DisplayName: 术士兜帽
+				Tooltip:
+					'''
+					仆从数量上限增加 1
+					召唤伤害提高 20%
+					'''
+				Tooltip_Legendary:
+					'''
+					仆从数量上限增加 1
+					召唤伤害提高 27%
+					鞭子范围提高 23%
+					'''
+				SetBonus: 仆从击杀敌怪时为玩家恢复生命
+			}
+
+			WarlockLeggings: {
+				DisplayName: 术士护腿
+				Tooltip:
+					'''
+					仆从数量上限增加 1
+					召唤伤害提高 20%
+					移动速度提高 15%
+					'''
+				Tooltip_Legendary:
+					'''
+					仆从数量上限增加 2
+					哨兵数量上限增加 1
+					召唤伤害提高 27%
+					移动速度提高 23%
+					'''
+			}
+
+			WarlockRobe: {
+				DisplayName: 术士长袍
+				Tooltip:
+					'''
+					仆从数量上限增加 1
+					召唤伤害提高 20%
+					'''
+				Tooltip_Legendary:
+					'''
+					仆从数量上限增加 2
+					哨兵数量上限增加 1
+					召唤伤害提高 27%
+					'''
+			}
+
+			AlbinoAntlionBanner: {
+				DisplayName: 白化蚁狮旗
+				Tooltip: "{$CommonItemTooltip.BannerBonus}白化蚁狮"
+			}
+
+			AlbinoChargerBanner: {
+				DisplayName: 白化蚁狮马旗
+				Tooltip: "{$CommonItemTooltip.BannerBonus}白化蚁狮马"
+			}
+
+			ArchDemonBanner: {
+				DisplayName: 大恶魔旗
+				Tooltip: "{$CommonItemTooltip.BannerBonus}大恶魔"
+			}
+
+			ArchWyvernBanner: {
+				DisplayName: 大飞龙旗
+				Tooltip: "{$CommonItemTooltip.BannerBonus}大飞龙"
+			}
+
+			DisasterBunnyBanner: {
+				DisplayName: 病兔旗
+				Tooltip: "{$CommonItemTooltip.BannerBonus}病兔"
+			}
+
+			DragonHornetBanner: {
+				DisplayName: 龙黄蜂旗
+				Tooltip: "{$CommonItemTooltip.BannerBonus}龙黄蜂"
+			}
+
+			DragonSkullBanner: {
+				DisplayName: 龙骷髅头旗
+				Tooltip: "{$CommonItemTooltip.BannerBonus}龙骷髅头"
+			}
+
+			DragonSnatcherBanner: {
+				DisplayName: 龙抓人草旗
+				Tooltip: "{$CommonItemTooltip.BannerBonus}龙抓人草"
+			}
+
+			FleshAxeBanner: {
+				DisplayName: 血肉斧旗
+				Tooltip: "{$CommonItemTooltip.BannerBonus}血肉斧"
+			}
+
+			FleshMummyBanner: {
+				DisplayName: 血肉木乃伊旗
+				Tooltip: "{$CommonItemTooltip.BannerBonus}血肉木乃伊"
+			}
+
+			FleshSlimeBanner: {
+				DisplayName: 血肉史莱姆旗
+				Tooltip: "{$CommonItemTooltip.BannerBonus}血肉史莱姆"
+			}
+
+			MythicalWyvernBanner: {
+				DisplayName: 神龙旗
+				Tooltip: "{$CommonItemTooltip.BannerBonus}神龙"
+			}
+
+			OrcaBanner: {
+				DisplayName: 虎鲸旗
+				Tooltip: "{$CommonItemTooltip.BannerBonus}虎鲸"
+			}
+
+			ShadowHammerBanner: {
+				DisplayName: 暗影锤旗
+				Tooltip: "{$CommonItemTooltip.BannerBonus}暗影锤"
+			}
+
+			ShadowMummyBanner: {
+				DisplayName: 暗影木乃伊旗
+				Tooltip: "{$CommonItemTooltip.BannerBonus}暗影木乃伊"
+			}
+
+			ShadowSlimeBanner: {
+				DisplayName: 暗影史莱姆旗
+				Tooltip: "{$CommonItemTooltip.BannerBonus}暗影史莱姆"
+			}
+
+			SpectralElementalBanner: {
+				DisplayName: 灵能精旗
+				Tooltip: "{$CommonItemTooltip.BannerBonus}灵能精"
+			}
+
+			SpectralGastropodBanner: {
+				DisplayName: 灵能腹足怪旗
+				Tooltip: "{$CommonItemTooltip.BannerBonus}灵能腹足怪"
+			}
+
+			SpectralMummyBanner: {
+				DisplayName: 灵能木乃伊旗
+				Tooltip: "{$CommonItemTooltip.BannerBonus}灵能木乃伊"
+			}
+
+			VampireMinerBanner: {
+				DisplayName: 吸血鬼矿工旗
+				Tooltip: "{$CommonItemTooltip.BannerBonus}吸血鬼矿工"
+			}
+
+			LepusBag: {
+				DisplayName: 宝藏袋（天兔）
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			LepusMask: {
+				DisplayName: 天兔面具
+				Tooltip: ""
+			}
+
+			LepusMusicBox: {
+				DisplayName: 八音盒（天兔）
+				Tooltip: ""
+			}
+
+			LepusRelic: {
+				DisplayName: 天兔遗物
+				Tooltip: ""
+			}
+
+			LepusTrophy: {
+				DisplayName: 天兔纪念章
+				Tooltip: ""
+			}
+
+			OstarasGift: {
+				DisplayName: 奥丝塔拉的赠礼
+				Tooltip:
+					'''
+					敌怪死亡时可能留下巧克力蛋
+					蛋被打破后会掉落生命心和魔力星
+					'''
+			}
+
+			RabbitFoot: {
+				DisplayName: 兔脚
+				Tooltip:
+					'''
+					召唤一只天兔宝宝
+					'好运只是幻觉，但兔兔可不是'
+					'''
+			}
+
+			CursedFang: {
+				DisplayName: 诅咒尖牙
+				Tooltip:
+					'''
+					召唤小马哥
+					'你现在是我的朋友了'
+					'''
+			}
+
+			EerieOcramMusicBox: {
+				DisplayName: 八音盒（诡异奥库瑞姆）
+				Tooltip: ""
+			}
+
+			OcramBag: {
+				DisplayName: 宝藏袋（奥库瑞姆）
+				DisplayName_Legendary: 宝藏袋（黑暗皇帝）
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			OcramMask: {
+				DisplayName: 奥库瑞姆面具
+				Tooltip: ""
+			}
+
+			OcramMusicBox: {
+				DisplayName: 八音盒（奥库瑞姆）
+				Tooltip: ""
+			}
+
+			OcramRelic: {
+				DisplayName: 奥库瑞姆遗物
+				Tooltip: ""
+			}
+
+			OcramTrophy: {
+				DisplayName: 奥库瑞姆纪念章
+				Tooltip: ""
+			}
+
+			ShadowboundExoskeleton: {
+				DisplayName: 缚影外骨骼
+				Tooltip:
+					'''
+					允许玩家进行火箭跳
+					双击 {1}
+					'''
+			}
+
+			FruitfulPlate: {
+				DisplayName: 丰盛果盘
+				Tooltip: 召唤丰盛果盘坐骑
+			}
+
+			HornoPlenty: {
+				DisplayName: 丰饶之角
+				Tooltip: 里面装满了取之不尽的节庆水果赠礼
+			}
+
+			TurkorBag: {
+				DisplayName: 宝藏袋（不感恩的火鸡）
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			TurkorMask: {
+				DisplayName: 不感恩的火鸡面具
+				Tooltip: ""
+			}
+
+			TurkorMusicBox: {
+				DisplayName: 八音盒（不感恩的火鸡）
+				Tooltip: ""
+			}
+
+			TurkorRelic: {
+				DisplayName: 不感恩的火鸡遗物
+				Tooltip: ""
+			}
+
+			TurkorTrophy: {
+				DisplayName: 不感恩的火鸡纪念章
+				Tooltip: ""
+			}
+
+			HolyHandgrenade: {
+				DisplayName: 神圣手榴弹
+				Tooltip:
+					'''
+					足以摧毁大多数图格的大爆炸
+					'上帝钦定的武器'
+					'''
+			}
+
+			HolyHandgrenade2: {
+				DisplayName: 神圣手榴弹 II
+				Tooltip:
+					'''
+					足以摧毁大多数图格的大爆炸
+					'我的老天爷'
+					'''
+			}
+
+			RedEnvelope: {
+				DisplayName: 红包
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			SoulOfBlightInABottle: {
+				DisplayName: 瓶中枯萎之魂
+				Tooltip: ""
+			}
+
+			Squib: {
+				DisplayName: 鞭炮
+				Tooltip: ""
+			}
+
+			Wiesnbrau: {
+				DisplayName: Wiesnbräu 啤酒
+				Tooltip: 使饮用者麻木以降低受到的伤害，但也会降低造成的伤害
+			}
+
+			Wishbone: {
+				DisplayName: 许愿骨
+				Tooltip: 在一天内开启所有小型季节性事件
+			}
+
+			RainbowPiece: {
+				DisplayName: 彩虹片
+				Tooltip: 可用于制作黄金锅
+			}
+
+			SoulofBlight: {
+				DisplayName: 枯萎之魂
+				Tooltip: "'被感染生物的精华'"
+			}
+
+			WhiteThread: {
+				DisplayName: 白线
+				Tooltip: ""
+			}
+
+			GoldenCarrot: {
+				DisplayName: 金胡萝卜
+				Tooltip:
+					'''
+					{$BuffDescription.WellFed2}
+					所有增益的持续时间增加 15 秒
+					'金胡萝卜？！什么？！'
+					'''
+			}
+
+			Beeswax: {
+				DisplayName: 蜜蜡
+				Tooltip: 召唤宠物土蜂
+			}
+
+			Brain: {
+				DisplayName: 脑子
+				Tooltip: 召唤宠物僵尸
+			}
+
+			BrokenHeart: {
+				DisplayName: 碎心
+				Tooltip: 召唤宠物丘比特提供照明
+			}
+
+			Cabbage: {
+				DisplayName: 卷心菜
+				Tooltip: 召唤宠物豚鼠
+			}
+
+			GoldenLantern: {
+				DisplayName: 金灯笼
+				Tooltip: 召唤神龙幼崽提供照明
+			}
+
+			GoldenSeaweed: {
+				DisplayName: 金海草
+				Tooltip: 召唤宠物金龟
+			}
+
+			HolidayBauble: {
+				DisplayName: 节日装饰品
+				Tooltip: 召唤宠物 Elfa
+			}
+
+			MysteriousPackage: {
+				DisplayName: 神秘包裹
+				Tooltip: 召唤宠物无人机
+			}
+
+			PetriDish: {
+				DisplayName: 培养皿
+				Tooltip: 召唤宠物史莱姆
+			}
+
+			PotOfGold: {
+				DisplayName: 黄金锅
+				Tooltip: 召唤宠物奥菲夫小矮妖
+			}
+
+			ShinyBlackSlab: {
+				DisplayName: 闪亮黑板
+				Tooltip: 召唤宠物安卓机器人
+			}
+
+			TurkeyFeather: {
+				DisplayName: 火鸡羽毛
+				Tooltip: 召唤宠物火鸡
+			}
+
+			VialOfBlood: {
+				DisplayName: 血液瓶
+				Tooltip: 召唤宠物蝙蝠
+			}
+
+			WolfFang: {
+				DisplayName: 狼牙
+				Tooltip: 召唤宠物狼人
+			}
+
+			CursedStuffing: {
+				DisplayName: 诅咒填料
+				Tooltip: 召唤不感恩的火鸡
+			}
+
+			SuspiciousLookingEgg: {
+				DisplayName: 可疑蛋
+				Tooltip: 召唤天兔
+			}
+
+			SuspiciousLookingSkull: {
+				DisplayName: 可疑骷髅
+				Tooltip: 召唤奥库瑞姆
+			}
+
+			AlpineHat: {
+				DisplayName: 登山帽
+				Tooltip: ""
+			}
+
+			AncientHerosHat: {
+				DisplayName: 远古英雄帽
+				Tooltip: ""
+			}
+
+			AncientHerosPants: {
+				DisplayName: 远古英雄裤
+				Tooltip: ""
+			}
+
+			AncientHerosShirt: {
+				DisplayName: 远古英雄衣
+				Tooltip: ""
+			}
+
+			AncientPlumbersHat: {
+				DisplayName: 远古水管工帽
+				Tooltip: ""
+			}
+
+			AncientPlumbersPants: {
+				DisplayName: 远古水管工裤
+				Tooltip: ""
+			}
+
+			AncientPlumbersShirt: {
+				DisplayName: 远古水管工衣
+				Tooltip: ""
+			}
+
+			ArchDemonMask: {
+				DisplayName: 大恶魔面具
+				Tooltip: ""
+			}
+
+			ArchWyvernMask: {
+				DisplayName: 大飞龙面具
+				Tooltip: ""
+			}
+
+			DirndlBlouse: {
+				DisplayName: 旦多尔女衫
+				Tooltip: ""
+			}
+
+			DirndlSkirt: {
+				DisplayName: 旦多尔裙
+				Tooltip: ""
+			}
+
+			FabulousDress: {
+				DisplayName: 绝妙礼服
+				Tooltip: ""
+			}
+
+			FabulousRibbon: {
+				DisplayName: 绝妙丝带
+				Tooltip: "'允许飞行和缓慢降落'"
+			}
+
+			FabulousSlippers: {
+				DisplayName: 绝妙拖鞋
+				Tooltip: ""
+			}
+
+			FestiveTopHat: {
+				DisplayName: 节日大礼帽
+				Tooltip: "'因为没有什么能胜过节日！'"
+			}
+
+			GeorgesHat: {
+				DisplayName: George 的礼帽
+				Tooltip: "'哦，我的天！'"
+			}
+
+			GeorgesTuxedoPants: {
+				DisplayName: George 的礼服裤
+				Tooltip: "'哦，我的天！'"
+			}
+
+			GeorgesTuxedoShirt: {
+				DisplayName: George 的礼服衣
+				Tooltip: "'哦，我的天！'"
+			}
+
+			HornedGodBoots: {
+				DisplayName: 角神靴
+				Tooltip: "'奇迹时代的孑遗'"
+			}
+
+			HornedGodMask: {
+				DisplayName: 角神面具
+				Tooltip: "'奇迹时代的孑遗'"
+			}
+
+			HornedGodRobe: {
+				DisplayName: 角神长袍
+				Tooltip: "'奇迹时代的孑遗'"
+			}
+
+			Lederhosen: {
+				DisplayName: 皮裤
+				Tooltip: ""
+			}
+
+			Lederweste: {
+				DisplayName: 皮背心
+				Tooltip: ""
+			}
+
+			MonokumaBody: {
+				DisplayName: 黑白熊身体
+				Tooltip: ""
+			}
+
+			MonokumaHead: {
+				DisplayName: 黑白熊头部
+				Tooltip: ""
+			}
+
+			MonokumaLegs: {
+				DisplayName: 黑白熊腿部
+				Tooltip: ""
+			}
+
+			MonomiBody: {
+				DisplayName: 黑白美身体
+				Tooltip: ""
+			}
+
+			MonomiHead: {
+				DisplayName: 黑白美头部
+				Tooltip: ""
+			}
+
+			MonomiLegs: {
+				DisplayName: 黑白美腿部
+				Tooltip: ""
+			}
+
+			MythicalLionMask: {
+				DisplayName: 神狮面具
+				Tooltip: ""
+			}
+
+			MythicalRobe: {
+				DisplayName: 神仙长袍
+				Tooltip: ""
+			}
+
+			ShirenHat: {
+				DisplayName: 西林帽
+				Tooltip: ""
+			}
+
+			ShirenPants: {
+				DisplayName: 西林裤
+				Tooltip: ""
+			}
+
+			ShirenShirt: {
+				DisplayName: 西林衣
+				Tooltip: ""
+			}
+
+			TorosBody: {
+				DisplayName: 多罗猫身体
+				Tooltip: ""
+			}
+
+			TorosHead: {
+				DisplayName: 多罗猫头部
+				Tooltip: ""
+			}
+
+			TorosLegs: {
+				DisplayName: 多罗猫腿部
+				Tooltip: ""
+			}
+
+			HeartArrow: {
+				DisplayName: 心箭
+				Tooltip:
+					'''
+					命中时有几率使敌怪眩晕
+					'来自丘比特本人的传奇箭矢'
+					'''
+			}
+
+			SpectralArrow: {
+				DisplayName: 灵能箭
+				Tooltip: 可穿透图格与敌怪，但会在空中迅速消散
+			}
+
+			VulcanBolt: {
+				DisplayName: 火神弩箭
+				Tooltip: ""
+			}
+
+			FeatherStorm: {
+				DisplayName: 羽毛风暴
+				Tooltip: 从天空降下羽毛
+			}
+
+			OcramsEye: {
+				DisplayName: 奥库瑞姆之眼
+				Tooltip: ""
+			}
+
+			RomanCandle: {
+				DisplayName: 罗马焰火筒
+				Tooltip: "'烟火真管用！'"
+			}
+
+			AlbinoMandible: {
+				DisplayName: 白化颚骨
+				Tooltip: "'空气动力学性能出奇地好……'"
+			}
+
+			GreatDrumstick: {
+				DisplayName: 巨大鸡腿
+				Tooltip:
+					'''
+					使敌怪沾满油
+					点燃沾油的敌怪可造成额外伤害
+					'我喜欢大份薯条，但不喜欢炸火鸡'
+					'''
+			}
+
+			Tizona: {
+				DisplayName: Tizona 剑
+				Tooltip: ""
+			}
+
+			Tonbogiri: {
+				DisplayName: 蜻蛉切
+				Tooltip: "'一把涂满毒液的日本传说长枪'"
+			}
+
+			DragonBreath: {
+				DisplayName: 龙息
+				Tooltip: ""
+			}
+
+			EggCannon: {
+				DisplayName: 蛋炮
+				Tooltip: "'要杀死哥布林，就得打破几颗蛋'"
+			}
+
+			Sharanga: {
+				DisplayName: Sharanga 弓
+				Tooltip: 发射灵能箭
+			}
+
+			SpicySauce: {
+				DisplayName: 辣酱
+				Tooltip:
+					'''
+					使敌怪沾满油
+					点燃沾油的敌怪可造成额外伤害
+					'''
+			}
+
+			VolcanicRepeater: {
+				DisplayName: 火神连弩
+				Tooltip: 将箭转化为火神弩箭
+			}
+
+			EternityStaff: {
+				DisplayName: 永恒法杖
+				Tooltip: 召唤永恒之眼为你而战
+			}
+
+			TurkeyStuff: {
+				DisplayName: 火鸡法杖
+				Tooltip: 召唤怪火鸡为你而战
+			}
+
+			McMoneypantsInvitation: {
+				DisplayName: 镀金请柬
+				Tooltip: 看起来是寄给某位富有的人的
+			}
+
+			SuspiciousLookingApple: {
+				DisplayName: 可疑苹果
+				Tooltip: 召唤宠物蠕虫
+			}
+
+			OldWalkingStick: {
+				DisplayName: 老手杖
+				Tooltip: 召唤宠物老太太
+			}
+
+			WormTombstoneItem: {
+				DisplayName: 奇怪墓碑
+				Tooltip: 一块看起来有点像蠕虫的墓碑，对吧？
+			}
+
+			Topper505: {
+				DisplayName: 505 树顶装饰
+				Tooltip: "{0}"
+			}
+
+			StarTopper4: {
+				DisplayName: 星星树顶装饰 4
+				Tooltip: "{0}"
+			}
+
+			PrestigiousTopHat: {
+				DisplayName: 华贵大礼帽
+				Tooltip: 散发着刚印好的钞票味！
+			}
+
+			CandiedFruit: {
+				DisplayName: 蜜饯
+				Tooltip: ""
+			}
+
+			MythicalWyvernKite: {
+				DisplayName: 神龙风筝
+				Tooltip: ""
+			}
+
+			OktoberLocks: {
+				DisplayName: 啤酒节假发
+				Tooltip: ""
+			}
+
+			PurpleThread: {
+				DisplayName: 紫线
+				Tooltip: ""
+			}
+
+			OtherworldlyMusicBox1: {
+				DisplayName: 异界八音盒（天兔）
+				Tooltip: ""
+			}
+
+			OtherworldlyMusicBox2: {
+				DisplayName: 异界八音盒（不感恩的火鸡）
+				Tooltip: ""
+			}
+
+			OtherworldlyMusicBox3: {
+				DisplayName: 异界八音盒（奥库瑞姆）
+				Tooltip: ""
+			}
+
+			EasterBunnyStaff: {
+				DisplayName: 复活节兔兔法杖
+				Tooltip: 召唤复活节兔兔为你而战
+			}
+
+			Eggplant: {
+				DisplayName: 茄子
+				Tooltip: 生长出一根旋转的茄子茎
+			}
+
+			OldSeraphimChestplate: {
+				DisplayName: 远古炽天使圣衣
+				Tooltip: "{$Items.SeraphimChestplate.Tooltip}"
+				Tooltip_Legendary: "{$Items.SeraphimChestplate.Tooltip_Legendary}"
+			}
+
+			OldSeraphimHelmet: {
+				DisplayName: 远古炽天使面饰
+				Tooltip: "{$Items.SeraphimHelmet.Tooltip}"
+				Tooltip_Legendary: "{$Items.SeraphimHelmet.Tooltip_Legendary}"
+			}
+
+			OldSeraphimLegs: {
+				DisplayName: 远古炽天使长靴
+				Tooltip: "{$Items.SeraphimLegs.Tooltip}"
+				Tooltip_Legendary: "{$Items.SeraphimLegs.Tooltip_Legendary}"
+			}
+
+			OldSirenChestplate: {
+				DisplayName: 远古塞壬胸甲
+				Tooltip: "{$Items.SirenChestplate.Tooltip}"
+				Tooltip_Legendary: "{$Items.SirenChestplate.Tooltip_Legendary}"
+			}
+
+			OldSirenHelmet: {
+				DisplayName: 远古塞壬头饰
+				Tooltip: "{$Items.SirenHelmet.Tooltip}"
+				Tooltip_Legendary: "{$Items.SirenHelmet.Tooltip_Legendary}"
+			}
+
+			OldSirenLegs: {
+				DisplayName: 远古塞壬尾鳍
+				Tooltip: "{$Items.SirenLegs.Tooltip}"
+				Tooltip_Legendary: "{$Items.SirenLegs.Tooltip_Legendary}"
+			}
+
+			OldViperChestplate: {
+				DisplayName: 远古蝰蛇夹克
+				Tooltip: "{$Items.ViperChestplate.Tooltip}"
+				Tooltip_Legendary: "{$Items.ViperChestplate.Tooltip_Legendary}"
+			}
+
+			OldViperHelmet: {
+				DisplayName: 远古蝰蛇头盔
+				Tooltip: "{$Items.ViperHelmet.Tooltip}"
+				Tooltip_Legendary: "{$Items.ViperHelmet.Tooltip_Legendary}"
+			}
+
+			OldViperLegs: {
+				DisplayName: 远古蝰蛇裤
+				Tooltip: "{$Items.ViperLegs.Tooltip}"
+				Tooltip_Legendary: "{$Items.ViperLegs.Tooltip_Legendary}"
+			}
+
+			SeraphimChestplate: {
+				DisplayName: 炽天使圣衣
+				Tooltip:
+					'''
+					非光辉伤害降低 30%
+					光辉伤害提高 50%
+					魔力消耗降低 20%
+					治疗法术额外恢复 3 点生命
+					'''
+				Tooltip_Legendary:
+					'''
+					非光辉伤害降低 45%
+					光辉伤害提高 75%
+					魔力消耗降低 30%
+					治疗法术额外恢复 5 点生命
+					'''
+			}
+
+			SeraphimHelmet: {
+				DisplayName: 炽天使面饰
+				Tooltip:
+					'''
+					非光辉伤害降低 20%
+					光辉伤害提高 35%
+					魔力消耗降低 20%
+					最大魔力值增加 60
+					治疗法术额外恢复 2 点生命
+					'''
+				Tooltip_Legendary:
+					'''
+					非光辉伤害降低 30%
+					光辉伤害提高 53%
+					魔力消耗降低 30%
+					最大魔力值增加 90
+					治疗法术额外恢复 4 点生命
+					'''
+				SetBonus: 按下盔甲能力键可激活天使拥抱，在 {0} 秒内获得无限飞行能力，并在接触友军时为其治疗
+			}
+
+			SeraphimLegs: {
+				DisplayName: 炽天使长靴
+				Tooltip:
+					'''
+					非光辉伤害降低 20%
+					光辉伤害提高 35%
+					魔力消耗降低 15%
+					治疗法术额外恢复 2 点生命
+					移动速度提高 15%
+					'''
+				Tooltip_Legendary:
+					'''
+					非光辉伤害降低 30%
+					光辉伤害提高 53%
+					魔力消耗降低 23%
+					治疗法术额外恢复 4 点生命
+					移动速度提高 23%
+					'''
+			}
+
+			SirenChestplate: {
+				DisplayName: 塞壬胸甲
+				Tooltip:
+					'''
+					交响伤害提高 10%
+					灵感音符的掉落几率提高 10%
+					交响增益的持续时间增加 6 秒
+					'''
+				Tooltip_Legendary:
+					'''
+					交响伤害提高 15%
+					灵感音符的掉落几率提高 15%
+					交响增益的持续时间增加 9 秒
+					'''
+			}
+
+			SirenHelmet: {
+				DisplayName: 塞壬头饰
+				Tooltip:
+					'''
+					交响演奏速度提高 8%
+					交响暴击率提高 4%
+					灵感再生速度提高 20%
+					'''
+				Tooltip_Legendary:
+					'''
+					交响演奏速度提高 12%
+					交响暴击率提高 6%
+					灵感再生速度提高 30%
+					'''
+				SetBonus: 以交响伤害击中敌怪时，偶尔会召唤海洋生物，为附近友军提供增益
+			}
+
+			SirenLegs: {
+				DisplayName: 塞壬尾鳍
+				Tooltip:
+					'''
+					交响伤害提高 10%
+					交响暴击率提高 6%
+					移动速度提高 15%
+					'''
+				Tooltip_Legendary:
+					'''
+					交响伤害提高 15%
+					交响暴击率提高 9%
+					移动速度提高 23%
+					'''
+			}
+
+			ViperChestplate: {
+				DisplayName: 蝰蛇夹克
+				Tooltip:
+					'''
+					投掷伤害提高 10%
+					投掷速度提高 20%
+					投掷攻速提高 15%
+					'''
+				Tooltip_Legendary:
+					'''
+					投掷伤害提高 15%
+					投掷速度提高 30%
+					投掷攻速提高 23%
+					'''
+			}
+
+			ViperHelmet: {
+				DisplayName: 蝰蛇头盔
+				Tooltip:
+					'''
+					投掷伤害提高 20%
+					有 33% 的几率不消耗投掷物品
+					技巧值上限增加 2
+					'''
+				Tooltip_Legendary:
+					'''
+					投掷伤害提高 30%
+					有 50% 的几率不消耗投掷物品
+					技巧值上限增加 4
+					'''
+				SetBonus:
+					'''
+					投掷伤害有 {0}% 的几率使敌怪中毒
+					附近敌怪受到的中毒与剧毒伤害提高
+					'''
+			}
+
+			ViperLegs: {
+				DisplayName: 蝰蛇裤
+				Tooltip:
+					'''
+					投掷伤害提高 20%
+					投掷暴击率提高 25%
+					移动速度提高 15%
+					'''
+				Tooltip_Legendary:
+					'''
+					投掷伤害提高 30%
+					投掷暴击率提高 38%
+					移动速度提高 23%
+					'''
+			}
+
+			ScytheFantasma: {
+				DisplayName: 幻影镰刀
+				Tooltip:
+					'''
+					让一把幻影镰刀在你周围飞速旋转
+					造成直接伤害时可能召唤一个追踪幽灵
+					'''
+			}
+
+			SpineCracker: {
+				DisplayName: 碎脊者
+				Tooltip:
+					'''
+					原地旋转，散射暗影镰刀
+					过度使用这把武器会使你力竭，大幅降低其伤害
+					击杀敌怪可恢复部分体力
+					'''
+			}
+
+			JadeSeal: {
+				DisplayName: 玉玺
+				Tooltip:
+					'''
+					左键召唤一盏悬停于原地、为友军治疗的金灯笼
+					右键召唤一盏提高友军伤害与防御力的翡翠灯笼
+					'''
+			}
+
+			Omunikodo: {
+				DisplayName: Omunikodo
+				Tooltip: 释放一道混乱的音波
+			}
+
+			PortableSpecialCorn: {
+				DisplayName: 便携式特制玉米
+				Tooltip: 复制每第 4 次交响攻击，造成原攻击 50% 的伤害
+			}
+
+			UtensilPoker: {
+				DisplayName: 餐具穿刺者
+				Tooltip:
+					'''
+					右键准备最多五把可投掷的餐叉
+					餐叉会刺入敌怪体内，使其流血
+					过度使用这把武器会使你力竭，大幅降低其伤害
+					击杀敌怪可恢复部分体力
+					'''
+			}
+
+			Chocoplotion: {
+				DisplayName: 巧克力爆弹
+				Tooltip:
+					'''
+					跳向敌怪并爆炸成巧克力液滴
+					过度使用这把武器会使你力竭，大幅降低其伤害
+					击杀敌怪可恢复部分体力
+					'''
+			}
+
+			FiveStarBuffet: {
+				DisplayName: 五星级自助餐
+				Tooltip:
+					'''
+					准备最多五份美味佳肴，再将它们喂给生命值最低的友军
+					若你的生命值为最低，则治疗量会降低
+					'''
+			}
+
+			AlbinoSwarmerBanner: {
+				DisplayName: 白化蚁狮蜂旗
+				Tooltip: "{$CommonItemTooltip.BannerBonus}白化蚁狮蜂"
+			}
+
+			BleachCanister: {
+				DisplayName: 漂白剂罐
+				Tooltip: 召唤宠物白化幼兽
+			}
+
+			SuspiciousLookingSkull_EternalHorror: {
+				DisplayName: 可疑骷髅
+				Tooltip:
+					'''
+					召唤？？？
+					'你真的不该这么做'
+					'''
+			}
+
+			ConfettiGun_UI: {
+				DisplayName: ""
+				Tooltip: ""
+			}
+
+			ArchWyvernKite: {
+				DisplayName: 大飞龙风筝
+				Tooltip: ""
+			}
+		}
+
+		NPCs: {
+			AlbinoAntlion: {
+				DisplayName: 白化蚁狮
+				Bestiary: 这种蚁狮发生了罕见变异，表现得更加凶猛，也许是为了弥补外壳易受阳光影响的弱点。
+			}
+
+			AlbinoCharger: {
+				DisplayName: 白化蚁狮马
+				Bestiary: 极少数蚁狮士兵会发生变异，褪去原本的颜色，变得比族群中的同类更加凶残。
+			}
+
+			ArchDemon: {
+				DisplayName: 大恶魔
+				Bestiary: 格外强大的恶魔能活到躯体枯槁，只剩一具干瘪的空壳。
+			}
+
+			ArchWyvernHead: {
+				DisplayName: 大飞龙
+				Bestiary: 传说飞龙能够喷吐烈焰，但鲜有人提及，只有极少数飞龙能活到获得这种力量的年纪。
+			}
+
+			ArchWyvernBody1.DisplayName: 大飞龙
+			ArchWyvernBody2.DisplayName: 大飞龙
+			ArchWyvernBody3.DisplayName: 大飞龙
+			ArchWyvernLegs.DisplayName: 大飞龙
+			ArchWyvernTail.DisplayName: 大飞龙
+			BigEgg.DisplayName: 天兔蛋
+			ChocolateEgg.DisplayName: 巧克力蛋
+
+			DisasterBunny: {
+				DisplayName: 病兔
+				Bestiary: 这些狂暴巨兽的灾难性后代长着凸出的眼睛，会撕咬沿途遇到的任何东西。
+			}
+
+			Lepus: {
+				DisplayName: 天兔
+				Bestiary: 这只兔子巨大的体型还不够麻烦，它还能通过色彩斑斓的蛋繁殖。春天，这些蛋会散布世界各地，等着傻瓜去捡。
+
+				BossChecklistIntegration: {
+					SpawnInfo: 使用 [i:Consolaria/SuspiciousLookingEgg]
+					DespawnMessage: "{0}跳回了它来的地方！"
+				}
+			}
+
+			SmallEgg.DisplayName: 天兔蛋
+
+			Ocram: {
+				DisplayName: 奥库瑞姆
+				Bestiary: 这个被遗忘的枯萎恶魔曾是强大的黑暗皇帝，如今它要向所有地表居民复仇。
+
+				BossChecklistIntegration: {
+					SpawnInfo: 在夜晚使用 [i:Consolaria/SuspiciousLookingSkull]
+					DespawnMessage: "{0}消失在了阴影之中！"
+				}
+			}
+
+			ServantofOcram: {
+				DisplayName: 奥库瑞姆之仆
+				Bestiary: 由奥库瑞姆具象化而来的邪恶生物，会不惜一切代价保护它们的主人。
+			}
+
+			TurkorNeck.DisplayName: 火鸡脖颈
+
+			TurkortheUngrateful: {
+				DisplayName: 不感恩的火鸡
+				Bestiary: 这个怪物纯粹因怨恨而存在，每年都要向那些胆敢吃上一口感恩节火鸡的人寻仇。
+
+				BossChecklistIntegration: {
+					EntryName: 不感恩的火鸡
+					SpawnInfo: 召唤宠物火鸡后使用 [i:Consolaria/CursedStuffing]
+					DespawnMessage: "{0}从餐盘上逃走了！"
+				}
+			}
+
+			TurkortheUngratefulHead.DisplayName: 不感恩的火鸡头部
+
+			DragonHornet: {
+				DisplayName: 龙黄蜂
+				Bestiary: 这些昆虫是普通黄蜂的近亲，演化出了吓退敌人的奇特外形。如果这还不够，它们的毒刺也能派上用场。
+			}
+
+			DragonSkull: {
+				DisplayName: 龙骷髅头
+				Bestiary: 受死灵法术影响，这些远古爬行动物的头颅开始捕食生者，并将自身的诅咒传播给受害者。
+			}
+
+			DragonSnatcher: {
+				DisplayName: 龙抓人草
+				Bestiary: 这种抓人草学会了重新利用被捕食黄蜂的毒刺，以此猎杀更大的目标。
+			}
+
+			FleshAxe: {
+				DisplayName: 血肉斧
+				Bestiary: 这把武器受猩红集合体蛊惑，能够凭自己的意志四处移动并劈砍敌人。
+			}
+
+			FleshMummy: {
+				DisplayName: 血肉木乃伊
+				Bestiary: 黄沙被外力转化后，那些长眠于沙漠中的逝者，无论善恶，如今都重新爬起，残害并屠戮生灵。
+			}
+
+			FleshSlime: {
+				DisplayName: 血肉史莱姆
+				Bestiary: 这些史莱姆浸透了猩红之力，能够传播自己的排泄物。
+			}
+
+			GiantAlbinoCharger: {
+				DisplayName: 巨型白化蚁狮马
+				Bestiary: 极少数蚁狮士兵会发生变异，褪去原本的颜色，变得比族群中的同类更加凶残。
+			}
+
+			MythicalWyvernHead: {
+				DisplayName: 神龙
+				Bestiary: 这些传说中的神龙深居简出，只会在一年中的特定时节现身。
+			}
+
+			MythicalWyvernBody.DisplayName: 神龙
+			MythicalWyvernBody2.DisplayName: 神龙
+			MythicalWyvernBody3.DisplayName: 神龙
+			MythicalWyvernLegs.DisplayName: 神龙
+			MythicalWyvernTail.DisplayName: 神龙
+
+			Orca: {
+				DisplayName: 虎鲸
+				Bestiary: 既然海洋里看不到鲸鱼，这些黑白相间的掠食者便会捕猎其他任何东西……包括你！
+			}
+
+			ShadowHammer: {
+				DisplayName: 暗影锤
+				Bestiary: 这把武器被腐化之地纯粹的仇恨所驱动，会四处乱挥，试图砸碎任何会呼吸的东西。
+			}
+
+			ShadowMummy: {
+				DisplayName: 暗影木乃伊
+				Bestiary: 黄沙被外力转化后，那些长眠于沙漠中的逝者，无论善恶，如今都重新爬起，残害并屠戮生灵。
+			}
+
+			ShadowSlime: {
+				DisplayName: 暗影史莱姆
+				Bestiary: 这些史莱姆浸透了腐化之力，能够传播自己的排泄物。
+			}
+
+			SpectralElemental: {
+				DisplayName: 灵能精
+				Bestiary: 有时，被释放的光明精灵会将混沌精转化为更强大的存在，使其能够随意穿梭物质位面，并布下会爆炸的灵能符文。
+			}
+
+			SpectralGastropod: {
+				DisplayName: 灵能腹足怪
+				Bestiary: 它们曾是普通的腹足怪，被光明精灵附身后，能够吐出凝聚着发光能量的球体。
+			}
+
+			SpectralMummy: {
+				DisplayName: 灵能木乃伊
+				Bestiary: 这些木乃伊体内满溢的光明能量使其残破的身躯变得极不稳定。
+			}
+
+			VampireMiner: {
+				DisplayName: 吸血鬼矿工
+				Bestiary: 有证据表明，一些洞穴探险者在去世前曾被吸血蝙蝠咬伤……如今，他们腐烂的遗骸又开始渴求鲜血。
+			}
+
+			McMoneypants: {
+				DisplayName: Mc MoneyPants
+				Bestiary: Mc MoneyPants 衣着华丽、魅力非凡，是一位乐于让任何人的生活变得更轻松的男爵……当然，要收费！
+				AlreadyInvested1: 黄金永远不嫌多，但我今天已经受够你了。
+				AlreadyInvested2: 抱歉，我的口袋已经装满了。
+				AlreadyInvested3: 你今天的好运已经用完了。
+				AlreadyInvested4: 好了，别太贪心，除非你想落得和那个希腊家伙一样的下场。
+				PlayerHasNoMoney1: 抱歉，概不赊账！等你稍微——嗯——有钱一点再来吧。
+				PlayerHasNoMoney2: 你要知道，我开的可不是慈善机构……
+				PlayerHasNoMoney3: 先让我看到钱，我们再谈。
+				PlayerHasNoMoney4: 不行，你不能用代金券付款。
+				FirstTimeInvested1: 菲拉格慕黄金！
+				FirstTimeInvested2: 交易达成，好运到来。
+				FirstTimeInvested3: 今天就是你的幸运日。
+				FirstTimeInvested4: 一笔绝佳的投资！你可真幸运！
+				WhenInvested1: 时间就是金钱。所以明天再来花点时间吧！
+				WhenInvested2: 相信我，这可不是庞氏骗局。
+				WhenInvested3: 金钱增殖中……
+				WhenInvested4: 我还要说多少遍？概不退款！
+				WhenInvested5: 我的笔呢？别告诉我你签完合同后顺手把它拿走了！
+				WhenInvested6: 合作愉快！我一天后会回来，到时我们再续签协议。
+				WhenInvested7: 最后说一遍，别再问我通货膨胀的事了！
+				WhenInvested8: 拉高！不对，抛售！哦，又是你。
+				Quote1: 说实话，用一便士买我的想法还真不算多。
+				Quote2: 如果昨晚每看见一只怪物就能得到一枚五分镍币，我现在就会更富有，也不会那么害怕了。
+				Quote3: 那些该死的史莱姆总想吞下我的钱币！
+				Quote4: 如果金钱能让世界运转，那这个地方的钱显然还不够多。
+				Quote5: 我感觉自己干干净净，就像一台印钞机！
+				Quote6: 你知道我喜欢黄金哪一点吗？我有很多黄金！
+				Quote7: 嘿，有一点我可以向你保证：我从不让客户根据我的成功案例评价我。我让他们根据我的失败案例评价我，因为失败案例实在寥寥无几。
+				Quote8: 等那些稀有土块涨价，我就能赚上几百万！
+				Quote9: 我的理财建议？别用那把糟糕透顶的枪把你的钱币射出去。
+				Quote10: 比特币？我为什么要打一枚硬币？
+			}
+
+			AlbinoSwarmer: {
+				Bestiary: 白化蚁狮或许难以融入沙丘，但据说它们苍白的身影会让猎物心生最原始的恐惧。
+				DisplayName: 白化蚁狮蜂
+			}
+
+			GiantAlbinoSwarmer: {
+				Bestiary: 白化蚁狮或许难以融入沙丘，但据说它们苍白的身影会让猎物心生最原始的恐惧。
+				DisplayName: 巨型白化蚁狮蜂
+			}
+
+			EternalHorror: {
+				DisplayName: 黑暗皇帝
+				Bestiary: 奥库瑞姆从百万灵魂中汲取力量，终于重获昔日地位，再次成为泰拉瑞亚必须面对的最大威胁。
+
+				BossChecklistIntegration: {
+					EntryName: 黑暗皇帝
+					SpawnInfo: 在任意时间使用 [i:Consolaria/SuspiciousLookingSkull_EternalHorror]
+					DespawnMessage: "{0}消失在了深渊之中！"
+				}
+			}
+
+			EternalServant: {
+				DisplayName: 黑暗仆从
+				Bestiary: 由黑暗皇帝具象化而来的邪恶生物，会不惜一切代价保护它们的主人。
+			}
+
+			EyeOfTheEnd: {
+				Bestiary: ""
+				DisplayName: 终末之眼
+			}
+		}
+
+		Projectiles: {
+			Stomp.DisplayName: 天兔践踏
+			ArchFlames.DisplayName: 大飞龙烈焰
+			ArchScythe.DisplayName: 大恶魔镰刀
+			FireTrail.DisplayName: 火焰轨迹
+			OcramLaser1.DisplayName: 奥库瑞姆激光
+			OcramLaser2.DisplayName: 奥库瑞姆激光
+			OcramScythe.DisplayName: 至尊恶魔镰刀
+			OcramSkull.DisplayName: 恐惧骷髅
+			SpectralBomb.DisplayName: 灵能炸弹
+			SpectrallBall.DisplayName: 灵能球
+			TurkorFeather.DisplayName: 火鸡羽毛
+			TurkorKnife.DisplayName: 火鸡餐刀
+			AlbinoMandible.DisplayName: 白化颚骨
+			DreadSkull.DisplayName: 恐惧骷髅
+			EasterBunny.DisplayName: 复活节兔兔
+			EasterEgg.DisplayName: 复活节彩蛋
+			EternalLaser.DisplayName: 永恒激光
+			EternalScythe.DisplayName: 永恒镰刀
+			EyeOfEternity.DisplayName: 永恒之眼
+			HeartArrow.DisplayName: 心箭
+			HolyHandgrenade.DisplayName: 神圣手榴弹
+			HolyHandgrenade2.DisplayName: 神圣手榴弹 II
+			ManaDrain.DisplayName: 魔力汲取
+			OcramEyeGlow.DisplayName: 奥库瑞姆之眼辉光
+			OcramEyeLaser.DisplayName: 奥库瑞姆之眼激光
+			AndroidGuy.DisplayName: 安卓机器人
+			Bat.DisplayName: 蝙蝠
+			Cupid.DisplayName: 丘比特
+			Drone.DisplayName: 无人机
+			Elfa.DisplayName: Elfa
+			GoldenTurtle.DisplayName: 金龟
+			GuineaPig.DisplayName: 豚鼠
+			Leprechaun.DisplayName: 爱尔兰小矮妖
+			LilMarco.DisplayName: 小马哥
+			MythicalWyvernling.DisplayName: 神龙幼崽
+			PetTurkey.DisplayName: 火鸡
+			Slime.DisplayName: 史莱姆
+			SmallLepus.DisplayName: 天兔宝宝
+			Tiphia.DisplayName: 土蜂
+			Werewolf.DisplayName: 狼人
+			Zombie.DisplayName: 僵尸
+			RomanFlame.DisplayName: 罗马焰火
+			RomanFlameFinal.DisplayName: 罗马焰火末段
+			RomanFlameMid.DisplayName: 罗马焰火中段
+			ShadowflameBreath.DisplayName: 暗影焰吐息
+			ShadowflameBurst.DisplayName: 暗影焰爆发
+			SharpFeather.DisplayName: 锋利羽毛
+			SpectralArrow.DisplayName: 灵能箭
+			SpectralSpirit.DisplayName: 灵能幽灵
+			SpicyExplosion.DisplayName: 辛辣爆炸
+			SpicySauce.DisplayName: 辣酱
+			Squib.DisplayName: 鞭炮
+			TitanBlast.DisplayName: 泰坦冲击波
+			TonbogiriSpear.DisplayName: 蜻蛉切
+			TurkeyHead.DisplayName: 怪火鸡
+			VulcanBlast.DisplayName: 火神冲击波
+			VulcanBolt.DisplayName: 火神弩箭
+			TizonaProjectile.DisplayName: Tizona 剑
+			TizonaShoot.DisplayName: Tizona 剑
+			Worm.DisplayName: 蠕虫
+			OldLady.DisplayName: 老太太
+			WormTombstone.DisplayName: 奇怪墓碑
+			McMoneypantsAttackProjectile.DisplayName: 金币
+			Explosion.DisplayName: 爆炸
+			MythicalWyvernProjectile.DisplayName: 神龙
+			MythicalWyvernKiteProjectile.DisplayName: 神龙风筝
+			Eggplant_Root.DisplayName: 茄子
+			Eggplant_Shoot.DisplayName: 茄子
+			Eggplant_Stem.DisplayName: 茄子
+			ScytheFantasma_Use.DisplayName: 幻影镰刀
+			ScytheFantasma_Spirit.DisplayName: 幻影
+			SpineCracker_Throw.DisplayName: 碎脊者
+			SpineCracker_Scythe.DisplayName: 碎脊者镰刀
+			JadeSeal_Lamp.DisplayName: 翡翠灯笼
+			JadeSeal_GoldenLamp.DisplayName: 金灯笼
+			Omunikodo_Shot.DisplayName: 音波
+			UtensilPoker_Fork.DisplayName: 餐叉
+			UtensilPoker_Throw.DisplayName: 餐具穿刺者
+			UtensilPoker_BigFork.DisplayName: 大餐叉
+			PortableSpecialCorn_Summon.DisplayName: 歌手火鸡
+			Chocoplotion_Throw.DisplayName: 巧克力爆弹
+			FiveStarBuffet_Use.DisplayName: 五星级自助餐
+			FiveStarBuffet_Food.DisplayName: 五星级佳肴
+			Chocoplotion_Droplet.DisplayName: 巧克力液滴
+			SeraphimHeal.DisplayName: 炽天使治疗
+			SirenSeaCreature.DisplayName: 塞壬海洋生物
+			AlbinoRunt.DisplayName: 白化幼兽
+			.DisplayName: ""
+			EternalHorrorLaser.DisplayName: 死亡激光
+			EternalHorrorCloneExplosion.DisplayName: 恶魔爆炸
+			EternalHorrorCloneExplosionSkull.DisplayName: 恐惧骷髅
+			EternalHorrorScythe.DisplayName: 至尊恶魔镰刀
+			EternalHorrorLaser_Big.DisplayName: 致命激光
+			EternalHorrorLaser_Holdout.DisplayName: ""
+			ConfettiGun_UI_Shot.DisplayName: ""
+			EternalLaser_Remade.DisplayName: 永恒激光
+			FlamethrowerShotCopy.DisplayName: 火焰喷射器射弹复制体
+			EternalScythe_Remade.DisplayName: 永恒镰刀
+			ArchWyvernKiteProjectile.DisplayName: 大飞龙风筝
+		}
+
+		Tiles: {
+			SanctumLantern.MapEntry: 马车灯笼
+			SoulOfBlightInABottleTile.MapEntry: 瓶中枯萎之魂
+		}
+
+		Conditions: {
+			DrunkWorldCondition: 仅在“醉酒”世界中掉落
+			ForTheWorthyCondition: 如果你足够有资格
+			AnniversaryWorldCondition: 在庆典世界中掉落
+			GetFixedBoiCondition: 在传奇模式下掉落
+			UpsideDownWorldCondition: 当你上下颠倒时掉落
+			HardSeedsCondition: 在任意硬核种子世界中掉落
+			EasterDropCondition: 复活节期间掉落
+			ThanksgivingDropCondition: 感恩节期间掉落
+			ChineseNewYearDropCondition: 中国新年期间掉落
+			LanternNightDropCondition: 灯笼夜期间掉落
+			SellingDuringThanksgiving: 感恩节期间
+			SellingDuringOktoberfest: 啤酒节期间
+			SellingDuringValentineDay: 情人节期间
+			SellingIfMale: 如果角色为男性
+			SellingWhenWoman: 如果角色为女性
+			SellingDuringWishboneCooldown: 许愿骨处于冷却时
+			TurkorDowned: 如果已击败不感恩的火鸡
+			OcramDowned: 如果已击败奥库瑞姆
+		}
+
+		Configs: {
+			ConsolariaConfig: {
+				DisplayName: 配置
+
+				Headers: {
+					SeasonalEvents: 季节性事件
+					Miscellaneous: 杂项
+					WorldGeneration: 世界生成
+					Special: 特殊
+				}
+
+				easterEnabled: {
+					Label: 按系统日期限制季节性内容（复活节）
+					Tooltip:
+						'''
+						启用后，相关物品与敌怪只会在复活节期间出现
+						4 月 1 日至 4 月 30 日
+						'''
+				}
+
+				thanksgivingEnabled: {
+					Label: 按系统日期限制季节性内容（感恩节）
+					Tooltip:
+						'''
+						启用后，相关物品与敌怪只会在感恩节期间出现
+						11 月 1 日至 11 月 30 日
+						'''
+				}
+
+				smallEventsEnabled: {
+					Label: 按系统日期限制季节性内容（其他事件）
+					Tooltip: 启用后，相关物品与敌怪只会在对应节日期间或使用许愿骨时出现
+				}
+
+				vanillaBossMusicEnabled: {
+					Label: Consolaria Boss 使用原版音乐
+					Tooltip: 启用后，自定义配乐将替换为主机版本最初使用的主题曲
+				}
+
+				tizonaZenithIntegrationEnabled: {
+					Label: 将 Tizona 剑整合进天顶剑
+					Tooltip: 启用后，Tizona 剑将加入天顶剑的合成配方及其射弹
+				}
+
+				oktoberLocksEnabled: {
+					Label: 啤酒节假发时装物品
+					Tooltip: 启用后，啤酒节期间可在服装商处购买啤酒节假发
+				}
+
+				heartbeatariaIntegrationEnabled: {
+					Label: Heartbeataria 模组联动
+					Tooltip: 启用后，可从红包中获得 Heartbeataria 模组专属物品
+				}
+
+				originalAncientHeroSetRecipeEnabled: {
+					Label: 远古英雄套装原版合成配方
+					Tooltip: 启用后，远古英雄套装可使用丝绸和紫线在织布机处制作，而无需通过微光转化
+				}
+
+				pyramidEnabled: {
+					Label: 保证生成金字塔
+					Tooltip: 启用后，世界中总会生成至少 1 座金字塔
+				}
+
+				pyramidMessageLoot: {
+					Label: 特殊金字塔战利品
+					Tooltip: 启用后，金字塔第二密室的宝箱中会出现一条特殊信息
+				}
+
+				Ocram: {
+					Label: 奥库瑞姆真实形态
+					Tooltip: 奥库瑞姆的真实形态将在所有世界中启用
+				}
+			}
+		}
+
+		Achievements: {
+			LepusKillAchievement: {
+				FriendlyName: 兔之绝望
+				Description: 击败天兔，复活节最大的捣蛋鬼。
+			}
+
+			OcramKillAchievement: {
+				FriendlyName: 头脑混战
+				Description: 击败奥库瑞姆，游荡在无星夜空中的诅咒恶魔。
+			}
+
+			TurkorKillAchievement: {
+				FriendlyName: 肯塔基炸火鸡
+				Description: 击败不感恩的火鸡，那只熊熊燃烧的感恩节怪物。
+			}
+
+			EmperorOfDarknessKillAchievement: {
+				FriendlyName: 灵魂暗夜
+				Description: 击败黑暗皇帝，奥库瑞姆的真实化身。
+			}
+
+			WiensbrauAchievement: {
+				FriendlyName: 啤酒与勇力
+				Description: 借助 Wiesnbräu 啤酒的力量，在致命攻击中幸存。
+			}
+
+			McMoneypantsAchievement: {
+				FriendlyName: 幸运生财交易
+				Description: 邀请 Mc MoneyPants 来到你的世界，并连续投资三天。
+			}
+
+			HeartShrineAchievement: {
+				FriendlyName: 严寒中的温暖
+				Description: 在冰天雪地深处发现一座心之神龛。
+			}
+		}
+
+		Emotes: {
+			McMoneyPantsEmote.Command: mcmoneypants
+			TurkorEmote.Command: turkor
+			OcramEmote.Command: ocram
+			LepusEmote.Command: lepus
+		}
+
+		MusicDisplayCompability: {
+			Lepus: {
+				Author: 作者：Synoxsis
+				DisplayName: 天兔
+			}
+
+			Ocram: {
+				Author: 作者：Synoxsis
+				DisplayName: 奥库瑞姆
+			}
+
+			EerieOcram: {
+				Author: 作者：Fyerow 和 Croul
+				DisplayName: 诡异奥库瑞姆
+			}
+
+			Turkor: {
+				Author: 作者：Synoxsis
+				DisplayName: 不感恩的火鸡
+			}
+
+			AltLepus: {
+				Author: 作者：Jteoh
+				DisplayName: 春日枯萎（异界天兔）
+			}
+
+			AltOcram: {
+				Author: 作者：Delicious Saturn
+				DisplayName: 异界奥库瑞姆
+			}
+
+			AltTurkor: {
+				Author: 作者：Jteoh
+				DisplayName: 不感恩的赠礼（异界火鸡）
+			}
+		}
+	}
+}

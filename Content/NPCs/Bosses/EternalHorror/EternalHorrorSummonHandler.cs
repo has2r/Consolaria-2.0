@@ -969,6 +969,10 @@ sealed class EternalHorrorSummonHandler : ModSystem {
     }
 
     private static void DrawBlinking(SpriteBatch spriteBatch) {
+        if (EternalHorror.ScreenObstruction <= 0f) {
+            return;
+        }
+
         Helper.SpriteBatchSnapshot snapshot = spriteBatch.CaptureSnapshot();
         spriteBatch.End();
 

@@ -1,7 +1,7 @@
 Mods: {
 	Consolaria: {
-		// HeartShrineGenerationMessage: Adding some love
-		// JungleSanctumGenerationMessage: Hiding treasures
+		HeartShrineGenerationMessage: Добавляем немного любви
+		JungleSanctumGenerationMessage: Прячем сокровища
 		// OcramSummonCondition: ""
 		EternalHorrorSummonCondition: в Легендарном мире
 		CantUseSusSkull: «Не действует в этом мире»

@@ -1,5 +1,1 @@
-- Heart Shrine structures no longer break in For The Worthy worlds
-- Fixed the player using the wrong frame when falling/jumping
-- Updated Portuguese localization
-- Updated Russian localization
-- Bestiary conditions and world generation text can now be localized
+- Fixed a purple border around the screen when zoom is below 100% with Better Zoom enabled

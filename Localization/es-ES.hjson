@@ -1713,7 +1713,7 @@ Mods: {
 				Bestiary: Como si su tamaño no fuera suficientemente problemático, este conejo puede reproducirse a través de huevos coloridos, repartidos por todo el mundo en primavera para que los tontos los recojan.
 
 				BossChecklistIntegration: {
-					SpawnInfo: Usando [i:5642]
+					SpawnInfo: Usando [i:Consolaria/SuspiciousLookingEgg]
 					DespawnMessage: "{0} salta hacia el atardecer!"
 				}
 			}
@@ -1725,7 +1725,7 @@ Mods: {
 				Bestiary: Este demonio arruinado y olvidado, que alguna vez fue el poderoso Emperador de las Tinieblas, ahora busca venganza contra todos los habitantes de la superficie.
 
 				BossChecklistIntegration: {
-					SpawnInfo: Usando [i:5643] de noche
+					SpawnInfo: Usando [i:Consolaria/SuspiciousLookingSkull] de noche
 					DespawnMessage: "{0} desaparece entre las sombras!"
 				}
 			}
@@ -1743,7 +1743,7 @@ Mods: {
 
 				BossChecklistIntegration: {
 					EntryName: Turkor el Desagradecido
-					SpawnInfo: Usando [i:5641] después de invocar a un pavo como mascota
+					SpawnInfo: Usando [i:Consolaria/CursedStuffing] después de invocar a un pavo como mascota
 					DespawnMessage: "{0} se escapa del plato!"
 				}
 			}
